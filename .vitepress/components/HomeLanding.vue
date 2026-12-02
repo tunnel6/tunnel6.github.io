@@ -156,6 +156,15 @@ onBeforeUnmount(() => {
           <div class="home-store-badges">
             <a
               class="home-store-badge"
+              href="https://tunnel6.com/download"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download YAT Desktop"
+            >
+              <img src="/images/yat-download-light.svg" alt="Download YAT Desktop" height="44" />
+            </a>
+            <a
+              class="home-store-badge"
               href="https://snapcraft.io/yat-network"
               target="_blank"
               rel="noopener noreferrer"
@@ -176,6 +185,19 @@ onBeforeUnmount(() => {
               <img
                 :src="microsoftBadgeSrc"
                 alt="Get it from Microsoft Store"
+              />
+            </a>
+            <a
+              class="home-store-badge"
+              href="https://github.com/tunnel6/yat-fe-linux"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get yat-fe-linux on GitHub"
+            >
+              <img
+                src="/images/yat-fe-linux-light.svg"
+                alt="Get yat-fe-linux on GitHub"
+                height="44"
               />
             </a>
           </div>
@@ -553,16 +575,20 @@ onBeforeUnmount(() => {
   transform: translateY(-1px);
 }
 
+/* 四枚 badge 单行排布：列宽按各自原始宽高比分配（176/161/143/176），
+   img 宽度 100% + height auto 等比缩放，任何时候高度一致且不折行；
+   容器达到 686px（656 + 3×10 gap）时回归 44px 原生高度 */
 .home-store-badges {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 176fr 143fr 161fr 176fr;
+  gap: 10px;
+  max-width: 686px;
   align-items: center;
-  gap: 12px;
   margin-top: 18px;
 }
 
 .home-store-badge {
-  display: inline-flex;
+  display: block;
   border-radius: 8px;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
@@ -573,8 +599,8 @@ onBeforeUnmount(() => {
 
 .home-store-badge img {
   display: block;
-  width: auto;
-  height: 44px;
+  width: 100%;
+  height: auto;
 }
 
 .home-hero-social {
