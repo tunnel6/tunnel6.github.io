@@ -75,8 +75,13 @@ export default defineConfig({
   ignoreDeadLinks: true,
   // Root-level page files (index/download/about/features/pricing and their
   // translations) live under pages/ but keep their original /, /download,
-  // /zh/... URLs. Guide translations live under guide/<locale>/ and are
-  // exposed under /<locale>/guide/...
+  // /zh/... URLs. Each locale's release-notes and legal pages also live under
+  // pages/<locale>/ and keep their /<locale>/release-notes/...,
+  // /<locale>/legal/... URLs, as do the English release-notes and legal pages
+  // (pages/release-notes/, pages/legal/). The version content store stays in
+  // the root release-notes/v*/ directories (data only, see srcExclude below).
+  // Guide translations live under guide/<locale>/ and are exposed under
+  // /<locale>/guide/...
   rewrites: {
     'pages/:path*': ':path*',
     'guide/zh/:path*': 'zh/guide/:path*',

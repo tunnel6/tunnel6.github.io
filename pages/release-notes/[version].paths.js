@@ -1,6 +1,8 @@
 import { readdirSync } from 'node:fs'
 
-const directory = new URL('./', import.meta.url)
+// Page templates live under pages/; the version content store stays in the
+// root release-notes/ directory.
+const directory = new URL('../../release-notes/', import.meta.url)
 
 export default {
   paths: readdirSync(directory)

@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 
-const directory = new URL('../../release-notes/', import.meta.url)
+const directory = new URL('../../../release-notes/', import.meta.url)
 
 export default {
   paths: readdirSync(directory)
