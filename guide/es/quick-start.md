@@ -100,7 +100,7 @@ Comandos habituales:
 2. Inicia sesión con tu cuenta de YAT
 3. Gestiona túneles, Edge y recursos relacionados desde el Dashboard
 
->  ![YAT Dashboard](../images/Screenshot-dash.png) YAT Dashboard
+>  ![YAT Dashboard](../images/screenshot-dash.png) YAT Dashboard
 > 
 > Descripción: muestra la navegación del Dashboard y las vistas de gestión de recursos.
 

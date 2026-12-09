@@ -105,7 +105,7 @@ Common commands:
 2. Sign in with your YAT account
 3. Manage your tunnels, Edge servers, and related resources from the dashboard
 
->  ![YAT Dashboard](./images/Screenshot-dash.png) YAT Dashboard
+>  ![YAT Dashboard](./images/screenshot-dash.png) YAT Dashboard
 >
 > Description: Shows the dashboard navigation and resource-management views.
 

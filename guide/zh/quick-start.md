@@ -105,7 +105,7 @@ sudo yat-client serve --listen 127.0.0.1:9909
 2. 使用 YAT 账户登录
 3. 在 Dashboard 中管理隧道、Edge 服务器和相关资源
 
->  ![YAT Dashboard](../images/Screenshot-dash.png) YAT Dashboard
+>  ![YAT Dashboard](../images/screenshot-dash.png) YAT Dashboard
 > 
 > 说明：显示 Dashboard 导航和资源管理视图。
 
