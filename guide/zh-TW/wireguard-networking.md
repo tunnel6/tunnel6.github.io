@@ -326,7 +326,7 @@ YAT 會智慧選擇最優路徑：
 #### 中繼路徑（Relay）
 
 ```
-裝置 A ──UDP──► Edge (公網IP:WG埠) ──Kernel Forward──► 裝置 B
+裝置 A ──UDP──► Edge (公網IP:WG埠) ──Session Switch──► 裝置 B
 ```
 
 **觸發條件**：
@@ -336,7 +336,6 @@ YAT 會智慧選擇最優路徑：
 
 **Edge 中繼機制**：
 - 所有 peer 連線至同一 WG 介面埠
-- Edge 通過 kernel forwarder（nftables + ip_forward）在同介面內轉發加密報文
 - 無需額外 per-peer relay 埠
 
 ### P2P 會話狀態與健康指示器
@@ -469,7 +468,6 @@ proxy:
 
 控制業務 relay 是否啟用：
 
-- `true`：啟用 kernel forwarder 中繼轉發（nftables + ip_forward）
 - `false`：僅保留 observation interface，不支援 relay
 
 ::: tip 提示
@@ -528,11 +526,6 @@ sudo ss -ulnp | grep yat-edge
 # 應該看到：
 # udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("yat-edge",pid=1234))
 ```
-
-::: tip 說明
-Edge relay 使用 kernel forwarder 在同 WG 介面內轉發 peer 間流量，
-無需額外的 per-peer relay 埠。只需放行 WG 介面埠即可。
-:::
 
 ### 常見配置問題
 
@@ -960,11 +953,6 @@ sudo ss -ulnp | grep yat-edge
 # udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("yat-edge",pid=1234))
 ```
 
-::: tip 說明
-Edge relay 使用 kernel forwarder 在同 WG 介面內轉發，所有 peer 共享同一 WG 埠。
-無需檢查額外的 per-peer relay 埠。
-:::
-
 #### 2. 檢查目標 endpoint
 
 ```bash
@@ -983,22 +971,9 @@ sudo wg show wg-yat0-abc123 | grep -A 2 "peer: <target-key>"
 # 檢視 relay 轉發日誌
 journalctl -u yat-edge -f | grep -i relay
 
-# 應該看到 nft counter 增長：
-# yat_relay  chain forward  accept
 ```
 
-::: tip 說明
-Edge relay 使用 kernel forwarder 在同 WG 介面內轉發，所有 peer 共享同一 WG 埠。
-無需檢查額外的 per-peer relay 埠。
-:::
-
 #### 4. 理解當前限制
-
-::: warning 重要提示
-Kernel forwarder 依賴 `ip_forward` 在同 WG 介面內轉發流量，
-源 IP 保持不變。但在嚴格 endpoint-dependent NAT 環境下，
-peer 直連可能仍然受限。建議優先使用 `optional` 模式。
-:::
 
 **臨時解決方案**：
 - 使用 `optional` 模式，優先嚐試直連

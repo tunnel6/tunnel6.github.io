@@ -32,7 +32,8 @@ Edge 伺服器通過 YAML 配置檔案控制所有功能。配置檔案路徑通
 |--------|------|--------|------|
 | `node.zone` | 字串 | `"default"` | 節點所在區域，如 `cn-east-1` |
 | `node.type` | 字串 | `"private"` | 節點型別：`private`（私有）/ `public`（公共）/ `shared`（共享） |
-| `node.public_address` | 字串 | 空 | Edge 的公網地址，格式 `IP:PORT` 或 `DOMAIN:PORT`。用於 P2P 打洞的 AdvertiseHost |
+| `node.public_address` | 字串 | 空 | Edge 公網地址：僅填 IP 或域名，不包含埠。用於 P2P 打洞的 AdvertiseHost |
+| `node.cert_algorithm` | 字串 | 空 | 憑證演算法模式：`rsa4096` / `mldsa87` / `dual`；留空保持預設行為 |
 
 ::: tip 關於 node.id
 `node.id` 無需手動配置，Edge 啟動時會自動從 `EDGE_SECRET` 環境變數中解析。格式為 `{edge_id}.{token}`。
@@ -44,7 +45,8 @@ Edge 伺服器通過 YAML 配置檔案控制所有功能。配置檔案路徑通
 node:
   zone: "cn-east-1"
   type: "private"
-  public_address: "203.0.113.1:9000"
+  cert_algorithm: ""
+  public_address: "203.0.113.1"
 ```
 
 ---
@@ -234,7 +236,7 @@ WireGuard 組網功能配置。詳細指南請參考 [啟用 WireGuard 功能](m
 | `proxy.wireguard.key_dir` | 字串 | 空 | 金鑰儲存目錄 |
 | `proxy.wireguard.public_endpoint` | 字串 | 空 | Edge 公網地址（不含埠） |
 | `proxy.wireguard.relay_enabled` | 布林 | `false` | 是否啟用 Edge 側 relay 中繼 |
-| `proxy.wireguard.forwarder_strategy` | 字串 | 空 | 轉發策略：`kernel`（預設）/ `ebpf`（實驗性，需 Linux 5.8+） |
+| `proxy.wireguard.pcap_dir` | 字串 | 空 | 每網路 relay 擷取封包目錄；空 = 不擷取（單檔 64 MiB，輪替到 `.1`） |
 | `proxy.wireguard.default_peer_rate` | 整數 | `0` | 每 peer 保證頻寬（bytes/sec），`0` = 不限速 |
 | `proxy.wireguard.default_peer_ceil` | 整數 | `0` | 每 peer 突發上限（bytes/sec），`0` = 同 `default_peer_rate` |
 
@@ -244,9 +246,12 @@ WireGuard 組網功能配置。詳細指南請參考 [啟用 WireGuard 功能](m
 proxy:
   wireguard:
     enabled: true
+    interface: "wg0"
     subnet: "10.0.0.1/24"
+    interface_prefix: "wg-yat0"
+    listen_port_base: 58021
+    public_endpoint: "203.0.113.1"
     relay_enabled: true
-    forwarder_strategy: "kernel"
     default_peer_rate: 125000    # 1 Mbps
     default_peer_ceil: 500000    # 4 Mbps
 ```
@@ -278,6 +283,7 @@ P2P 直連使用 ICE 協議進行 NAT 穿透。
 | `channel.custom_domain` | 字串 | 空 | 自定義域名（使用者自己的域名） |
 | `channel.alias_domain_policy` | 字串 | `"optional"` | 別名域名策略：`disabled` / `optional` / `required` |
 | `channel.max_channels_per_user` | 整數 | `10` | 每使用者最大通道數 |
+| `channel.max_total_channels` | 整數 | `1000` | 目前 Edge 最大通道總數 |
 | `channel.max_bandwidth_mbps` | 整數 | `100` | 最大頻寬（Mbps） |
 
 #### 5.1 P2P 配置（channel.p2p）
@@ -307,8 +313,8 @@ channel:
 
 | 配置項 | 型別 | 預設值 | 說明 |
 |--------|------|--------|------|
-| `log.output` | 字串 | 空 | 輸出模式：`console`（控制台）/ `file`（檔案） |
-| `log.file` | 字串 | 空 | 日誌檔案路徑（`output=file` 時生效） |
+| `log.output` | 字串 | 空 | 輸出模式：`console` / `file`；`edge server start` 未設定時預設為 `file` |
+| `log.file` | 字串 | 空 | `output=file` 時的日誌檔案路徑；server start 未設定時回退為 `/var/log/edge.log` |
 | `log.level` | 字串 | 空 | 日誌級別：`debug` / `info` / `warn` / `error` / `fatal` / `panic` |
 
 **示例**：
@@ -322,16 +328,6 @@ log:
 
 ---
 
-### 7. 計費（billing）
-
-| 配置項 | 型別 | 預設值 | 說明 |
-|--------|------|--------|------|
-| `billing.enabled` | 布林 | `true` | 是否啟用計費功能 |
-| `billing.owner_bypass` | 布林 | `true` | 所有者是否免計費 |
-| `billing.cache_duration` | 時長 | `5m` | 計費快取時間 |
-
----
-
 ## 🔧 配置覆蓋優先順序
 
 當多個來源設定了同一引數時，按以下優先順序生效（高 → 低）：
@@ -339,9 +335,10 @@ log:
 | 優先順序 | 來源 | 說明 |
 |--------|------|------|
 | 1（最高） | CLI 引數 | `edge server start --xxx` 命令列引數 |
-| 2 | 啟動配置注入 | Captain 下發的 `--startup.config_b64` / `--startup.config_json` |
-| 3 | YAML 配置檔案 | `config.yaml` 中的值 |
-| 4（最低） | 預設值 | 程式碼中的內建預設值 |
+| 2 | 環境變數 | 啟動專用變數，如 `CONTROLLER_ADDRESS`、`TUNNEL_LISTEN`、`PUBLIC_ADDRESS` |
+| 3 | 啟動設定注入 | `--startup.config_b64` / `--startup.config_json` |
+| 4 | YAML 設定檔 | `config.yaml` 中的值 |
+| 5（最低） | 預設值 | 程式碼中的內建預設值 |
 
 ---
 
@@ -353,8 +350,9 @@ log:
 # 節點身份
 node:
   zone: "cn-east-1"
-  type: "private"
-  public_address: "203.0.113.1:9000"
+  type: "private"                  # private / public / shared
+  cert_algorithm: ""               # rsa4096 / mldsa87 / dual；留空 = 預設
+  public_address: "203.0.113.1"    # 僅 IP 或域名，不含埠
 
 # 控制器連線
 controller:
@@ -363,8 +361,11 @@ controller:
   reconnect_interval: 5s
   tls:
     enabled: true
+    ca: ""                         # 空 = 內嵌 CA
+    cert: ""
+    key: ""
   bootstrap:
-    registration_secret: ""
+    registration_secret: ""        # 空 = 使用 EDGE_SECRET 環境變數
     data: "/var/lib/edge"
     client_cert_validity: 8760h
 
@@ -374,14 +375,17 @@ tunnel:
   max_sessions: 1000
   session_timeout: 5m
   limits:
-    max_per_session: 5
-    max_total: 1000
+    max_per_session: 5             # 0 = 無限制
+    max_total: 1000                # 0 = 無限制
   tls:
     enabled: true
+    ca: ""                         # 空 = 資料目錄 root-ca.crt
+    cert: ""                       # 空 = 資料目錄 edge-tls.crt
+    key: ""                        # 空 = 資料目錄 edge-tls.key
 
 # 日誌
 log:
-  output: "file"
+  output: "file"                   # console / file；server start 預設 file
   file: "/var/log/edge.log"
   level: "info"
 
@@ -391,8 +395,11 @@ proxy:
     enabled: true
     port: 80
     https_port: 443
+    addr: ""                       # 空 = :<埠>
     timeout: 30s
     buffer: "16K"
+    buffer_lock: false
+    eager_start: false
 
   tcp:
     enabled: true
@@ -406,17 +413,31 @@ proxy:
 
   wireguard:
     enabled: true
+    interface: "wg0"
     subnet: "10.0.0.1/24"
+    interface_prefix: "wg-yat0"
+    listen_port_base: 58021
+    public_endpoint: "203.0.113.1" # 空 = node.public_address
     relay_enabled: true
-    forwarder_strategy: "kernel"
+    pcap_dir: ""                   # 空 = 不擷取封包
+    default_peer_rate: 0           # bytes/sec，0 = 不限速
+    default_peer_ceil: 0           # bytes/sec，0 = 同 default_peer_rate
+
+  ice:
+    enabled: false
+    udp_addr: ""                   # 建議透過 channel.p2p.udp_addr 設定；會自動啟用 ICE
 
 # 通道業務
 channel:
+  custom_domain: ""                # 可選自訂域名
+  alias_domain_policy: "optional"  # disabled / optional / required
   max_channels_per_user: 10
+  max_total_channels: 1000
   max_bandwidth_mbps: 100
   p2p:
     enabled: true
     udp_addr: "0.0.0.0:9000"
+
 ```
 
 ---

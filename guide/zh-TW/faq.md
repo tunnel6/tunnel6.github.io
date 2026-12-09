@@ -288,7 +288,6 @@ sudo systemctl restart yat-edge
 # 1. 下載新版本
 curl  https://github.com/tunnel6/edge/releases/latest/download/edge-${os}-${arch} -o /usr/local/bin/edge
 
-
 # 4. 啟動新版本
 killall edge && edge server start
 ```
@@ -490,37 +489,6 @@ YAT 的 Edge 伺服器可以通過 IPv6 訪問，客戶端也會自動檢測 IPv
 - Relay 轉發不處理 IPv6 資料包
 
 如果需求足夠，未來版本可能會為 WireGuard 網路新增 IPv6 支援。
-
-### Q: WireGuard relay 網路不通（peer 間無法通訊）
-
-**現象**：Edge 已上線，WireGuard 介面已建立，但 peer 之間 ping 不通
-
-**快速排查**：
-
-```bash
-# 1. 確認 nftables 規則已安裝
-sudo nft list table ip yat_relay
-# 期望看到 forward 鏈，counter 有計數
-
-# 2. 確認 IP 轉發已啟用
-cat /proc/sys/net/ipv4/ip_forward   # 應為 1
-
-# 3. 確認 rp_filter 已關閉
-cat /proc/sys/net/ipv4/conf/all/rp_filter   # 應為 0
-
-# 4. 檢查 Docker iptables 是否干擾
-sudo iptables -L DOCKER-USER -v -n   # 檢查是否有 DROP 策略
-sudo iptables -V                      # 確認是 nft 還是 legacy
-```
-
-**常見原因**：
-- `ip_forward` 未啟用（Edge 會自動設定，但容器許可權不足時可能失敗）
-- Docker 主機的 `DOCKER-USER` 鏈 DROP 策略攔截了轉發包
-- iptables-legacy 與 nftables 規則不相容（兩者使用獨立核心路徑）
-
-::: tip 詳細排查指南
-參見 [Edge WireGuard 配置 - 異常處理](edge/wireguard.md#異常處理)，包含 Docker iptables DROP 策略的完整診斷流程和解決方案。
-:::
 
 ### Q: 虛擬機器 guest 與同區域網 peer 單向通訊（能發不能收）
 

@@ -147,10 +147,13 @@ edge server restart [flags]
 
 **引數**：
 
-| 引數 | 預設值 | 說明 |
-|------|--------|------|
-| `--config` | `~/.yat/config.yml` | 配置檔案路徑 |
-| `--pid-file` | `~/.edge/RUNNING` | PID 檔案路徑 |
+| 引數 | 縮寫 | 預設值 | 說明 |
+|------|------|--------|------|
+| `--config` | `-c` | `~/.yat/config.yml` | 設定檔路徑 |
+| `--pid-file` | | 平台預設 | PID 檔案路徑，如 Linux 下為 `/var/lib/edge/RUNNING`，macOS 下為 `~/.edge/RUNNING` |
+| `--sock-file` | | 平台預設 | IPC socket 路徑，如 Linux 下為 `/var/lib/edge/.edge.sock`，macOS 下為 `~/.edge/.edge.sock` |
+
+`restart` 也支援與 `server start` 相同的隧道、通道、憑證、日誌、憑證演算法和啟動設定覆蓋引數。
 
 **示例**：
 

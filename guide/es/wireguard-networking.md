@@ -27,7 +27,7 @@
 4. Elige el Edge.
 5. Guarda y espera a que Edge cree la interfaz.
 
-> 📸 ![Networking snapshot](../../guide/images/snapshot-networking-create-en.png) Creación de red
+>  ![Networking snapshot](../../guide/images/snapshot-networking-create-en.png) Creación de red
 
 ## Añadir miembros
 
@@ -36,8 +36,8 @@
 3. Invita o registra el dispositivo remoto.
 4. Comprueba que ambos miembros aparecen en línea y con IP asignada.
 
-> 📸 ![Networking snapshot](../../guide/images/snapshot-networkinfo-members-en.png) Lista de miembros
-> 📸 ![Networking snapshot](../../guide/images/snapshot-networkinfo-join-en.png) Unir un dispositivo local
+>  ![Networking snapshot](../../guide/images/snapshot-networkinfo-members-en.png) Lista de miembros
+>  ![Networking snapshot](../../guide/images/snapshot-networkinfo-join-en.png) Unir un dispositivo local
 
 ## Pruebas
 
@@ -61,7 +61,7 @@ nc -zv 100.64.0.2 5432
 
 Si Direct falla, cambia a Relay y verifica la conectividad. Después puedes volver a probar Direct.
 
-> 📸 ![Networking snapshot](../../guide/images/snapshot-networkinfo-settting-relay-en.png) Modo de retransmisión
+>  ![Networking snapshot](../../guide/images/snapshot-networkinfo-settting-relay-en.png) Modo de retransmisión
 
 ## Diagnóstico
 
@@ -74,19 +74,10 @@ Revisa el estado de YAT, la conexión con Edge y el puerto UDP.
 ### Ping no funciona
 En Edge:
 
-```bash
-sysctl net.ipv4.ip_forward
-nft list ruleset | grep wg-yat0
-```
-
-El reenvío debe estar activo y las reglas deben aceptar la interfaz.
-
 ### Puerto no responde
 Si el ping funciona, el problema suele estar en el servicio local o su firewall, no en WireGuard.
 
 ## Integración con Edge
-
-Edge administra la interfaz, asigna IPs y aplica reglas de reenvío. Para requisitos y problemas de kernel, Docker o nftables, consulta [Configuración de Edge WireGuard](./edge/wireguard.md).
 
 ## Recursos relacionados
 

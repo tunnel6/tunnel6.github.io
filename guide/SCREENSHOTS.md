@@ -4,7 +4,7 @@
 
 ---
 
-## 📸 Screenshot Instructions
+##  Screenshot Instructions
 
 This document lists all locations where screenshots are needed for easy reference.
 

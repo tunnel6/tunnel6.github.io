@@ -40,7 +40,7 @@
 4. Find the CNAME record value in the **Remote Addresses** or **Domain Configuration** section.
 5. Click the copy button to copy the record value.
 
-> 📸 ![yat-fe client tunnel details](./images/snapshot-tunnel-status-04.png) yat-fe Client Tunnel Details
+>  ![yat-fe client tunnel details](./images/snapshot-tunnel-status-04.png) yat-fe Client Tunnel Details
 > Description: Shows the tunnel details page in the yat-fe client, including remote addresses, the CNAME record, and the copy button.
 
 ### Step 2: Check the DNS Record Configuration
@@ -68,7 +68,7 @@ dig your-domain.com CNAME +short
 5. Enter your custom domain in the **Domain Configuration** section (for example, `myapp.example.com`).
 6. Save the configuration and start the tunnel.
 
-> 📸 ![yat-fe tunnel creation domain configuration](./images/snapshot-tunnel-create-02.png) yat-fe Tunnel Creation Domain Configuration
+>  ![yat-fe tunnel creation domain configuration](./images/snapshot-tunnel-create-02.png) yat-fe Tunnel Creation Domain Configuration
 > Description: Shows the tunnel creation wizard in the yat-fe client, including the domain input field and save button.
 
 ### Step 4: Clear the Local DNS Cache

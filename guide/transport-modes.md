@@ -69,7 +69,7 @@ All traffic is relayed through Edge server.
 
 Select **Relay** mode when creating tunnel:
 
-> 📸 ![Transport mode selection](./images/snapshot-tunnel-create-02.png) Transport Mode Selection
+>  ![Transport mode selection](./images/snapshot-tunnel-create-02.png) Transport Mode Selection
 > 
 > Description: Shows Relay/P2P/WireGuard options
 

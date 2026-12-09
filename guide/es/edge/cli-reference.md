@@ -12,8 +12,8 @@ Opciones globales frecuentes:
 
 | Opción | Función |
 |--------|---------|
-| `--config` | Archivo de configuración |
-| `--data-dir` | Directorio de datos |
+| `--config`, `-c` | Archivo de configuración |
+| `--data` | Directorio de datos |
 | `--log-level` | Nivel de registro |
 | `--help` | Ayuda del comando |
 

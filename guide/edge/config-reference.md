@@ -11,7 +11,7 @@ Edge server controls all features via YAML configuration files. The config file 
 ### Configuration Loading Order
 
 ```
-Defaults → YAML file overrides → Startup config injection (Captain) → CLI parameter overrides
+CLI Parameters > Environment Variables > Startup Config JSON > YAML Config File > Defaults
 ```
 
 Later-loaded configuration overrides earlier values.
@@ -32,7 +32,8 @@ Defines the Edge node's basic identity information.
 |------------|------|---------|-------------|
 | `node.zone` | string | `"default"` | Node zone, e.g. `cn-east-1` |
 | `node.type` | string | `"private"` | Node type: `private` / `public` / `shared` |
-| `node.public_address` | string | empty | Edge public address, format `IP:PORT` or `DOMAIN:PORT`. Used as AdvertiseHost for P2P hole punching |
+| `node.public_address` | string | empty | Edge public address: an IP or domain without a port. Used as AdvertiseHost for P2P hole punching |
+| `node.cert_algorithm` | string | empty | Certificate algorithm mode: `rsa4096` / `mldsa87` / `dual`; empty keeps the default behavior |
 
 ::: tip About node.id
 `node.id` doesn't need manual configuration. Edge automatically resolves it from the `EDGE_SECRET` environment variable at startup. Format: `{edge_id}.{token}`.
@@ -44,7 +45,8 @@ Defines the Edge node's basic identity information.
 node:
   zone: "cn-east-1"
   type: "private"
-  public_address: "203.0.113.1:9000"
+  cert_algorithm: ""
+  public_address: "203.0.113.1"
 ```
 
 ---
@@ -234,7 +236,7 @@ WireGuard networking configuration. See [WireGuard Configuration Guide](./wiregu
 | `proxy.wireguard.key_dir` | string | empty | Key storage directory |
 | `proxy.wireguard.public_endpoint` | string | empty | Edge public address (without port) |
 | `proxy.wireguard.relay_enabled` | bool | `false` | Enable Edge-side relay forwarding |
-| `proxy.wireguard.forwarder_strategy` | string | empty | Forwarding strategy: `kernel` (default) / `ebpf` (experimental, requires Linux 5.8+) |
+| `proxy.wireguard.pcap_dir` | string | empty | Per-network relay packet capture directory; empty disables capture (single file 64 MiB, rotates to `.1`) |
 | `proxy.wireguard.default_peer_rate` | int | `0` | Per-peer guaranteed bandwidth (bytes/sec), `0` = unlimited |
 | `proxy.wireguard.default_peer_ceil` | int | `0` | Per-peer burst ceiling (bytes/sec), `0` = same as `default_peer_rate` |
 
@@ -244,9 +246,12 @@ WireGuard networking configuration. See [WireGuard Configuration Guide](./wiregu
 proxy:
   wireguard:
     enabled: true
+    interface: "wg0"
     subnet: "10.0.0.1/24"
+    interface_prefix: "wg-yat0"
+    listen_port_base: 58021
+    public_endpoint: "203.0.113.1"
     relay_enabled: true
-    forwarder_strategy: "kernel"
     default_peer_rate: 125000    # 1 Mbps
     default_peer_ceil: 500000    # 4 Mbps
 ```
@@ -278,6 +283,7 @@ Configure channel-related business parameters.
 | `channel.custom_domain` | string | empty | Custom domain (user's own domain) |
 | `channel.alias_domain_policy` | string | `"optional"` | Alias domain policy: `disabled` / `optional` / `required` |
 | `channel.max_channels_per_user` | int | `10` | Max channels per user |
+| `channel.max_total_channels` | int | `1000` | Max total channels on this Edge |
 | `channel.max_bandwidth_mbps` | int | `100` | Max bandwidth (Mbps) |
 
 #### 5.1 P2P Configuration (channel.p2p)
@@ -307,8 +313,8 @@ channel:
 
 | Config Key | Type | Default | Description |
 |------------|------|---------|-------------|
-| `log.output` | string | empty | Output mode: `console` / `file` |
-| `log.file` | string | empty | Log file path (effective when `output=file`) |
+| `log.output` | string | empty | Output mode: `console` / `file`; `edge server start` defaults to `file` when unset |
+| `log.file` | string | empty | Log file path when `output=file`; the server-start fallback is `/var/log/edge.log` |
 | `log.level` | string | empty | Log level: `debug` / `info` / `warn` / `error` / `fatal` / `panic` |
 
 **Example**:
@@ -322,16 +328,6 @@ log:
 
 ---
 
-### 7. Billing (billing)
-
-| Config Key | Type | Default | Description |
-|------------|------|---------|-------------|
-| `billing.enabled` | bool | `true` | Enable billing |
-| `billing.owner_bypass` | bool | `true` | Owner exempt from billing |
-| `billing.cache_duration` | duration | `5m` | Billing cache duration |
-
----
-
 ## 🔧 Configuration Override Priority
 
 When the same parameter is set by multiple sources, the following priority applies (high → low):
@@ -339,9 +335,10 @@ When the same parameter is set by multiple sources, the following priority appli
 | Priority | Source | Description |
 |----------|--------|-------------|
 | 1 (highest) | CLI Parameters | `edge server start --xxx` command-line arguments |
-| 2 | Startup Config Injection | Captain-delivered `--startup.config_b64` / `--startup.config_json` |
-| 3 | YAML Config File | Values in `config.yaml` |
-| 4 (lowest) | Defaults | Built-in default values in code |
+| 2 | Environment Variables | Startup-specific variables such as `CONTROLLER_ADDRESS`, `TUNNEL_LISTEN`, and `PUBLIC_ADDRESS` |
+| 3 | Startup Config Injection | `--startup.config_b64` / `--startup.config_json` |
+| 4 | YAML Config File | Values in `config.yaml` |
+| 5 (lowest) | Defaults | Built-in default values in code |
 
 ---
 
@@ -353,8 +350,9 @@ A typical production configuration:
 # Node identity
 node:
   zone: "cn-east-1"
-  type: "private"
-  public_address: "203.0.113.1:9000"
+  type: "private"                  # private / public / shared
+  cert_algorithm: ""               # rsa4096 / mldsa87 / dual; empty = default
+  public_address: "203.0.113.1"    # IP or domain, no port
 
 # Controller connection
 controller:
@@ -363,8 +361,11 @@ controller:
   reconnect_interval: 5s
   tls:
     enabled: true
+    ca: ""                         # empty = embedded CA
+    cert: ""
+    key: ""
   bootstrap:
-    registration_secret: ""
+    registration_secret: ""        # empty = EDGE_SECRET env var
     data: "/var/lib/edge"
     client_cert_validity: 8760h
 
@@ -374,14 +375,17 @@ tunnel:
   max_sessions: 1000
   session_timeout: 5m
   limits:
-    max_per_session: 5
-    max_total: 1000
+    max_per_session: 5             # 0 = unlimited
+    max_total: 1000                # 0 = unlimited
   tls:
     enabled: true
+    ca: ""                         # empty = data-dir root-ca.crt
+    cert: ""                       # empty = data-dir edge-tls.crt
+    key: ""                        # empty = data-dir edge-tls.key
 
 # Logging
 log:
-  output: "file"
+  output: "file"                   # console / file; server start defaults to file
   file: "/var/log/edge.log"
   level: "info"
 
@@ -391,8 +395,11 @@ proxy:
     enabled: true
     port: 80
     https_port: 443
+    addr: ""                       # empty = :<port>
     timeout: 30s
     buffer: "16K"
+    buffer_lock: false
+    eager_start: false
 
   tcp:
     enabled: true
@@ -406,17 +413,31 @@ proxy:
 
   wireguard:
     enabled: true
+    interface: "wg0"
     subnet: "10.0.0.1/24"
+    interface_prefix: "wg-yat0"
+    listen_port_base: 58021
+    public_endpoint: "203.0.113.1" # empty = node.public_address
     relay_enabled: true
-    forwarder_strategy: "kernel"
+    pcap_dir: ""                   # empty = no packet capture
+    default_peer_rate: 0           # bytes/sec, 0 = unlimited
+    default_peer_ceil: 0           # bytes/sec, 0 = same as default_peer_rate
+
+  ice:
+    enabled: false
+    udp_addr: ""                   # prefer channel.p2p.udp_addr; it auto-enables ICE
 
 # Channel business
 channel:
+  custom_domain: ""                # optional custom domain
+  alias_domain_policy: "optional"  # disabled / optional / required
   max_channels_per_user: 10
+  max_total_channels: 1000
   max_bandwidth_mbps: 100
   p2p:
     enabled: true
     udp_addr: "0.0.0.0:9000"
+
 ```
 
 ---

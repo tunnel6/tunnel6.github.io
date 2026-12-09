@@ -69,7 +69,7 @@ Edge Server
 
 Click **Edges**, switch to **My** tab:
 
-> 📸 ![Edge snapshot](../images/snapshot-edge-manage.png) Edge List Page
+>  ![Edge snapshot](../images/snapshot-edge-manage.png) Edge List Page
 > 
 > Description: Shows Edge cards, status, action buttons
 
@@ -96,7 +96,7 @@ Click **Details** button to view:
 - Service running status
 - Tunnel list
 
-> 📸 ![Edge snapshot](../images/snapshot-edge-manage.png) Edge Details Page
+>  ![Edge snapshot](../images/snapshot-edge-manage.png) Edge Details Page
 
 #### Manage Configuration
 

@@ -32,7 +32,7 @@ YAT supports the following login methods:
 4. Authorize access
 5. Complete login
 
-> 📸 ![Login page](./images/snapshot-login.png) Login Page
+>  ![Login page](./images/snapshot-login.png) Login Page
 > 
 > Description: Shows GitHub/Google login buttons
 

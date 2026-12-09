@@ -30,7 +30,7 @@
 2. Double-click to run the installation wizard
 3. Follow prompts to complete installation
 
-### Linux
+### Linux Desktop
 
 ```bash
 # Download AppImage
@@ -38,13 +38,76 @@ chmod +x yat-*.AppImage
 ./yat-*.AppImage
 ```
 
-### Verify Installation
+### Linux CLI
 
-After launching, you should see YAT's main interface:
+For servers, containers, and other headless Linux environments, use the Linux CLI client. The following commands are based on the Linux release notes.
 
-> 📸 ![Tunnel snapshot](./images/snapshot-login.png) YAT Main Interface - First Launch
-> 
-> Description: Shows welcome page, login button, feature introduction
+#### Requirements
+
+- Linux x86_64 / aarch64
+- Kernel 5.6 or later with WireGuard support
+- Root privileges or `CAP_NET_ADMIN`
+- Docker 20.10+ if you use the Docker image
+
+#### Option 1: Run with Docker
+
+```bash
+# Pull the image (supports amd64 / arm64)
+docker pull registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+
+# Start the client and Web Dashboard
+docker run --name yat-client \
+  --stop-timeout 60 \
+  --cap-add NET_ADMIN \
+  --device /dev/net/tun \
+  -p 127.0.0.1:9909:9909 \
+  --mount type=volume,src=yat-client-config,dst=/root/.config/yat \
+  registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+```
+
+Then open `http://127.0.0.1:9909`, go to **Settings**, and import the `share.json` exported from the desktop client.
+
+#### Option 2: Run the CLI Binary
+
+```bash
+# Download the binary for your architecture, then make it executable
+chmod +x yat-client
+
+# Import the network configuration package
+sudo yat-client import share.json
+
+# Start the foreground owner and Web Dashboard
+sudo yat-client serve --listen 127.0.0.1:9909
+```
+
+Open `http://127.0.0.1:9909` to manage the connection. For scripted or temporary use, run `sudo yat-client start` to connect without the Web UI.
+
+Common commands:
+
+| Command | Description |
+|---------|-------------|
+| `yat-client import <share.json>` | Import a network configuration package |
+| `yat-client serve [--listen ADDR]` | Run the foreground owner with the Web Dashboard |
+| `yat-client start` | Connect in foreground mode without a Web UI |
+| `yat-client status` | Show the saved network status |
+| `yat-client leave` | Leave the network and tear down the WireGuard interface |
+| `yat-client cert-info` | Show certificate information |
+
+> 💡 Creating or updating a WireGuard interface requires root or `CAP_NET_ADMIN`. Keep the same identity and configuration directory when switching between `import`, `serve`, and other commands.
+
+---
+
+## ⚡ Quick Look at YAT Tunnel Capabilities
+
+[YAT Dashboard](https://dash.tunnel6.com) is the web console for managing your YAT account and resources from a browser. Use it as the central starting point for account access and tunnel management.
+
+1. Open [https://dash.tunnel6.com](https://dash.tunnel6.com)
+2. Sign in with your YAT account
+3. Manage your tunnels, Edge servers, and related resources from the dashboard
+
+>  ![YAT Dashboard](./images/Screenshot-dash.png) YAT Dashboard
+>
+> Description: Shows the dashboard navigation and resource-management views.
 
 ---
 
@@ -92,7 +155,7 @@ Edge servers are YAT network's relay nodes. For new users, we recommend subscrib
 3. Select an available Edge server
 4. Click **Subscribe** button
 
-> 📸 ![Tunnel snapshot](./images/snapshot-edge-market.png) Edge Marketplace Page
+>  ![Tunnel snapshot](./images/snapshot-edge-market.png) Edge Marketplace Page
 > 
 > Description: Shows subscribable Edge list, subscribe button
 
@@ -179,7 +242,7 @@ https://abc123-def456.myroxy.dev
 2. Open in browser
 3. You should see the same content as `http://localhost:8080`
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-02.png)  Browser Accessing Remote Address
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-02.png)  Browser Accessing Remote Address
 > 
 > Description: Shows webpage accessed through YAT tunnel
 
@@ -258,6 +321,8 @@ Now that you've experienced YAT's basic features, explore more advanced features
 - [What is YAT](./what-is-yat.md) - Learn YAT's core features
 - [Tunnel Management](./tunnel-management.md) - Deep dive into tunnel management
 - [Edge Server Management](./edge/management.md) - Deploy and manage Edge
+- [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux client release notes and CLI usage
+- [YAT Dashboard](https://dash.tunnel6.com) - Web console for managing YAT resources
 - [FAQ](./faq.md) - Solve common issues
 
 ---

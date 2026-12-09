@@ -57,7 +57,7 @@ We have prepared **15 complete documents** (total **5,123 lines**) covering all 
 
 ---
 
-## 📸 Pending Screenshots
+##  Pending Screenshots
 
 There are **37 locations** reserved for screenshots in the documents, see [SCREENSHOTS.md](./SCREENSHOTS.md) for details.
 

@@ -147,10 +147,13 @@ edge server restart [flags]
 
 **Parameters**:
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--config` | `~/.yat/config.yml` | Config file path |
-| `--pid-file` | `~/.edge/RUNNING` | PID file path |
+| Parameter | Short | Default | Description |
+|-----------|-------|---------|-------------|
+| `--config` | `-c` | `~/.yat/config.yml` | Config file path |
+| `--pid-file` | | platform default | PID file path, e.g. `/var/lib/edge/RUNNING` on Linux or `~/.edge/RUNNING` on macOS |
+| `--sock-file` | | platform default | IPC socket path, e.g. `/var/lib/edge/.edge.sock` on Linux or `~/.edge/.edge.sock` on macOS |
+
+`restart` also accepts the same tunnel, channel, certificate, logging, certificate-algorithm, and startup-config override flags as `server start`.
 
 **Example**:
 

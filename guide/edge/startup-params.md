@@ -1,18 +1,18 @@
 # Edge Startup Parameters Reference
 
-> Complete command-line parameter list for `edge server start`
+> `edge server start` flags with types, defaults, and allowed/reference values.
 
 ---
 
 ## 📋 Overview
 
-Edge server is started and configured via command-line parameters. CLI parameters have the **highest priority**, overriding YAML config files and Captain-injected startup config.
-
-### Configuration Priority
+Edge server is started and configured through command-line parameters. For startup-config fields, the runtime order is:
 
 ```
-CLI Parameters (highest) > Startup Config Injection > YAML Config File > Defaults (lowest)
+CLI Parameters > Environment Variables > Startup Config JSON > YAML Config File > Defaults
 ```
+
+If no `--startup.config_b64` or `--startup.config_json` is provided, the CLI still overrides the YAML config. The startup config is cached in `.edge_startup.json` and reused on later starts until replaced.
 
 ### Basic Usage
 
@@ -31,102 +31,173 @@ CLI Parameters (highest) > Startup Config Injection > YAML Config File > Default
 
 ## Parameter List
 
+### Global Flags
+
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--data` | string | platform default | `/var/lib/edge`, `~/.edge` | Data directory path |
+| `--log-level` | string | `info` | `debug` \| `info` \| `warn` \| `error` | Root log level |
+
 ### Process & Paths
 
-| Parameter | Short | Default | Description |
-|-----------|-------|---------|-------------|
-| `--config` | `-c` | `~/.yat/config.yml` | Config file path |
-| `--daemon` | `-d` | `false` | Run in daemon mode |
-| `--pid-file` | | `~/.edge/RUNNING` | PID file path |
-| `--sock-file` | | `~/.edge/.edge.sock` | IPC socket file path |
+| Parameter | Short | Type | Default | Values / Reference | Description |
+|-----------|-------|------|---------|--------------------|-------------|
+| `--config` | `-c` | string | `~/.yat/config.yml` | `~/.yat/config.yml`, `~/.yat/config.yaml` | Config file path; the `.yaml` variant is used as fallback when `.yml` is absent |
+| `--daemon` | `-d` | bool | `false` | `true` \| `false` | Run in daemon mode |
+| `--help` | `-h` | bool | `false` | `true` \| `false` | Show command help |
+| `--pid-file` | | string | platform default | `/var/lib/edge/RUNNING`, `~/.edge/RUNNING` | PID file path |
+| `--sock-file` | | string | platform default | `/var/lib/edge/.edge.sock`, `~/.edge/.edge.sock` | IPC socket file path |
 
 ### Core Network
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--public` | empty | Public IP or domain (without port) |
-| `--domain` | empty | Custom domain for HTTP channels |
-| `--controller.address` | empty | Controller server address |
-| `--channel.alias_domain_policy` | empty | Alias domain policy: `disabled` \| `optional` \| `required` |
-| `--tunnel.listen` | empty | Tunnel listen address |
-| `--tunnel.max_sessions` | `0` | Max sessions (0=unlimited) |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--public` | string | empty | `203.0.113.1`, `edge.example.com` | Public IP or domain without port |
+| `--domain` | string | empty | `apps.example.com` | Custom domain for HTTP channels |
+| `--controller.address` | string | empty | `captain.yat.io:8808`, `captain.example.com:8808` | Controller server address |
+| `--channel.alias_domain_policy` | string | empty | `disabled` \| `optional` \| `required` | Alias domain policy |
+| `--tunnel.listen` | string | empty | `0.0.0.0:9000` | Tunnel listen address |
+| `--tunnel.max_sessions` | int | `0` | `1000` | Max sessions; `0` retains the config value |
 
 ### TLS Certificates
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--tunnel.tls.ca` | empty | TLS CA certificate path |
-| `--tunnel.tls.cert` | empty | TLS server certificate path |
-| `--tunnel.tls.key` | empty | TLS server private key path |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--tunnel.tls.ca` | string | empty | `/etc/yat/edge/ca.crt` | TLS CA certificate path |
+| `--tunnel.tls.cert` | string | empty | `/etc/yat/edge/server.crt` | TLS server certificate path |
+| `--tunnel.tls.key` | string | empty | `/etc/yat/edge/server.key` | TLS server private key path |
 
 ### HTTP Channels
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--channel.http.enable` | `true` | Enable HTTP channels/proxy |
-| `--channel.http.port` | `0` | HTTP proxy port |
-| `--channel.https.port` | `0` | HTTPS proxy port |
-| `--channel.http.addr` | empty | HTTP proxy listen address |
-| `--channel.http.timeout` | `0` | HTTP proxy request timeout |
-| `--channel.http.buffer` | empty | HTTP channel read buffer size (supports K/M suffix) |
-| `--channel.http.buffer.lock` | `false` | Lock buffer to fixed size, disable dynamic window |
-| `--channel.http.eager_start` | `false` | Start HTTP proxy on boot |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--channel.http.enable` | bool | `true` | `true` \| `false` | Enable HTTP channels/proxy |
+| `--channel.http.port` | uint16 | `0` | `80` | HTTP proxy port |
+| `--channel.https.port` | uint16 | `0` | `443` | HTTPS proxy port |
+| `--channel.http.addr` | string | empty | `:80`, `127.0.0.1:8080` | HTTP proxy listen address |
+| `--channel.http.timeout` | duration | `0` | `30s` | HTTP proxy request timeout |
+| `--channel.http.buffer` | string | empty | `16K`, `1M` | HTTP channel read buffer size (K/M suffix) |
+| `--channel.http.buffer.lock` | bool | `false` | `true` \| `false` | Lock buffer size and disable the dynamic window |
+| `--channel.http.eager_start` | bool | `false` | `true` \| `false` | Start HTTP proxy on boot |
 
 ### TCP / UDP Channels
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--channel.tcp.enable` | `true` | Enable TCP channels |
-| `--channel.tcp.port_min` | `0` | TCP port range start |
-| `--channel.tcp.port_max` | `0` | TCP port range end |
-| `--channel.udp.enable` | `true` | Enable UDP channels |
-| `--channel.udp.port_min` | `0` | UDP port range start |
-| `--channel.udp.port_max` | `0` | UDP port range end |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--channel.tcp.enable` | bool | `true` | `true` \| `false` | Enable TCP channels |
+| `--channel.tcp.port_min` | uint16 | `0` | `30000` | TCP port range start |
+| `--channel.tcp.port_max` | uint16 | `0` | `40000` | TCP port range end |
+| `--channel.udp.enable` | bool | `true` | `true` \| `false` | Enable UDP channels |
+| `--channel.udp.port_min` | uint16 | `0` | `30000` | UDP port range start |
+| `--channel.udp.port_max` | uint16 | `0` | `40000` | UDP port range end |
 
 ### WireGuard
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--channel.wireguard.enable` | `true` | Enable WireGuard functionality |
-| `--channel.wireguard.relay_enabled` | `false` | Enable Edge-side relay forwarding |
-| `--channel.wireguard.public_endpoint` | Same as `--public` | WireGuard relay public address (without port) |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--channel.wireguard.enable` | bool | `true` | `true` \| `false` | Enable WireGuard handlers |
+| `--channel.wireguard.relay_enabled` | bool | `false` | `true` \| `false` | Enable the Edge-hosted WireGuard relay runtime for relay-capable networks |
+| `--channel.wireguard.public_endpoint` | string | empty | `203.0.113.1`, `edge.example.com` | WireGuard relay public address without port; defaults to `--public` / `node.public_address` |
 
 ### P2P
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--server.capabilities.auto_enable` | `true` | Auto-enable services based on client capabilities |
-| `--server.capabilities.p2p` | `true` | Enable P2P capability |
-| `--channel.p2p.udp_addr` | empty | P2P UDP listen address, e.g. `0.0.0.0:9000` |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--channel.p2p.udp_addr` | string | empty | `0.0.0.0:9000` | P2P UDP listen address; a non-empty address enables P2P |
+| `--server.capabilities.auto_enable` | bool | `true` | `true` \| `false` | Auto-enable services based on client capabilities |
+| `--server.capabilities.p2p` | bool | `true` | `true` \| `false` | Enable P2P capability |
 
 ### Tunnel Limits
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--tunnel.limits.max_per_session` | `0` | Max tunnels per user session (0=unlimited) |
-| `--tunnel.limits.max_total` | `0` | Max total tunnels for this edge (0=unlimited) |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--tunnel.limits.max_per_session` | int | `0` | `0`, `5`, `10` | Max tunnel definitions per user session; `0=unlimited`, negative values normalized to `0` |
+| `--tunnel.limits.max_total` | int | `0` | `0`, `1000` | Max tunnel definitions for this Edge; `0=unlimited`, negative values normalized to `0` |
 
-### CSR Forwarder
+<a id="edge-start-cert-algorithm"></a>
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--csr.forwarder.enable` | `true` | Enable CSR forwarder |
-| `--csr.forwarder.subca_serial` | empty | CSR forwarder sub-CA serial number |
+### Certificates & CSR
+
+> ⭐ Key parameter: **`--cert.algorithm`**
+
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| **`--cert.algorithm`** | string | empty | `rsa4096` \| `mldsa87` \| `dual` | Certificate algorithm mode; explicitly passing an empty value is an error |
+| `--csr.forwarder.enable` | bool | `true` | `true` \| `false` | Enable CSR forwarder |
+| `--csr.forwarder.subca_serial` | string | empty | sub-CA serial number | CSR forwarder sub-CA serial |
 
 ### Logging
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--log.output` | `console` | Log output mode: `console` \| `file` |
-| `--log.file` | empty | Log file path (effective when `log.output=file`) |
-| `--log.level` | empty | Log level: `debug` \| `info` \| `warn` \| `error` \| `fatal` \| `panic` |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--log.output` | log_output | empty | `console` \| `file` | Log output mode; `edge server start` defaults to `file` when unset |
+| `--log.file` | string | empty | `/var/log/edge.log` | Log file path when `--log.output=file` |
+| `--log.level` | string | empty | `debug` \| `info` \| `warn` \| `error` \| `fatal` \| `panic` | Deployment log level; the global default is `info` |
+
+### Diagnostics
+
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--pprof-addr` | string | empty | `127.0.0.1:6060` | pprof HTTP listen address; empty disables pprof |
 
 ### Startup Config Injection
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `--startup.config_b64` | empty | Startup config (Base64 encoded JSON), delivered by Captain |
-| `--startup.config_json` | empty | Startup config (raw JSON) |
+| Parameter | Type | Default | Values / Reference | Description |
+|-----------|------|---------|--------------------|-------------|
+| `--startup.config_b64` | string | empty | Base64-encoded JSON | Startup config as Base64 JSON; commonly delivered by Captain |
+| `--startup.config_json` | string | empty | raw JSON | Startup config as raw JSON |
+
+The two startup-config parameters are mutually exclusive.
+
+---
+
+## Startup Config JSON
+
+The injected JSON follows the `config.StartupParams` schema. Environment variables `CONTROLLER_ADDRESS`, `TUNNEL_LISTEN`, and `PUBLIC_ADDRESS` override the corresponding JSON values; explicit CLI flags override both. The public address resolver itself prefers `PUBLIC_IP`, then `--public`, then `node.public_address`.
+
+```json
+{
+  "controller": { "address": "captain.yat.io:8808" },
+  "node": {
+    "public_address": "203.0.113.1",
+    "scope": "private",
+    "cert_algorithm": "rsa4096"
+  },
+  "tunnel": {
+    "listen": "0.0.0.0:9000",
+    "max_sessions": 1000,
+    "limits": { "max_per_session": 5, "max_total": 1000 },
+    "tls": { "ca": "", "cert": "", "key": "" }
+  },
+  "channel": {
+    "custom_domain": "",
+    "alias_domain_policy": "optional",
+    "http": {
+      "enable": true,
+      "port": 80,
+      "addr": "",
+      "timeout": "30s",
+      "buffer": "16K",
+      "buffer_lock": false,
+      "eager_start": false
+    },
+    "https": { "port": 443 },
+    "tcp": { "enable": true, "port_min": 30000, "port_max": 40000 },
+    "udp": { "enable": true, "port_min": 30000, "port_max": 40000 },
+    "wireguard": {
+      "enable": true,
+      "relay_enabled": true,
+      "public_endpoint": "203.0.113.1"
+    },
+    "p2p": { "udp_addr": "" }
+  },
+  "server": {
+    "capabilities": { "auto_enable": true, "p2p": true }
+  }
+}
+```
+
+`node.scope` and `node.type` are accepted aliases for one another and must not conflict. Supported node scopes are `private`, `public`, and `shared`.
 
 ---
 

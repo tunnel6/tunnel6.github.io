@@ -57,11 +57,6 @@ Cada CNAME apunta a un Edge concreto. Actualiza el registro al nuevo valor.
 ### El ping funciona pero un puerto no responde
 El problema no es la ruta WireGuard. Comprueba el listener del servicio y las reglas de firewall del sistema.
 
-### Docker bloquea el reenvío
-Revisa la cadena `DOCKER-USER` y la convivencia entre nftables e iptables legacy. Más detalle en [Configuración de Edge WireGuard](./edge/wireguard.md#docker-host-iptables-interference).
-
-## Rendimiento
-
 ### CPU alta en Edge
 Reduce el número de conexiones, cambia el registro a `WARN` o `ERROR`, y amplía hardware si el tráfico es real.
 

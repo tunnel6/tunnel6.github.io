@@ -21,16 +21,16 @@
    - **Edge Name** — Custom name
    - **Node Type** — Private or shared
 
-> 📸 ![Edge snapshot](../images/snapshot-edge-deploy.png) Edge Deployment Dialog
+>  ![Edge snapshot](../images/snapshot-edge-deploy.png) Edge Deployment Dialog
 
-> 📸 ![Edge snapshot](../images/snapshot-edge-deployscript.png) Get Deployment Script
+>  ![Edge snapshot](../images/snapshot-edge-deployscript.png) Get Deployment Script
 
 ### Step 2: Deploy
 
 1. Login to your public server
 2. Execute the deployment script
 
-> 📸 ![Edge snapshot](../images/snapshot-edge-deploy-run.png) Execute deployment script
+>  ![Edge snapshot](../images/snapshot-edge-deploy-run.png) Execute deployment script
 
 ### Step 3: Verify Deployment
 

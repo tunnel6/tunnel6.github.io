@@ -58,7 +58,7 @@ Tunnel is YAT's core working unit, used to expose internal network services to t
 2. Click **Create Tunnel** button
 3. Select app type
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-create-01.png)  App Selection Dialog
+>  ![Tunnel snapshot](./images/snapshot-tunnel-create-01.png)  App Selection Dialog
 > 
 > Description: Shows available apps list, app icons and descriptions
 
@@ -79,7 +79,7 @@ Tunnel is YAT's core working unit, used to expose internal network services to t
 - **Transport Mode** - Relay / P2P / WireGuard
 - **Sharing Settings** - Shared / Exclusive
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-create-02.png) HTTP Proxy Configuration Form
+>  ![Tunnel snapshot](./images/snapshot-tunnel-create-02.png) HTTP Proxy Configuration Form
 > 
 > Description: Shows name, port, transport mode and other configuration items
 
@@ -138,7 +138,7 @@ After successful creation:
 1. Click **View Details**
 2. Click **Start** button
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-01.png)  Tunnel Startup Process
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-01.png)  Tunnel Startup Process
 > 
 > Description: Shows start button, loading state, success message
 
@@ -195,7 +195,7 @@ Click **View Details** button on tunnel card.
 - **Created At**
 - **Updated At**
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-03.png) Tunnel Details - Basic Info
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-03.png) Tunnel Details - Basic Info
 > 
 > Description: Shows name, app, Edge, timestamps and other info
 
@@ -207,7 +207,7 @@ Shows available remote access addresses:
 - **Custom Domain** - If configured
 - **CNAME Status** - DNS verification status
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-04.png) Tunnel Details - Remote Addresses
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-04.png) Tunnel Details - Remote Addresses
 > 
 > Description: Shows multiple addresses, copy buttons, CNAME status
 
@@ -220,7 +220,7 @@ Shows all channels under the tunnel:
 | VNC Channel | TCP | 5900 | 12345 | Running |
 | VNC Channel | UDP | 5900 | 12345 | Running |
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-06.png) Tunnel Details - Channel List
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-06.png) Tunnel Details - Channel List
 > 
 > Description: Shows channel key, protocol, port binding, status
 
@@ -241,7 +241,7 @@ Some apps provide additional tabs:
 - **Connection Status** - Shows VNC service status
 - **Remote Desktop Snapshot** - Shows remote desktop preview
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-status-07.png) Tunnel Details - ARD Custom Tab
+>  ![Tunnel snapshot](./images/snapshot-tunnel-status-07.png) Tunnel Details - ARD Custom Tab
 > 
 > Description: Shows connection status, desktop snapshot
 
@@ -291,7 +291,7 @@ Currently not supported, need to recreate tunnel.
    - Role: **Consumer**
    - View remote address, access service
 
-> 📸  ![Tunnel snapshot](./images/snapshot-tunnel-status-08.png) Multi-Device Collaboration Diagram
+>   ![Tunnel snapshot](./images/snapshot-tunnel-status-08.png) Multi-Device Collaboration Diagram
 > 
 > Description: Shows Publisher and Consumer devices, tunnel sharing relationship
 
@@ -352,7 +352,7 @@ Top of Tunnels page displays statistics:
 - **Inbound Traffic** - Received data volume
 - **Outbound Traffic** - Sent data volume
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-list.png) Statistics Cards
+>  ![Tunnel snapshot](./images/snapshot-tunnel-list.png) Statistics Cards
 > 
 > Description: Shows 4 statistical metrics
 

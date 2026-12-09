@@ -30,7 +30,7 @@
 2. 雙擊執行安裝嚮導
 3. 按提示完成安裝
 
-### Linux
+### Linux Desktop
 
 ```bash
 # 下載 AppImage
@@ -38,13 +38,76 @@ chmod +x yat-*.AppImage
 ./yat-*.AppImage
 ```
 
-### 驗證安裝
+### Linux CLI
 
-啟動後，您應該看到 YAT 的主介面：
+適用於伺服器、容器和其他無圖形介面的 Linux 環境。以下命令基於 Linux CLI 版本說明。
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-login.png)YAT 主介面 - 首次啟動
+#### 系統需求
+
+- Linux x86_64 / aarch64
+- Linux 核心版本 5.6 或以上，並支援 WireGuard
+- root 權限或 `CAP_NET_ADMIN`
+- 使用 Docker 映像檔時需要 Docker 20.10+
+
+#### 方式一：使用 Docker 執行
+
+```bash
+# 取得映像檔（支援 amd64 / arm64）
+docker pull registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+
+# 啟動用戶端和 Web Dashboard
+docker run --name yat-client \
+  --stop-timeout 60 \
+  --cap-add NET_ADMIN \
+  --device /dev/net/tun \
+  -p 127.0.0.1:9909:9909 \
+  --mount type=volume,src=yat-client-config,dst=/root/.config/yat \
+  registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+```
+
+接著開啟 `http://127.0.0.1:9909`，進入 **Settings** 頁面，匯入從桌面用戶端匯出的 `share.json`。
+
+#### 方式二：執行 CLI 二進位檔
+
+```bash
+# 下載符合架構的二進位檔，並加入可執行權限
+chmod +x yat-client
+
+# 匯入網路設定包
+sudo yat-client import share.json
+
+# 啟動前景 owner 和 Web Dashboard
+sudo yat-client serve --listen 127.0.0.1:9909
+```
+
+開啟 `http://127.0.0.1:9909` 管理連線。如果需要指令碼化或臨時使用，可以執行 `sudo yat-client start`，在不啟動 Web UI 的情況下連線。
+
+常用命令：
+
+| 命令 | 說明 |
+|------|------|
+| `yat-client import <share.json>` | 匯入網路設定包 |
+| `yat-client serve [--listen ADDR]` | 以前景 owner 方式執行，並啟用 Web Dashboard |
+| `yat-client start` | 以前景連線模式執行，不啟用 Web UI |
+| `yat-client status` | 檢視已儲存的網路狀態 |
+| `yat-client leave` | 離開網路並拆除 WireGuard 介面 |
+| `yat-client cert-info` | 檢視憑證資訊 |
+
+> 💡 建立或更新 WireGuard 介面需要 root 權限或 `CAP_NET_ADMIN`。在 `import`、`serve` 等命令之間切換時，請使用相同身分和設定目錄。
+
+---
+
+## ⚡ 快速預覽 YAT Tunnel 能力
+
+[YAT Dashboard](https://dash.tunnel6.com) 是用於在瀏覽器中管理 YAT 帳戶和資源的 Web 控制台。可作為帳戶存取與隧道管理的中心入口。
+
+1. 開啟 [https://dash.tunnel6.com](https://dash.tunnel6.com)
+2. 使用 YAT 帳戶登入
+3. 在 Dashboard 中管理隧道、Edge 伺服器和相關資源
+
+>  ![YAT Dashboard](../images/Screenshot-dash.png) YAT Dashboard
 > 
-> 說明：顯示歡迎頁面、登入按鈕、功能介紹
+> 說明：顯示 Dashboard 導覽和資源管理畫面。
 
 ---
 
@@ -92,7 +155,7 @@ Edge 伺服器是 YAT 網路的中轉節點。對於新使用者，我們建議�
 3. 選擇一個可用的 Edge 伺服器
 4. 點選 **訂閱** 按鈕
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-edge-market.png) Edge 市場頁面
+>  ![Tunnel snapshot](../../guide/images/snapshot-edge-market.png) Edge 市場頁面
 > 
 > 說明：顯示可訂閱的 Edge 列表、訂閱按鈕
 
@@ -179,7 +242,7 @@ https://abc123-def456.myroxy.dev
 2. 在瀏覽器中開啟
 3. 您應該看到與 `http://localhost:8080` 相同的內容
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-02.png)  瀏覽器訪問遠端地址
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-02.png)  瀏覽器訪問遠端地址
 > 
 > 說明：顯示通過 YAT 隧道訪問的網頁
 
@@ -258,6 +321,8 @@ https://abc123-def456.myroxy.dev
 - [YAT 是什麼](what-is-yat.md) - 瞭解 YAT 的核心功能
 - [隧道管理](tunnel-management.md) - 深入學習隧道管理
 - [Edge 伺服器管理](edge/management.md) - 部署和管理 Edge
+- [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux 用戶端版本說明和 CLI 用法
+- [YAT Dashboard](https://dash.tunnel6.com) - 用於管理 YAT 資源的 Web 控制台
 - [常見問題](faq.md) - 解決常見問題
 
 ---

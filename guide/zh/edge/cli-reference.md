@@ -147,10 +147,13 @@ edge server restart [flags]
 
 **参数**：
 
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--config` | `~/.yat/config.yml` | 配置文件路径 |
-| `--pid-file` | `~/.edge/RUNNING` | PID 文件路径 |
+| 参数 | 缩写 | 默认值 | 说明 |
+|------|------|--------|------|
+| `--config` | `-c` | `~/.yat/config.yml` | 配置文件路径 |
+| `--pid-file` | | 平台默认 | PID 文件路径，如 Linux 下为 `/var/lib/edge/RUNNING`，macOS 下为 `~/.edge/RUNNING` |
+| `--sock-file` | | 平台默认 | IPC socket 路径，如 Linux 下为 `/var/lib/edge/.edge.sock`，macOS 下为 `~/.edge/.edge.sock` |
+
+`restart` 也支持与 `server start` 相同的隧道、通道、证书、日志、证书算法和启动配置覆盖参数。
 
 **示例**：
 

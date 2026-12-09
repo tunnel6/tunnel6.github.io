@@ -77,7 +77,7 @@ WireGuard networking is YAT's advanced networking feature that uses the WireGuar
    - **CIDR**: Recommended `10.0.0.0/24` (supports 254 devices)
    - **Relay Mode**: Choose `optional` (recommended) or `force`
 
-> 📸 ![Networking snapshot](./images/snapshot-networking-create-en.png) Create WireGuard network dialog
+>  ![Networking snapshot](./images/snapshot-networking-create-en.png) Create WireGuard network dialog
 > 
 > Description: Shows network name, CIDR input, relay mode selection
 
@@ -91,7 +91,7 @@ After creating the network, add your current device:
 2. Wait for IP address assignment
 3. Device status changes to **Online**
 
-> 📸 ![Networking snapshot](./images/snapshot-networkinfo-join-en.png) Network detail page - Join local device button
+>  ![Networking snapshot](./images/snapshot-networkinfo-join-en.png) Network detail page - Join local device button
 > 
 > Description: Shows network card, join button, member list
 
@@ -121,7 +121,7 @@ ping 10.0.0.3
 64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=2.5ms
 ```
 
-> 📸 ![Networking snapshot](./images/snapshot-networkinfo-members-en.png) Network member list - showing online status and IPs
+>  ![Networking snapshot](./images/snapshot-networkinfo-members-en.png) Network member list - showing online status and IPs
 > 
 > Description: Shows member list, IP addresses, online status, connection quality
 
@@ -203,7 +203,7 @@ Device A ──Direct only──► Device B
 3. Modify **Relay Mode**
 4. After saving, all members sync automatically
 
-> 📸 ![Networking snapshot](./images/snapshot-networkinfo-settting-relay-en.png) Network settings dialog - relay mode selection
+>  ![Networking snapshot](./images/snapshot-networkinfo-settting-relay-en.png) Network settings dialog - relay mode selection
 > 
 > Description: Shows three relay mode options
 
@@ -324,7 +324,7 @@ Device A (192.168.1.100:51820) ──UDP──► Device B (192.168.1.101:51820)
 #### Relay Path
 
 ```
-Device A ──UDP──► Edge (public-ip:WG-port) ──Kernel Forward──► Device B
+Device A ──UDP──► Edge (public-ip:WG-port) ──Session Switch──► Device B
 ```
 
 **Triggers**:
@@ -334,7 +334,6 @@ Device A ──UDP──► Edge (public-ip:WG-port) ──Kernel Forward──�
 
 **Edge Relay Mechanism**:
 - All peers connect to the same WG interface port
-- Edge uses kernel forwarder (nftables + ip_forward) to forward encrypted packets within the same interface
 - No additional per-peer relay ports needed
 
 ### P2P Session Status & Health Indicators
@@ -466,7 +465,6 @@ Enables WireGuard functionality. Edge will:
 
 Controls business relay:
 
-- `true`: Enables kernel forwarder relay forwarding (nftables + ip_forward)
 - `false`: Only keeps observation interface, no relay support
 
 ::: tip
@@ -525,11 +523,6 @@ sudo ss -ulnp | grep edge
 # Should see:
 # udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("edge",pid=1234))
 ```
-
-::: tip
-Edge relay uses kernel forwarder to forward traffic within the same WG interface.
-No additional per-peer relay ports needed. Just allow the WG interface port.
-:::
 
 ### Common Configuration Issues
 
@@ -599,7 +592,7 @@ This is security design. YAT doesn't auto-add devices to networks, requiring exp
 2. Click and wait for IP assignment
 3. Device status **Online** means join successful
 
-> 📸![Networking snapshot](./images/snapshot-networking-create-en.png)Join local device button
+> ![Networking snapshot](./images/snapshot-networking-create-en.png)Join local device button
 > 
 > Description: Shows join button on network card
 
@@ -966,11 +959,6 @@ sudo ss -ulnp | grep edge
 # udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("edge",pid=1234))
 ```
 
-::: tip
-Edge relay uses kernel forwarder to forward within the same WG interface.
-All peers share the same WG port. No need to check additional per-peer relay ports.
-:::
-
 #### 2. Check Target Endpoint
 
 ```bash
@@ -989,23 +977,9 @@ If endpoint empty, relay can't forward.
 # View relay forwarding logs
 journalctl -u edge -f | grep -i relay
 
-# Should see nft counter growing:
-# yat_relay  chain forward  accept
 ```
 
-::: tip
-Edge relay uses kernel forwarder to forward within the same WG interface.
-All peers share the same WG port. No need to check additional per-peer relay ports.
-:::
-
 #### 4. Understand Current Limitations
-
-::: warning Important
-The kernel forwarder relies on `ip_forward` for same-interface forwarding,
-preserving the original source IP. However, in strict endpoint-dependent
-NAT environments, direct peer connections may still be limited.
-We recommend using `optional` mode as the preferred setting.
-:::
 
 **Temporary Solutions**:
 - Use `optional` mode, prioritize direct connection

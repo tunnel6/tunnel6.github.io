@@ -57,11 +57,6 @@ CNAME は特定の Edge を指します。新しい値へ DNS レコードを更
 ### ping は通るがポートが応答しない
 WireGuard の経路は機能しています。対象サービスの待ち受け状態とシステムのファイアウォールを確認してください。
 
-### Docker が転送をブロックする
-`DOCKER-USER` と nftables / iptables legacy の関係を確認してください。詳細は [Edge WireGuard 設定](./edge/wireguard.md#docker-host-iptables-interference) にあります。
-
-## パフォーマンス
-
 ### Edge の CPU 使用率が高い
 接続数を減らし、ログレベルを `WARN` または `ERROR` に下げ、実際のトラフィックに見合うハードウェアへ増強します。
 

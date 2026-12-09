@@ -25,15 +25,86 @@
 2. ウィザードに従ってインストールします。
 3. 完了後、YAT を起動します。
 
-### Linux
+### Linux Desktop
+
 ```bash
+# AppImage をダウンロード
 chmod +x yat-*.AppImage
 ./yat-*.AppImage
 ```
 
-アプリが起動してサインイン画面が表示されればインストール成功です。
+### Linux CLI
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-login.png) 初回起動時の YAT 画面
+サーバー、コンテナ、GUI のない Linux 環境では Linux CLI クライアントを使用します。以下のコマンドは Linux リリースノートに基づいています。
+
+#### 要件
+
+- Linux x86_64 / aarch64
+- WireGuard に対応した Linux カーネル 5.6 以降
+- root 権限または `CAP_NET_ADMIN`
+- Docker イメージを使用する場合は Docker 20.10 以降
+
+#### 方法 1：Docker で実行
+
+```bash
+# イメージを取得（amd64 / arm64 に対応）
+docker pull registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+
+# クライアントと Web Dashboard を起動
+docker run --name yat-client \
+  --stop-timeout 60 \
+  --cap-add NET_ADMIN \
+  --device /dev/net/tun \
+  -p 127.0.0.1:9909:9909 \
+  --mount type=volume,src=yat-client-config,dst=/root/.config/yat \
+  registry.cn-beijing.aliyuncs.com/pei/yat-fe-linux:latest
+```
+
+`http://127.0.0.1:9909` を開き、**Settings** でデスクトップクライアントからエクスポートした `share.json` をインポートします。
+
+#### 方法 2：CLI バイナリを実行
+
+```bash
+# アーキテクチャに合わせてバイナリをダウンロードし、実行権限を付与
+chmod +x yat-client
+
+# ネットワーク構成パッケージをインポート
+sudo yat-client import share.json
+
+# フォアグラウンド owner と Web Dashboard を起動
+sudo yat-client serve --listen 127.0.0.1:9909
+```
+
+`http://127.0.0.1:9909` を開いて接続を管理します。スクリプトや一時的な利用では、Web UI なしで接続する `sudo yat-client start` を使用できます。
+
+主なコマンド：
+
+| コマンド | 説明 |
+|----------|------|
+| `yat-client import <share.json>` | ネットワーク構成パッケージをインポート |
+| `yat-client serve [--listen ADDR]` | フォアグラウンド owner と Web Dashboard を実行 |
+| `yat-client start` | Web UI なしでフォアグラウンド接続モードを実行 |
+| `yat-client status` | 保存済みネットワーク状態を表示 |
+| `yat-client leave` | ネットワークから離脱し WireGuard インターフェースを削除 |
+| `yat-client cert-info` | 証明書情報を表示 |
+
+> 💡 WireGuard インターフェースの作成または更新には root 権限または `CAP_NET_ADMIN` が必要です。`import`、`serve` などのコマンドを切り替えるときは、同じ身分と設定ディレクトリを使用してください。
+
+---
+
+## ⚡ YAT Tunnel の機能をすぐに確認
+
+[YAT Dashboard](https://dash.tunnel6.com) は、ブラウザーで YAT アカウントとリソースを管理するための Web コンソールです。アカウントアクセスとトンネル管理の中心的な入口として利用できます。
+
+1. [https://dash.tunnel6.com](https://dash.tunnel6.com) を開きます
+2. YAT アカウントでサインインします
+3. Dashboard でトンネル、Edge、関連リソースを管理します
+
+>  ![YAT Dashboard](../images/Screenshot-dash.png) YAT Dashboard
+> 
+> 説明：Dashboard のナビゲーションとリソース管理画面を表示します。
+
+---
 
 ## 手順 2：サインイン
 
@@ -53,7 +124,7 @@ Edge は外部トラフィックの入口です。公式ノード、他のデバ
 3. **Subscribe** をクリックします。
 4. ノードが利用可能になっていることを確認します。
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-edge-market.png) Edge 一覧
+>  ![Tunnel snapshot](../../guide/images/snapshot-edge-market.png) Edge 一覧
 
 ## 手順 4：最初のトンネルを作成
 
@@ -76,9 +147,9 @@ npx serve -l 3000 .
 5. ローカルアドレスに `127.0.0.1:3000` を入力します。
 6. 保存します。
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-01.png) アプリ選択
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-02.png) HTTP プロキシ設定
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-03.png) 作成確認
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-01.png) アプリ選択
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-02.png) HTTP プロキシ設定
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-create-03.png) 作成確認
 
 ## 手順 5：起動して確認
 
@@ -89,8 +160,8 @@ npx serve -l 3000 .
 
 ローカルサービスの内容が表示されれば成功です。
 
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-01.png) 起動処理
-> 📸 ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-02.png) ブラウザーからのアクセス
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-01.png) 起動処理
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-02.png) ブラウザーからのアクセス
 
 ## 確認リスト
 
@@ -120,6 +191,8 @@ npx serve -l 3000 .
 - [アプリと拡張機能](./apps-and-extensions.md)
 - [カスタムドメイン](./custom-domains.md)
 - [トランスポートモード](./transport-modes.md)
+- [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux クライアントのリリースノートと CLI の使い方
+- [YAT Dashboard](https://dash.tunnel6.com) - YAT リソースを管理する Web コンソール
 
 ---
 *YAT Team*

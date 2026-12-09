@@ -13,7 +13,7 @@
 
 After subscribing, the Edge appears in **My Edges** and can be selected when you create a tunnel.
 
-> 📸 ![Edge snapshot](/guide/images/snapshot-edge-market.png) Edge marketplace
+>  ![Edge snapshot](/guide/images/snapshot-edge-market.png) Edge marketplace
 
 ## Unsubscribe
 

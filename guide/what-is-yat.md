@@ -184,19 +184,19 @@ Edge server is a node in the YAT network, responsible for traffic forwarding, se
 
 ### Main Interface
 
-> 📸 **![Tunnel snapshot](./images/snapshot-tunnel-list.png)** Main interface screenshot
+>  **![Tunnel snapshot](./images/snapshot-tunnel-list.png)** Main interface screenshot
 > 
 > Description: Shows tunnel list, statistics cards, create button
 
 ### Tunnel Details
 
-> 📸  **Tunnel details page**
+>   **Tunnel details page**
 > ![Tunnel snapshot](./images/snapshot-tunnel-detail.png)
 > Description: Shows tunnel status, remote addresses, channel list, action buttons
 
 ### Edge Management
 
-> 📸  Edge management page
+>   Edge management page
 > [![Edge manage snapshot](./images/snapshot-edge-manage.png)](./images/snapshot-edge-manage.png)
 > Description: Shows Edge list, deployment dialog, subscription marketplace
 

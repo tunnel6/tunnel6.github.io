@@ -60,7 +60,7 @@ In YAT, an **App** is a definition of specific remote access capabilities, inclu
 - Sharing settings
 ```
 
-> 📸 ![Edge snapshot](./images/snapshot-ext-http.png) HTTP Proxy Configuration Form
+>  ![Edge snapshot](./images/snapshot-ext-http.png) HTTP Proxy Configuration Form
 > 
 > Description: Shows port input, transport mode selection
 
@@ -190,7 +190,7 @@ For security reasons, extensions **cannot**:
 2. View installed extensions list
 3. Confirm extension status is **Enabled**
 
-> 📸 ![Edge snapshot](./images/snapshot-ext-01.png)  Extension Management Page
+>  ![Edge snapshot](./images/snapshot-ext-01.png)  Extension Management Page
 > 
 > Description: Shows installed extensions, enable/disable toggles, uninstall buttons
 
@@ -214,7 +214,7 @@ ARD (Apple Remote Desktop) extension is YAT's first official extension for macOS
 - 🔐 **Secure Transmission** - mTLS encryption
 - 🌐 **Multiple Transport Modes** - Relay / P2P / WireGuard
 - 👥 **Role Separation** - Publisher / Consumer
-- 📸 **Desktop Snapshot** - Real-time preview
+-  **Desktop Snapshot** - Real-time preview
 
 ### Prerequisites
 
@@ -236,7 +236,7 @@ ARD (Apple Remote Desktop) extension is YAT's first official extension for macOS
 2. Enable **Screen Sharing** or **Remote Management**
 3. Set access permissions
 
-> 📸 ![Tunnel snapshot](./images/snapshot-ext-ard-tunrnon.png) macOS Screen Sharing Settings
+>  ![Tunnel snapshot](./images/snapshot-ext-ard-tunrnon.png) macOS Screen Sharing Settings
 > 
 > Description: Shows sharing toggle, permission settings
 
@@ -287,7 +287,7 @@ On Consumer device:
 2. Open VNC client
 3. Paste address and connect
 
-> 📸 ![Tunnel snapshot](./images/snapshot-ext-ard-vncconnect.png) VNC Client Connection Interface
+>  ![Tunnel snapshot](./images/snapshot-ext-ard-vncconnect.png) VNC Client Connection Interface
 > 
 > Description: Shows VNC client, address input, connect button
 

@@ -20,7 +20,7 @@ docs/how-to-use/
 │   ├── wireguard.md              # WireGuard config (269 lines)
 │   ├── config-reference.md       # Config reference (433 lines)
 │   ├── cli-reference.md          # CLI reference (457 lines)
-│   ├── startup-params.md         # Startup params (141 lines)
+│   ├── startup-params.md         # Startup params (212 lines)
 │   └── faq.md                    # Edge FAQ (110 lines)
 ├── 05-apps-and-extensions.md     # Apps and Extensions (485 lines)
 ├── 06-custom-domains.md          # Custom Domains (308 lines)
@@ -40,7 +40,7 @@ docs/how-to-use/
 | 01-what-is-yat.md | 278 | 8 | 3 |
 | 02-quick-start.md | 263 | 6 | 6 |
 | 03-tunnel-management.md | 461 | 8 | 9 |
-| edge/* (7 files) | 1,691 | 7 | 6 |
+| edge/* (7 files) | 1,908 | 7 | 6 |
 | 05-apps-and-extensions.md | 485 | 7 | 5 |
 | 06-custom-domains.md | 308 | 6 | 3 |
 | 07-transport-modes.md | 324 | 7 | 1 |
@@ -61,7 +61,7 @@ docs/how-to-use/
 - ✅ System architecture overview (ASCII diagrams)
 - ✅ Comparison table with other tunneling tools
 - ✅ Security features introduction
-- 📸 Requires 3 interface screenshots
+-  Requires 3 interface screenshots
 
 #### 2. Quick Start
 - ✅ Install YAT client (macOS/Windows/Linux)
@@ -69,7 +69,7 @@ docs/how-to-use/
 - ✅ Subscribe to Edge server
 - ✅ Create first HTTP tunnel
 - ✅ 5-minute experience guide
-- 📸 Requires 6 step-by-step screenshots
+-  Requires 6 step-by-step screenshots
 
 ### Core Features (3 documents)
 
@@ -80,7 +80,7 @@ docs/how-to-use/
 - ✅ Tunnel sharing and collaboration (Actor model)
 - ✅ Delete tunnels
 - ✅ Tunnel statistics
-- 📸 Requires 9 screenshots (most)
+-  Requires 9 screenshots (most)
 
 #### 4. Edge Server Management
 - ✅ Edge server architecture and startup process
@@ -90,7 +90,7 @@ docs/how-to-use/
 - ✅ Edge marketplace
 - ✅ Domain and health check
 - ✅ systemd configuration example
-- 📸 Requires 6 screenshots
+-  Requires 6 screenshots
 
 #### 5. Apps and Extensions
 - ✅ Built-in apps introduction (HTTP/TCP/UDP)
@@ -98,7 +98,7 @@ docs/how-to-use/
 - ✅ Install extensions (marketplace + local)
 - ✅ Complete ARD remote desktop usage guide
 - ✅ Extension development quick start
-- 📸 Requires 5 screenshots
+-  Requires 5 screenshots
 
 ### Advanced Features (3 documents)
 
@@ -108,7 +108,7 @@ docs/how-to-use/
 - ✅ DNS record setup (Cloudflare/Alibaba Cloud/Tencent Cloud)
 - ✅ Certificate management (auto-issue/renewal)
 - ✅ CNAME verification troubleshooting
-- 📸 Requires 3 screenshots
+-  Requires 3 screenshots
 
 #### 7. Transport Modes and Protocols
 - ✅ Relay mode
@@ -117,7 +117,7 @@ docs/how-to-use/
 - ✅ Detailed comparison table for three modes
 - ✅ Selection decision tree
 - ✅ Auto fallback mechanism
-- 📸 Requires 1 screenshot
+-  Requires 1 screenshot
 
 #### 8. Multi-Device and Role Management
 - ✅ Actor model overview
@@ -126,7 +126,7 @@ docs/how-to-use/
 - ✅ Session ID format and lifecycle
 - ✅ Device management
 - ✅ Permission matrix table
-- 📸 Requires 1 screenshot
+-  Requires 1 screenshot
 
 ### Settings and Maintenance (2 documents)
 
@@ -136,7 +136,7 @@ docs/how-to-use/
 - ✅ Language and theme (Light/Dark/System)
 - ✅ Data management (export/import/backup)
 - ✅ Security settings
-- 📸 Requires 3 screenshots
+-  Requires 3 screenshots
 
 #### 10. FAQ
 - ✅ Installation issues (6 Q&As)
@@ -148,7 +148,7 @@ docs/how-to-use/
 - ✅ Network issues (3 Q&As)
 - ✅ Advanced issues (4 Q&As)
 - ✅ General troubleshooting steps
-- 📸 No screenshots needed
+-  No screenshots needed
 
 ---
 
@@ -178,7 +178,7 @@ Related Document Links
 - ✅ **ASCII Diagrams** - Architecture, workflows
 - ✅ **Emoji Icons** - Improve readability
 - ✅ **Blockquotes** - Tips, warnings
-- 📸 **Screenshot Placeholders** - 37 reserved locations
+-  **Screenshot Placeholders** - 37 reserved locations
 
 ### 3. Highly Practical
 
@@ -201,7 +201,7 @@ Custom Domains ← Account Settings ← FAQ
 
 ---
 
-## 📸 Screenshot Checklist
+##  Screenshot Checklist
 
 See [SCREENSHOTS.md](./SCREENSHOTS.md) for details
 

@@ -76,7 +76,7 @@ Value: abc123-def456.edge.myroxy.dev
 TTL: 300
 ```
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain.png) DNS Configuration Example
+>  ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain.png) DNS Configuration Example
 > 
 > Description: Shows DNS provider backend, CNAME record configuration
 
@@ -92,7 +92,7 @@ TCP/UDP tunnels **do not support** custom domains, can only use IP:Port.
 4. Enter your domain
 5. Click **Save**
 
-> 📸 ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain-setup.png) YAT Custom Domain Configuration
+>  ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain-setup.png) YAT Custom Domain Configuration
 > 
 > Description: Shows domain input, save button, verification status
 
