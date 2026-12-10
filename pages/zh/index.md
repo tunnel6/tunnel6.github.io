@@ -2,51 +2,52 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — 零信任隧道与 WireGuard 组网
-description: 构建基于身份的私有网络，通过认证隧道发布本地服务，或使用 WireGuard 组建设备互联虚拟局域网。
+title: YAT — 零信任内网穿透与后量子加密私网
+description: 开源可自托管的零信任网络与内网穿透工具。无需开放公网端口，一键发布本地应用，或基于 WireGuard 组建后量子加密私有局域网，支持全平台与 CLI。
+
 ---
 
 <HomeLanding
-  badge="现已支持 WireGuard 组网"
+  badge="现已全面支持后量子加密 (PQC)"
   title="你的零信任网络。"
-  titleAccent="隧道与虚拟局域网。"
-  description="YAT 将基于身份的服务隧道与 WireGuard 组网结合：发布本地应用，把设备接入加密虚拟局域网，无需开放入站端口即可保持访问可控。"
+  titleAccent="内网穿透与后量子加密私网二合一。"
+  description="无需暴露公网端口，一键发布本地应用、组建抗量子加密局域网。开源支持自托管，通过全平台桌面端、Linux CLI 与 Web 控制台，让连接与数据完全由你掌控。"
   :primary-action="{ text: '免费开始', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=zh-CN' ,target:'_blank'}"
   :secondary-action="{ text: '下载客户端', link: '/zh/download' }"
   github-action="查看 GitHub"
-  :hero-chips="['零信任身份', '服务隧道', 'WireGuard 虚拟局域网', 'mTLS 端到端']"
+  :hero-chips="['后量子安全加密','安全内网穿透','开源可自托管','零信任身份', '服务隧道', 'WireGuard 虚拟局域网', 'mTLS 端到端']"
   capability-eyebrow="平台能力"
   capability-title="一套像生产基础设施一样可控的私有网络"
   :capabilities="[
     {
-      icon: '🔐',
-      title: '零信任连接',
-      description: '设备和 Edge 节点使用 mTLS 双向认证；访问由身份决定，而不是由网络位置或开放端口决定。'
-    },
-    {
       icon: '🛰️',
-      title: '隧道与虚拟局域网',
-      description: '发布 HTTP、TCP 和桌面服务，或创建 WireGuard 网络，让多台设备安全互联。'
+      title: '安全穿透与抗量子私网',
+      description: '通过加密隧道一键发布 HTTP、TCP 与远程桌面服务，或组建由后量子加密保护的私有虚拟局域网。'
     },
     {
-      icon: '🧩',
-      title: '可扩展设计',
-      description: '发布 HTTP、TCP 和远程桌面服务，并用自定义应用扩展客户端能力。'
+      icon: '🔐',
+      title: '零信任 mTLS 双向认证',
+      description: '设备与 Edge 节点间强制执行双向 TLS 认证，访问权限严格绑定身份标识，彻底告别公网端口暴露。'
+    },
+    {
+      icon: '⚡',
+      title: '智能 P2P 与全端协同',
+      description: '自动分配内网 IP 并探测局域网路径，在 P2P 直连与中继间无缝切换；覆盖全平台桌面端、Linux CLI 与 Web 控制台。'
     },
     {
       icon: '📦',
-      title: '生产级部署',
-      description: '在 Linux 上自托管 Edge，支持部署脚本、守护进程和运行状态可见。'
+      title: '支持自托管的生产级部署',
+      description: '支持在 Linux 服务器一键私有化部署 Edge 节点，提供守护进程模式、自动化脚本与实时健康状态监控。'
     },
     {
       icon: '🌐',
-      title: '自定义域名',
-      description: '携带自己的域名，配置 CNAME，让流量经过你掌控的 Edge 节点。'
+      title: '自定义域名完全自主',
+      description: '绑定自有域名并配置 CNAME 解析，所有流量均通过你完全掌控的 Edge 节点进行 TLS 终结与转发。'
     },
     {
-      icon: '👥',
-      title: '智能设备组网',
-      description: 'WireGuard 自动分配子网 IP，识别局域网路径，并在直连和中继之间选择最佳路由。'
+      icon: '🧩',
+      title: '开源架构与灵活扩展',
+      description: '核心代码透明开源，支持通过自定义应用与接口自由扩展客户端能力，轻松融入各类自动化运维工作流。'
     }
   ]"
   workflow-eyebrow="工作方式"

@@ -2,15 +2,16 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — ゼロトラストトンネルと WireGuard ネットワーク
-description: 識別情報に基づくプライベートネットワークを構築し、認証済みトンネルでローカルサービスを公開するか、WireGuard でデバイス間の仮想 LAN を構築します。
+title: YAT — ゼロトラスト・トンネル＆耐量子プライベート網
+description: オープンソース・セルフホスト対応のゼロトラスト網。ポート開放不要の暗号化リバースプロキシと、WireGuard ベースの耐量子暗号プライベートLANをこれひとつで実現。
+
 ---
 
 <HomeLanding
   badge="WireGuard ネットワーク対応"
-  title="あなたのゼロトラストネットワーク。"
-  titleAccent="トンネルと仮想 LAN。"
-  description="YAT は識別情報に基づくサービストンネルと WireGuard ネットワークを組み合わせます。ローカルアプリを公開し、デバイスを暗号化された仮想 LAN に接続して、受信ポートを開かずにアクセスを管理できます。"
+  title="Zero Trust 網"
+  titleAccent="暗号化トンネルと耐量子LANを統合。"
+  description="インバウンドポート開放不要でローカル公開と量子耐性LANを実現。オープンソースかつセルフホスト対応で、デスクトップ・Linux CLI・Webダッシュボードから自在に制御できます。"
   :primary-action="{ text: '無料で始める', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=ja', target: '_blank' }"
   :secondary-action="{ text: 'クライアントをダウンロード', link: '/ja/download.html' }"
   github-action="GitHub を見る"
@@ -19,34 +20,34 @@ description: 識別情報に基づくプライベートネットワークを構�
   capability-title="本番インフラと同じ管理性を持つプライベートネットワーク"
   :capabilities="[
     {
-      icon: '🔐',
-      title: 'ゼロトラスト接続',
-      description: 'デバイスと Edge ノードは mTLS で相互認証します。アクセスは識別情報で決まり、ネットワーク位置や開放ポートでは決まりません。'
-    },
-    {
       icon: '🛰️',
-      title: 'トンネルと仮想 LAN',
-      description: 'HTTP、TCP、デスクトップサービスを公開するか、WireGuard ネットワークで複数デバイスを安全に接続します。'
+      title: '暗号化トンネル＆耐量子LAN',
+      description: 'HTTP・TCP・リモートデスクトップの安全な外部公開と、耐量子暗号で保護されたプライベート網の構築をこれひとつで実現。'
     },
     {
-      icon: '🧩',
-      title: '拡張設計',
-      description: 'HTTP、TCP、リモートデスクトップサービスを公開し、カスタムアプリでクライアント機能を拡張します。'
+      icon: '🔐',
+      title: 'ゼロトラスト mTLS 認証',
+      description: '端末と Edge ノード間で相互 TLS 認証を実施。IP アドレスやポート開放に頼らず、ID ベースで厳格にアクセスを制御します。'
+    },
+    {
+      icon: '⚡',
+      title: 'インテリジェント経路制御',
+      description: 'サブネット IP の自動割り当てと LAN 判定により、P2P 直接接続とリレーから最適経路を自動選択。デスクトップ・CLI・Web から一括管理。'
     },
     {
       icon: '📦',
-      title: '本番運用デプロイ',
-      description: 'Linux で Edge を自己ホストし、デプロイスクリプト、デーモン、実行状態の可視化を利用できます。'
+      title: 'セルフホスト＆本番運用',
+      description: 'Linux サーバーへ独自 Edge ノードを簡単デプロイ。導入スクリプト、デーモン化、稼働状況のリアルタイム可視化を完備。'
     },
     {
       icon: '🌐',
-      title: 'カスタムドメイン',
-      description: '独自ドメインと CNAME を設定し、自分が管理する Edge ノード経由で通信できます。'
+      title: '独自ドメイン完全管理',
+      description: 'お持ちのドメインと CNAME を設定するだけで、自社管理下の Edge ノード経由で安全に TLS 終端・ルーティングできます。'
     },
     {
-      icon: '👥',
-      title: 'スマートなデバイスネットワーク',
-      description: 'WireGuard がサブネット IP を自動割り当てし、LAN 経路を判定して直接接続とリレーの最適な経路を選択します。'
+      icon: '🧩',
+      title: 'オープンソース＆高い拡張性',
+      description: '透明性の高いオープンソース設計。カスタムアプリや連携機能でクライアントを柔軟に拡張し、既存の開発フローに統合できます。'
     }
   ]"
   workflow-eyebrow="仕組み"

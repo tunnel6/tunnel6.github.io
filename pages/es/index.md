@@ -2,15 +2,16 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — Tuneles zero trust y redes WireGuard
-description: Construye redes privadas basadas en identidad, publica servicios locales mediante túneles autenticados o crea una LAN virtual WireGuard entre dispositivos.
+title: YAT — Túneles Zero-Trust y Redes Privadas Poscuánticas
+description: Redes Zero-Trust de código abierto y autoalojables. Publica apps locales con proxy inverso cifrado o crea una LAN poscuántica con WireGuard sin abrir puertos.
+
 ---
 
 <HomeLanding
   badge="WireGuard ya está disponible"
-  title="Tu red zero trust."
-  titleAccent="Tuneles y LAN virtual."
-  description="YAT combina túneles de servicios basados en identidad con redes WireGuard: publica aplicaciones locales, conecta dispositivos a una LAN virtual cifrada y mantiene el acceso controlado sin abrir puertos entrantes."
+  title="Tu red"
+  titleAccent="Zero-Trust. / poscuántica. / con túneles seguros."
+  description="Publica apps locales y conecta tus dispositivos en una LAN poscuántica sin abrir puertos de entrada. De código abierto y autoalojable, con control total desde escritorio, Linux CLI y panel web."
   :primary-action="{ text: 'Empezar gratis', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=es', target: '_blank' }"
   :secondary-action="{ text: 'Descargar cliente', link: '/es/download.html' }"
   github-action="Ver GitHub"
@@ -19,34 +20,34 @@ description: Construye redes privadas basadas en identidad, publica servicios lo
   capability-title="Una red privada con el control de infraestructura de producción"
   :capabilities="[
     {
-      icon: '🔐',
-      title: 'Conexión zero trust',
-      description: 'Los dispositivos y nodos Edge se autentican mutuamente con mTLS; el acceso depende de la identidad, no de la ubicación de red ni de puertos abiertos.'
-    },
-    {
       icon: '🛰️',
-      title: 'Tuneles y LAN virtual',
-      description: 'Publica servicios HTTP, TCP y de escritorio, o crea redes WireGuard para interconectar varios dispositivos con seguridad.'
+      title: 'Túneles y LAN poscuánticas',
+      description: 'Publica servicios HTTP, TCP y escritorio remoto mediante túneles cifrados, o conecta dispositivos en una red LAN privada poscuántica.'
     },
     {
-      icon: '🧩',
-      title: 'Diseño extensible',
-      description: 'Expón servicios HTTP, TCP y escritorio remoto, y amplía el cliente con aplicaciones personalizadas.'
+      icon: '🔐',
+      title: 'Seguridad Zero-Trust mTLS',
+      description: 'Autentica cada dispositivo y nodo Edge con TLS mutuo. El acceso depende de la identidad verificada, nunca de IPs ni puertos abiertos.'
+    },
+    {
+      icon: '⚡',
+      title: 'Enrutamiento inteligente P2P',
+      description: 'Asignación automática de IP y detección de LAN para elegir la ruta directa P2P o relay más rápida desde escritorio, CLI o panel web.'
     },
     {
       icon: '📦',
-      title: 'Despliegue de producción',
-      description: 'Autohospeda Edge en Linux, con scripts de despliegue, demonios y visibilidad del estado en ejecución.'
+      title: 'Autoalojable y listo para producción',
+      description: 'Despliega tus propios nodos Edge en Linux con scripts de instalación, modo demonio y visibilidad del estado en tiempo real.'
     },
     {
       icon: '🌐',
-      title: 'Dominios propios',
-      description: 'Usa tu dominio, configura el CNAME y haz que el tráfico pase por el nodo Edge que controlas.'
+      title: 'Dominios bajo tu control',
+      description: 'Usa tu propio dominio, configura registros CNAME y gestiona la terminación TLS directamente en tus nodos Edge controlados.'
     },
     {
-      icon: '👥',
-      title: 'Redes inteligentes',
-      description: 'WireGuard asigna IPs de subred, detecta rutas LAN y elige entre conexión directa y retransmisión.'
+      icon: '🧩',
+      title: 'Código abierto y extensible',
+      description: 'Arquitectura abierta diseñada para crecer. Amplía el cliente con aplicaciones personalizadas para adaptarlo a cualquier flujo DevOps.'
     }
   ]"
   workflow-eyebrow="Cómo funciona"

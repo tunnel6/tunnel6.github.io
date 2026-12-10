@@ -8,6 +8,8 @@
   --vp-c-brand-2: #65a30d;
   --vp-c-brand-3: #84cc16;
   --vp-c-brand-soft: rgba(77, 124, 15, 0.14);
+  --vp-nav-height: 64px;
+  --vp-layout-top-height: 32px;
 }
 
 .dark {
@@ -20,7 +22,14 @@
   --vp-c-brand-2: #84cc16;
   --vp-c-brand-3: #a3e635;
   --vp-c-brand-soft: rgba(101, 163, 13, 0.16);
+  --vp-nav-height: 64px;
+  --vp-layout-top-height: 32px;
 }
+
+/* 顶部通知栏位于 layout-top，必须用 position: fixed 脱离文档流：
+   VitePress 会依据 --vp-layout-top-height 下移固定导航与内容，并已为其预留该高度。
+   若通知栏仍参与文档流，其自身高度会被重复计算，在导航与内容之间叠出明显空隙。
+   通知栏实际高度必须始终等于 --vp-layout-top-height。 */
 
 /* Blog theme */
 .blog-home .VPNavBarTranslations,

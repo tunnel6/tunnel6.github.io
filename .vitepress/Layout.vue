@@ -1,5 +1,8 @@
 <template>
   <DefaultTheme.Layout>
+    <template #layout-top>
+      <GlobalBanner />
+    </template>
     <template #nav-bar-content-after>
       <HeaderCommunityLinks />
       <HeaderGetStartedButton />
@@ -19,6 +22,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useRoute, useRouter } from 'vitepress'
 import HeaderCommunityLinks from './components/HeaderCommunityLinks.vue'
 import HeaderGetStartedButton from './components/HeaderGetStartedButton.vue'
+import GlobalBanner from './components/GlobalBanner.vue'
 import { blogLanguageByWikiLocale } from './components/blogLanguages.js'
 import {
   normalizeWikiLocale,

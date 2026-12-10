@@ -36,7 +36,11 @@ const props = defineProps({
   ctaTitle: { type: String, required: true },
   ctaDescription: { type: String, required: true },
   ctaAction: { type: Object, required: true },
-  docsAction: { type: Object, required: true }
+  docsAction: { type: Object, required: true },
+  heroHeading: { type: String, default: '' },
+  heroSubheading: { type: String, default: '' },
+  heroQuickStartAction: { type: Object, default: () => ({ text: 'Quick start', link: '/guide/quick-start' }) },
+  heroSourceAction: { type: Object, default: () => ({ text: 'Build from source', link: 'https://github.com/tunnel6/yat' }) }
 })
 
 // 商店徽章本地图片按当前语言匹配；Snap 仅有 en/es，其余语言回落到 en
@@ -78,6 +82,28 @@ const heroSocialLinks = [
 ]
 const brandIcons = ['github', 'discord', 'x', 'bug']
 
+// 首页产品区轮播：三张截图统一裁切到同一视口比例，忽略原始尺寸差异
+const productSlides = [
+  {
+    src: '/images/snapshot-index-01.png',
+    alt: 'YAT tunnel management dashboard',
+    url: 'app.yat.local'
+  },
+  {
+    src: '/images/screenshot-web-dash.png',
+    alt: 'YAT web dashboard',
+    url: 'app.yat.local'
+  },
+  {
+    src: '/images/snapshot-linux-dash.png',
+    alt: 'YAT Linux dashboard',
+    url: 'yat-desktop'
+  }
+]
+const activeProductSlide = ref(0)
+const productCarouselTimer = ref(null)
+const PRODUCT_SLIDE_INTERVAL = 5000
+
 // h1 打字机效果：先打主标题再打绿色 accent，隐形占位保证宽度恒定不跳版；
 // 打完后光标保持闪烁并停顿 TYPE_HOLD，随后重新打字循环播放
 const TYPE_SPEED = 75
@@ -111,17 +137,104 @@ onMounted(() => {
       typedCount.value = 0
     }
   }, TYPE_SPEED)
+
+  // 自动轮播尊重减少动效偏好：偏好开启时只保留手动切换
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    productCarouselTimer.value = setInterval(() => {
+      activeProductSlide.value = (activeProductSlide.value + 1) % productSlides.length
+    }, PRODUCT_SLIDE_INTERVAL)
+  }
 })
 
 onBeforeUnmount(() => {
   if (typeTimer.value) clearInterval(typeTimer.value)
+  if (productCarouselTimer.value) clearInterval(productCarouselTimer.value)
 })
+
+function selectProductSlide(index) {
+  activeProductSlide.value = (index + productSlides.length) % productSlides.length
+  // 手动切换后重新计时，避免下一张很快被自动切换
+  if (productCarouselTimer.value) {
+    clearInterval(productCarouselTimer.value)
+    productCarouselTimer.value = setInterval(() => {
+      activeProductSlide.value = (activeProductSlide.value + 1) % productSlides.length
+    }, PRODUCT_SLIDE_INTERVAL)
+  }
+}
+
+function pauseProductCarousel() {
+  if (productCarouselTimer.value) {
+    clearInterval(productCarouselTimer.value)
+    productCarouselTimer.value = null
+  }
+}
+
+function resumeProductCarousel() {
+  if (productCarouselTimer.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return
+  }
+  productCarouselTimer.value = setInterval(() => {
+    activeProductSlide.value = (activeProductSlide.value + 1) % productSlides.length
+  }, PRODUCT_SLIDE_INTERVAL)
+}
 </script>
 
 <template>
   <main class="home">
+    <!-- <section v-if="heroHeading" class="home-platform-intro">
+      <div class="home-container">
+        <h1>{{ heroHeading }}</h1>
+        <p>{{ heroSubheading }}</p>
+        <div class="home-actions">
+          <a class="home-button primary" :href="heroQuickStartAction.link">
+            {{ heroQuickStartAction.text }}
+          </a>
+          <a class="home-button secondary" :href="heroSourceAction.link" target="_blank" rel="noopener noreferrer">
+            {{ heroSourceAction.text }}
+          </a>
+        </div>
+      </div>
+    </section> -->
+
     <section class="home-hero">
       <div class="home-container home-hero-grid">
+        <div
+          class="home-carousel"
+          role="group"
+          aria-label="YAT dashboard screenshots"
+          aria-roledescription="carousel"
+          @mouseenter="pauseProductCarousel"
+          @mouseleave="resumeProductCarousel"
+          @focusin="pauseProductCarousel"
+          @focusout="resumeProductCarousel"
+        >
+          <div class="home-carousel-stage">
+            <img
+              v-for="(slide, index) in productSlides"
+              :key="slide.src"
+              :src="slide.src"
+              :alt="slide.alt"
+              class="home-carousel-slide"
+              :class="{ active: index === activeProductSlide }"
+              :aria-hidden="index !== activeProductSlide"
+              :loading="index === 0 ? 'eager' : 'lazy'"
+              decoding="async"
+            />
+          </div>
+          <div class="home-carousel-dots" aria-label="Select screenshot">
+            <button
+              v-for="(slide, index) in productSlides"
+              :key="`dot-${slide.src}`"
+              type="button"
+              class="home-carousel-dot"
+              :class="{ active: index === activeProductSlide }"
+              :aria-label="`Go to screenshot ${index + 1}`"
+              :aria-current="index === activeProductSlide"
+              @click="selectProductSlide(index)"
+            ></button>
+          </div>
+        </div>
+
         <div class="home-hero-copy">
           <p class="home-badge">
             <span aria-hidden="true">●</span>
@@ -137,7 +250,7 @@ onBeforeUnmount(() => {
           <p class="home-hero-lede">{{ description }}</p>
 
           <div class="home-actions">
-            <a class="home-button primary" target="_blank" :href="primaryAction.link">
+            <a class="home-button primary" target="_blank" rel="noopener noreferrer" :href="primaryAction.link">
               {{ primaryAction.text }}
             </a>
             <a class="home-button secondary" :href="secondaryAction.link">
@@ -224,24 +337,6 @@ onBeforeUnmount(() => {
           </ul>
         </div>
 
-        <div class="home-product">
-          <div class="home-browser">
-            <div class="home-browser-bar">
-              <span aria-hidden="true"></span>
-              <span aria-hidden="true"></span>
-              <span aria-hidden="true"></span>
-              <p>app.yat.local</p>
-            </div>
-            <img src="/images/snapshot-index-01.png" alt="YAT tunnel management dashboard" />
-          </div>
-          <div class="home-floating-card">
-            <span class="home-status-dot" aria-hidden="true"></span>
-            <div>
-              <strong>https://yat.myproxy.dev</strong>
-              <small>mTLS · Edge relay · Active</small>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -398,7 +493,7 @@ onBeforeUnmount(() => {
           <p>{{ ctaDescription }}</p>
         </div>
         <div class="home-actions">
-          <a class="home-button primary" :href="ctaAction.link">{{ ctaAction.text }}</a>
+          <a class="home-button primary" target="_blank" rel="noopener noreferrer" :href="ctaAction.link">{{ ctaAction.text }}</a>
           <a class="home-button secondary" :href="docsAction.link">{{ docsAction.text }}</a>
         </div>
       </div>
@@ -430,8 +525,40 @@ onBeforeUnmount(() => {
   color: #eaf4ff;
   background:
     radial-gradient(circle at 15% 10%, rgba(132, 204, 22, 0.22), transparent 30rem),
-    radial-gradient(circle at 90% 5%, rgba(56, 189, 248, 0.16), transparent 30rem),
+    radial-gradient(circle at 90% 5%, rgba(56, 189, 248, 0.08), transparent 30rem),
     linear-gradient(180deg, #050a10 0%, #071527 72%, #0b1d31 100%);
+}
+
+.home-platform-intro {
+  padding: 88px 0 48px;
+  color: #eaf4ff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(132, 204, 22, 0.05), transparent 32rem),
+    linear-gradient(180deg, #050a10 0%, #06121f 100%);
+}
+
+.home-platform-intro h1 {
+  max-width: 60rem;
+  margin: 0 auto 22px;
+  color: #eaf4ff;
+  font-size: clamp(2.35rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.home-platform-intro p {
+  max-width: 62rem;
+  margin: 0 auto 32px;
+  color: rgba(226, 238, 252, 0.74);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.home-platform-intro .home-actions {
+  display: flex;
+  justify-content: center;
 }
 
 .home-hero::after {
@@ -456,10 +583,16 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 
+.home-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
 .home-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  width: fit-content;
   margin: 0 0 24px;
   padding: 6px 13px;
   border: 1px solid rgba(132, 204, 22, 0.35);
@@ -524,7 +657,7 @@ onBeforeUnmount(() => {
 }
 
 .home-hero-lede {
-  max-width: 34rem;
+  max-width: 40rem;
   margin: 0 0 32px;
   color: rgba(226, 238, 252, 0.76);
   font-size: 1.1875rem;
@@ -665,13 +798,6 @@ onBeforeUnmount(() => {
   font-size: 0.875rem;
 }
 
-.home-product {
-  position: relative;
-  min-width: 0;
-  width: 100%;
-}
-
-.home-browser,
 .home-terminal {
   overflow: hidden;
   border: 1px solid rgba(197, 224, 255, 0.16);
@@ -681,7 +807,6 @@ onBeforeUnmount(() => {
   backdrop-filter: blur(12px);
 }
 
-.home-browser-bar,
 .home-terminal-bar {
   display: flex;
   align-items: center;
@@ -692,7 +817,6 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.035);
 }
 
-.home-browser-bar span,
 .home-terminal-bar span {
   width: 9px;
   height: 9px;
@@ -700,22 +824,18 @@ onBeforeUnmount(() => {
   background: rgba(197, 224, 255, 0.22);
 }
 
-.home-browser-bar span:nth-child(1),
 .home-terminal-bar span:nth-child(1) {
   background: #ff5f57;
 }
 
-.home-browser-bar span:nth-child(2),
 .home-terminal-bar span:nth-child(2) {
   background: #febc2e;
 }
 
-.home-browser-bar span:nth-child(3),
 .home-terminal-bar span:nth-child(3) {
   background: #28c840;
 }
 
-.home-browser-bar p,
 .home-terminal-bar p {
   margin: 0 auto;
   color: rgba(226, 238, 252, 0.52);
@@ -723,48 +843,109 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
 }
 
-.home-browser img {
-  width: 100%;
-  display: block;
-  border-radius: 0 0 15px 15px;
-}
-
-.home-floating-card {
+.home-carousel {
   position: absolute;
-  bottom: 24px;
-  left: 20px;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) {
+  /* 宽屏下缩小为右侧背景卡：宽度对齐右栏，垂直居中，不再铺满整个容器 */
+  .home-carousel {
+    top: 50%;
+    right: clamp(24px, 4vw, 32px);
+    bottom: auto;
+    left: auto;
+    width: min(80%, 1080px);
+    height: 600px;
+    aspect-ratio: 16 / 10;
+    transform: translateY(-50%);
+  }
+}
+
+.home-carousel-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.home-carousel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  object-fit: cover;
+  object-position: top center;
+  transition: opacity 0.45s ease;
+}
+
+.home-carousel-slide.active {
+  opacity: 1;
+}
+
+/* 背景层上加暗色渐变，保证前景文案仍可读 */
+.home-carousel::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    rgba(5, 10, 16, 0.94) 0%,
+    rgba(5, 10, 16, 0.72) 48%,
+    rgba(5, 10, 16, 0.28) 100%
+  );
+}
+
+.home-carousel-dots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 17px;
-  border: 1px solid rgba(132, 204, 22, 0.3);
-  border-radius: 12px;
-  color: #eaf4ff;
-  background: rgba(6, 16, 27, 0.94);
-  box-shadow: 0 20px 50px rgba(2, 8, 20, 0.38);
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(6, 16, 27, 0.72);
+  backdrop-filter: blur(6px);
 }
 
-.home-floating-card div {
-  display: grid;
-  gap: 3px;
-}
-
-.home-floating-card strong {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-}
-
-.home-floating-card small {
-  color: rgba(226, 238, 252, 0.6);
-  font-size: 0.75rem;
-}
-
-.home-status-dot {
-  width: 10px;
-  height: 10px;
+.home-carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: rgba(226, 238, 252, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.home-carousel-dot.active {
   background: #a3e635;
-  box-shadow: 0 0 16px rgba(132, 204, 22, 0.8);
+  transform: scale(1.2);
+}
+
+.home-carousel-dot:hover,
+.home-carousel-dot:focus-visible {
+  background: rgba(226, 238, 252, 0.65);
+}
+
+.home-carousel-dot.active:hover,
+.home-carousel-dot.active:focus-visible {
+  background: #a3e635;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-carousel-slide,
+  .home-carousel-dot {
+    transition: none;
+  }
 }
 
 .home-section {
@@ -1211,10 +1392,6 @@ html.dark .home-community-icon.icon-x {
     white-space: nowrap;
   }
 
-  /* 避让量：badge(32) + 间距(24) + h1行高(约42) ≈ 98px，120px 留有余量 */
-  .home-product {
-    margin-top: 120px;
-  }
 }
 
 @media (min-width: 768px) {
@@ -1252,10 +1429,6 @@ html.dark .home-community-icon.icon-x {
 
   .home-hero-grid {
     gap: 46px;
-  }
-
-  .home-product {
-    margin: 0 -6px;
   }
 
   .home-capability-grid {
@@ -1301,10 +1474,11 @@ html.dark .home-community-icon.icon-x {
     grid-template-columns: 1fr;
   }
 
-  .home-floating-card {
-    right: 14px;
-    left: 14px;
-    bottom: 13px;
+  .home-carousel-dots {
+    right: 10px;
+    bottom: 12px;
+    gap: 6px;
+    padding: 7px 9px;
   }
 }
 </style>

@@ -2,15 +2,16 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — 零信任隧道與 WireGuard 組網
-description: 建立以身份為基礎的私有網路，透過認證隧道發布本地服務，或使用 WireGuard 組建設備互聯虛擬區域網路。
+title: YAT — 零信任內網穿透與後量子加密私網
+description: 開源支援自託管的零信任網路與內網穿透平台。無須開放對外連接埠，一鍵發布本地應用，或基於 WireGuard 串聯後量子加密私有內網，支援全平台與 CLI。
+
 ---
 
 <HomeLanding
   badge="現已支援 WireGuard 組網"
   title="你的零信任網路。"
-  titleAccent="隧道與虛擬區域網路。"
-  description="YAT 結合以身份為基礎的服務隧道與 WireGuard 組網：發布本地應用、將設備接入加密虛擬區域網路，無需開放入站連接埠即可維持可控存取。"
+  titleAccent="內網穿透與後量子加密私網二合一。"
+  description="無須開放任何對外連接埠，一鍵發布本地應用、串聯抗量子加密內網。開源支援自託管，透過全平台桌面端、Linux CLI 與 Web 控制台，讓連線與資料完全由你掌控。"
   :primary-action="{ text: '免費開始', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=zh-TW', target: '_blank' }"
   :secondary-action="{ text: '下載用戶端', link: '/zh-TW/download.html' }"
   github-action="查看 GitHub"
@@ -19,34 +20,34 @@ description: 建立以身份為基礎的私有網路，透過認證隧道發布�
   capability-title="一套像生產基礎設施一樣可控的私有網路"
   :capabilities="[
     {
-      icon: '🔐',
-      title: '零信任連線',
-      description: '設備與 Edge 節點使用 mTLS 雙向認證；存取由身份決定，而不是由網路位置或開放連接埠決定。'
-    },
-    {
       icon: '🛰️',
-      title: '隧道與虛擬區域網路',
-      description: '發布 HTTP、TCP 與桌面服務，或建立 WireGuard 網路，讓多台設備安全互聯。'
+      title: '安全穿透與抗量子私網',
+      description: '透過加密隧道一鍵發布 HTTP、TCP 與遠端桌面服務，或串聯由後量子加密保護的私有虛擬內網。'
     },
     {
-      icon: '🧩',
-      title: '可擴充設計',
-      description: '發布 HTTP、TCP 與遠端桌面服務，並用自訂應用擴充用戶端能力。'
+      icon: '🔐',
+      title: '零信任 mTLS 雙向認證',
+      description: '設備與 Edge 節點間強制執行雙向 TLS 認證，存取權限嚴格綁定身分識別，徹底告別對外連接埠暴露。'
+    },
+    {
+      icon: '⚡',
+      title: '智慧 P2P 與全端協同',
+      description: '自動分配內網 IP 並偵測區域網路路徑，在 P2P 直連與中繼間無縫切換；支援全平台桌面端、Linux CLI 與 Web 控制台。'
     },
     {
       icon: '📦',
-      title: '生產級部署',
-      description: '在 Linux 上自架 Edge，支援部署腳本、常駐服務與執行狀態可見。'
+      title: '支援自託管的生產級部署',
+      description: '支援在 Linux 伺服器一鍵私有化部署 Edge 節點，提供背景服務模式、自動化腳本與即時健康狀態監控。'
     },
     {
       icon: '🌐',
-      title: '自訂網域',
-      description: '攜帶自己的網域、設定 CNAME，讓流量經過你掌控的 Edge 節點。'
+      title: '自訂網域完全自主',
+      description: '綁定自有網域並設定 CNAME 解析，所有流量皆透過你完全掌控的 Edge 節點進行 TLS 終結與轉發。'
     },
     {
-      icon: '👥',
-      title: '智慧設備組網',
-      description: 'WireGuard 自動分配子網 IP，識別區域網路路徑，並在直連與中繼之間選擇最佳路由。'
+      icon: '🧩',
+      title: '開源架構與靈活擴充',
+      description: '核心程式碼透明開源，支援透過自訂應用與介面自由擴充用戶端功能，輕鬆融入各類自動化維運工作流。'
     }
   ]"
   workflow-eyebrow="運作方式"

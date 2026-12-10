@@ -94,7 +94,8 @@ export default defineConfig({
     'blog/zh/**',
     'blog/es/**',
     'blog/ja/**',
-    'release-notes/*/*.md'
+    'release-notes/*/*.md',
+    'notice/*/*.md'
   ],
 
   // 多语言配置

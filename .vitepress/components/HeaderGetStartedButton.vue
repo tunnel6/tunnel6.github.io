@@ -18,6 +18,8 @@ const dashboardLoginUrl = computed(() => (
     class="header-get-started-button"
     :class="{ 'header-get-started-button--block': block }"
     :href="dashboardLoginUrl"
+    target="_blank"
+    rel="noopener noreferrer"
   >
     Get Started
   </a>

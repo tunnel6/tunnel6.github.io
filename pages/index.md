@@ -2,51 +2,50 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — Zero-trust tunnels and WireGuard networking
-description: Build an identity-aware private network, publish local services through authenticated tunnels, or create WireGuard virtual LANs for device-to-device access.
+title: YAT — Zero-Trust Tunnels & Post-Quantum Private Networking
+description: Open-source, self-hostable zero-trust networking. Expose local apps via encrypted tunnels or connect devices in a post-quantum encrypted private LAN with zero open inbound ports.
 ---
 
 <HomeLanding
-  badge="Now supporting WireGuard networking"
-  title="Your zero-trust network."
-  titleAccent="Tunnels and virtual LANs."
-  description="YAT combines identity-aware service tunnels with WireGuard networking. Expose local applications, connect devices into an encrypted virtual LAN, and keep access under your control—without opening inbound ports."
+  badge="Post-Quantum Private LAN / Quantum-safe Networking"
+  title="Zero-trust"
+  titleAccent="tunnels. / quantum LANs. / access."
+  description="Expose local apps and link devices in a quantum-safe LAN with zero open inbound ports. Open-source and self-hostable—manage everything across desktop apps, Linux CLI, and a unified Web dashboard."
   :primary-action="{ text: 'Start for free', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=en' ,target:'_blank'}"
   :secondary-action="{ text: 'Download client', link: '/download' }"
   github-action="View on GitHub"
   :hero-chips="['Zero-trust identity', 'Service tunnels', 'WireGuard virtual LAN', 'mTLS end to end']"
   capability-eyebrow="Platform capabilities"
   capability-title="A private network that behaves like production infrastructure"
-  :capabilities="[
+  :capabilities="[{
+      icon: '🛰️',
+      title: 'Tunnels & quantum-safe LANs',
+      description: 'Expose HTTP, TCP, and desktop services via encrypted tunnels, or link devices in a post-quantum encrypted private LAN.'
+    },
     {
       icon: '🔐',
-      title: 'Zero-trust connectivity',
-      description: 'Authenticate devices and Edge nodes with mTLS. Access follows identity instead of network location or open ports.'
+      title: 'Zero-trust mTLS security',
+      description: 'Authenticate every device and Edge node with mutual TLS. Access is bound to verified identity—never IP locations or open ports.'
     },
     {
-      icon: '🛰️',
-      title: 'Tunnels and virtual LANs',
-      description: 'Publish HTTP, TCP, and desktop services, or build WireGuard networks for multi-device connectivity.'
-    },
-    {
-      icon: '🧩',
-      title: 'Extensible by design',
-      description: 'Publish HTTP, TCP, and desktop services, then extend the client with custom applications.'
+      icon: '⚡',
+      title: 'Smart P2P & relay routing',
+      description: 'Automatic subnet IP assignment and LAN discovery dynamically pick the fastest direct P2P or relay path across desktop, CLI, and Web.'
     },
     {
       icon: '📦',
-      title: 'Production deployment',
-      description: 'Install a self-hosted Edge on Linux with system scripts, daemon mode, and health visibility.'
+      title: 'Self-hosted & production-ready',
+      description: 'Deploy your own open-source Edge nodes on Linux with one-line install scripts, daemon mode, and real-time health telemetry.'
     },
     {
       icon: '🌐',
       title: 'Domains that stay yours',
-      description: 'Bring your own domain, map CNAME records, and terminate traffic through your controlled Edge.'
+      description: 'Bring your own custom domain, point CNAME records, and terminate TLS traffic directly through your self-controlled Edge.'
     },
     {
-      icon: '👥',
-      title: 'Smart device networking',
-      description: 'WireGuard assigns subnet IPs, detects LAN paths, and selects direct or relay routes automatically.'
+      icon: '🧩',
+      title: 'Open-source & extensible',
+      description: 'Built on an open architecture. Extend client capabilities with custom apps, webhooks, and APIs to fit any DevOps workflow.'
     }
   ]"
   workflow-eyebrow="How YAT works"
@@ -173,4 +172,8 @@ description: Build an identity-aware private network, publish local services thr
   cta-description="Download YAT, connect an Edge, and create a zero-trust endpoint or WireGuard virtual LAN in minutes."
   :cta-action="{ text: 'Get started now', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=en' ,target:'_blank'}"
   :docs-action="{ text: 'Read the docs', link: '/guide/what-is-yat' }"
+  hero-heading=""
+  hero-subheading=""
+  :hero-quick-start-action="{ text: 'Quick start', link: '/guide/quick-start' }"
+  :hero-source-action="{ text: 'Build from source', link: 'https://github.com/tunnel6/yat' }"
 />
