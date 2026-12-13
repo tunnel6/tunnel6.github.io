@@ -68,7 +68,7 @@ Temas clave:
 
 - El Edge debe tener WireGuard habilitado.
 - El kernel debe soportar reenvío de IP.
-- Los permisos de firewall deben permitir la interfaz de YAT.
+- Los permisos de firewall deben permitir la interfaz de MarMesh.
 
 Más detalles en [Redes WireGuard](./wireguard-networking.md) y [Configuración de Edge WireGuard](./edge/wireguard.md).
 

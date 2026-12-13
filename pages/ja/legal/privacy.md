@@ -3,7 +3,7 @@ layout: doc
 sidebar: false
 ---
 
-# プライバシーポリシー（YAT Desktop Client）
+# プライバシーポリシー（MarMesh Desktop Client）
 
 **更新日：2025 年 10 月 1 日**
 
@@ -11,7 +11,7 @@ sidebar: false
 
 ## 1. データ管理者
 
-管理者：alpha pei / YAT Studio
+管理者：alpha pei / MarMesh Studio
 連絡先メール：support@tunnel6.com
 
 ## 2. 収集するデータ

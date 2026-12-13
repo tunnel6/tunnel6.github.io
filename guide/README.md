@@ -1,8 +1,8 @@
-# YAT User Guide
+# MarMesh User Guide
 
-> **YAT (Yet Another Tunnel)** - Intranet Penetration and Application Extension Platform
+> **MarMesh** - Intranet Penetration and Application Extension Platform
 
-Welcome to YAT! This guide will help you quickly understand and use YAT's features.
+Welcome to MarMesh! This guide will help you quickly understand and use MarMesh's features.
 
 ---
 
@@ -10,13 +10,13 @@ Welcome to YAT! This guide will help you quickly understand and use YAT's featur
 
 ### Getting Started
 
-1. [What is YAT](./what-is-yat.md)
-   - YAT core features and use cases
+1. [What is MarMesh](./what-is-yat.md)
+   - MarMesh core features and use cases
    - System architecture overview
    - Comparison with other tunneling tools
 
 2. [Quick Start](./quick-start.md)
-   - Install YAT client
+   - Install MarMesh client
    - Registration and login
    - Create your first tunnel
    - 5-minute experience guide
@@ -89,7 +89,7 @@ Welcome to YAT! This guide will help you quickly understand and use YAT's featur
     - Performance problem diagnosis
 
 13. [Microsoft Store User Agreement](./microsoft-store-user-agreement.md)
-    - Legal agreement between YAT and users
+    - Legal agreement between MarMesh and users
     - License grant and user responsibilities
     - Data collection and privacy terms
     - Intellectual property rights
@@ -116,7 +116,7 @@ Welcome to YAT! This guide will help you quickly understand and use YAT's featur
 ### I'm a new user, where should I start?
 
 👉 Recommended reading order:
-1. [What is YAT](./what-is-yat.md) - Learn what YAT can do
+1. [What is MarMesh](./what-is-yat.md) - Learn what MarMesh can do
 2. [Quick Start](./quick-start.md) - 5-minute hands-on experience
 3. [Tunnel Management](./tunnel-management.md) - Learn core features
 
@@ -137,7 +137,7 @@ Welcome to YAT! This guide will help you quickly understand and use YAT's featur
 ## 📋 Version Information
 
 - **Document Version**: 1.0.0
-- **Applicable YAT Version**: v1.0.0+
+- **Applicable MarMesh Version**: v1.0.0+
 - **Last Updated**: 2026-05-04
 
 ---
@@ -160,4 +160,4 @@ We welcome documentation contributions! If you find errors or areas for improvem
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

@@ -6,7 +6,7 @@
 
 | Bloque | Documentos | Objetivo |
 |--------|------------|----------|
-| Introducción | Qué es YAT, inicio rápido | Explicar el producto y lograr el primer túnel |
+| Introducción | Qué es MarMesh, inicio rápido | Explicar el producto y lograr el primer túnel |
 | Operación | Túneles, aplicaciones, dominios, transporte | Cubrir el uso diario del cliente |
 | Redes | WireGuard, multi-dispositivo | Escenarios de colaboración y LAN virtual |
 | Edge | Despliegue, gestión y referencias | Administrar nodos propios |

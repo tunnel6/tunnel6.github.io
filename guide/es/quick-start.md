@@ -1,20 +1,20 @@
 # Guía de inicio rápido
 
-> En cinco minutos puedes instalar YAT, iniciar sesión, suscribirte a un Edge y publicar tu primer servicio local.
+> En cinco minutos puedes instalar MarMesh, iniciar sesión, suscribirte a un Edge y publicar tu primer servicio local.
 
 ## Requisitos
 
 - macOS 10.15 o posterior, Windows 10 o posterior, o Linux.
 - Conexión a internet.
-- Cuenta de YAT, con inicio de sesión por GitHub o Google.
+- Cuenta de MarMesh, con inicio de sesión por GitHub o Google.
 - Un servicio local que quieras exponer, por ejemplo un servidor HTTP.
 
 ## Paso 1: instala el cliente
 
 ### macOS
 1. Descarga el paquete `.dmg`.
-2. Abre el paquete y arrastra YAT a **Applications**.
-3. Inicia YAT desde Launchpad o la carpeta Aplicaciones.
+2. Abre el paquete y arrastra MarMesh a **Applications**.
+3. Inicia MarMesh desde Launchpad o la carpeta Aplicaciones.
 
 > ⚠️ Si macOS avisa de que no puede verificar el desarrollador, abre **Ajustes del sistema → Privacidad y seguridad → Abrir igualmente**.
 
@@ -23,7 +23,7 @@
 ### Windows
 1. Descarga el instalador `.exe`.
 2. Ejecuta el asistente de instalación.
-3. Inicia YAT cuando termine.
+3. Inicia MarMesh cuando termine.
 
 ### Linux Desktop
 
@@ -92,15 +92,15 @@ Comandos habituales:
 
 ---
 
-## ⚡ Vista rápida de las capacidades de YAT Tunnel
+## ⚡ Vista rápida de las capacidades de MarMesh Tunnel
 
-[YAT Dashboard](https://dash.tunnel6.com) es la consola web para gestionar tu cuenta y tus recursos de YAT desde el navegador. Funciona como punto de entrada central para el acceso a la cuenta y la gestión de túneles.
+[MarMesh Dashboard](https://dash.tunnel6.com) es la consola web para gestionar tu cuenta y tus recursos de MarMesh desde el navegador. Funciona como punto de entrada central para el acceso a la cuenta y la gestión de túneles.
 
 1. Abre [https://dash.tunnel6.com](https://dash.tunnel6.com)
-2. Inicia sesión con tu cuenta de YAT
+2. Inicia sesión con tu cuenta de MarMesh
 3. Gestiona túneles, Edge y recursos relacionados desde el Dashboard
 
->  ![YAT Dashboard](../images/screenshot-dash.png) YAT Dashboard
+>  ![MarMesh Dashboard](../images/screenshot-dash.png) MarMesh Dashboard
 > 
 > Descripción: muestra la navegación del Dashboard y las vistas de gestión de recursos.
 
@@ -108,12 +108,12 @@ Comandos habituales:
 
 ## Paso 2: inicia sesión
 
-1. Abre YAT.
+1. Abre MarMesh.
 2. Elige **GitHub** o **Google**.
 3. Autoriza el acceso en el navegador.
 4. Vuelve al cliente; la sesión se guarda para el siguiente inicio.
 
-Si el navegador no se abre automáticamente, copia el enlace que muestra YAT y ábrelo manualmente.
+Si el navegador no se abre automáticamente, copia el enlace que muestra MarMesh y ábrelo manualmente.
 
 ## Paso 3: suscríbete a un Edge
 
@@ -192,7 +192,7 @@ Revisa el estado del túnel, espera unos segundos tras el arranque y vuelve a co
 - [Dominios personalizados](./custom-domains.md)
 - [Modos de transporte](./transport-modes.md)
 - [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Notas de versión y uso del cliente Linux
-- [YAT Dashboard](https://dash.tunnel6.com) - Consola web para gestionar recursos de YAT
+- [MarMesh Dashboard](https://dash.tunnel6.com) - Consola web para gestionar recursos de MarMesh
 
 ---
-*YAT Team*
+*MarMesh Team*

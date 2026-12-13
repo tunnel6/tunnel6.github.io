@@ -1,7 +1,7 @@
 ---
 title: WireGuard relay 转发之二：用 eBPF 在 TC 入口重定向数据包
 date: 2026-11-24
-author: YAT Team
+author: MarMesh Team
 description: 中继节点上的 eBPF 转发实现：TC 与 clsact 的关系、bpf_redirect 的 flags 为什么必须是 0，以及这条路绕过了什么、又换上了哪些前提。
 excerpt: eBPF 转发把中继决策放进 TC ingress 程序，不依赖宿主机上会被其他软件改写的 FORWARD 链。它换来的是更高权限、更窄的协议覆盖和更难排查的失败路径。
 tags:

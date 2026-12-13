@@ -1,6 +1,6 @@
 # 部署 Edge 服务器
 
-> 在公网服务器上部署 YAT Edge 节点
+> 在公网服务器上部署 MarMesh Edge 节点
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 方式一：使用 YAT 客户端部署（推荐）
+## 方式一：使用 MarMesh 客户端部署（推荐）
 
 ### 步骤 1：打开部署对话框
 
@@ -55,7 +55,7 @@ chmod +x /usr/local/bin/edge
 
 ### 步骤 2：获取部署脚本
 
-在 YAT 客户端中创建 Edge 后，获取对应的部署脚本（包含认证 token）。
+在 MarMesh 客户端中创建 Edge 后，获取对应的部署脚本（包含认证 token）。
 
 ### 步骤 3：启动 Edge
 
@@ -72,7 +72,7 @@ nohup edge server start --daemon > edge.log 2>&1 &
 ```ini
 # /etc/systemd/system/edge.service
 [Unit]
-Description=YAT Edge Server
+Description=MarMesh Edge Server
 After=network.target
 
 [Service]
@@ -106,4 +106,4 @@ sudo systemctl status edge
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

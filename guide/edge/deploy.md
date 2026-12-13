@@ -1,6 +1,6 @@
 # Deploy Edge Server
 
-> Deploy YAT Edge node on a public server
+> Deploy MarMesh Edge node on a public server
 
 ---
 
@@ -12,7 +12,7 @@
 
 ---
 
-## Method 1: Deploy with YAT Client (Recommended)
+## Method 1: Deploy with MarMesh Client (Recommended)
 
 ### Step 1: Open Deployment Dialog
 
@@ -55,7 +55,7 @@ chmod +x /usr/local/bin/edge
 
 ### Step 2: Get Deployment Script
 
-After creating an Edge in the YAT client, get the corresponding deployment script (contains auth token).
+After creating an Edge in the MarMesh client, get the corresponding deployment script (contains auth token).
 
 ### Step 3: Start Edge
 
@@ -72,7 +72,7 @@ nohup edge server start --daemon > edge.log 2>&1 &
 ```ini
 # /etc/systemd/system/edge.service
 [Unit]
-Description=YAT Edge Server
+Description=MarMesh Edge Server
 After=network.target
 
 [Service]
@@ -106,4 +106,4 @@ sudo systemctl status edge
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

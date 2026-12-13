@@ -1,10 +1,10 @@
-# Notas de versión de YAT Desktop v1.2.0
+# Notas de versión de MarMesh Desktop v1.2.0
 
 ## Novedades
 
 ### Redes privadas WireGuard
 
-Crea y administra redes privadas basadas en WireGuard directamente desde YAT. Conecta varios dispositivos en una red privada con asignación automática de subred y supervisión del estado del enlace.
+Crea y administra redes privadas basadas en WireGuard directamente desde MarMesh. Conecta varios dispositivos en una red privada con asignación automática de subred y supervisión del estado del enlace.
 
 - **Creación y administración**: elige un Edge coordinador, define una subred como `10.24.0.0/24` y selecciona el modo de retransmisión.
 - **Miembros**: consulta dispositivos conectados, añade o elimina miembros, cambia nombres de host y edita IPs asignadas.

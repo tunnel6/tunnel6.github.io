@@ -1,6 +1,6 @@
 # 多设备与角色管理
 
-> 了解 YAT 的 Actor 模型和多设备协作机制
+> 了解 MarMesh 的 Actor 模型和多设备协作机制
 
 ---
 
@@ -19,7 +19,7 @@
 
 ### 什么是 Actor 模型？
 
-YAT 使用 **Actor 模型** 来管理多设备协作。每个设备在隧道中扮演一个**角色（Actor）**，共同完成远程访问任务。
+MarMesh 使用 **Actor 模型** 来管理多设备协作。每个设备在隧道中扮演一个**角色（Actor）**，共同完成远程访问任务。
 
 ### 为什么需要 Actor 模型？
 
@@ -33,7 +33,7 @@ YAT 使用 **Actor 模型** 来管理多设备协作。每个设备在隧道中�
 - 无法控制权限
 - 状态混乱
 
-YAT Actor 模型：
+MarMesh Actor 模型：
 - 公司电脑 = Consumer（消费者）
 - 家里 Mac = Publisher（发布者）
 - 角色清晰，权限明确
@@ -41,7 +41,7 @@ YAT Actor 模型：
 
 ### 身份标识
 
-YAT 使用两层身份标识：
+MarMesh 使用两层身份标识：
 
 1. **传输层身份**: `session_id` / `device_id`
 2. **业务层身份**: `actor_role` / `actor_session_id` / `actor_device_id`
@@ -146,7 +146,7 @@ YAT 使用两层身份标识：
 
 #### 运行时解析
 
-YAT 会从以下来源解析角色：
+MarMesh 会从以下来源解析角色：
 
 1. **Participants 列表** - 运行时参与者信息
 2. **Sessions 列表** - 会话信息
@@ -319,7 +319,7 @@ localStorage.getItem('device:id')
 
 ### Q: 多设备同时操作会冲突吗？
 
-YAT 使用 **revision-based conflict resolution** 机制：
+MarMesh 使用 **revision-based conflict resolution** 机制：
 
 1. 每次修改递增 revision
 2. 冲突时同步最新状态
@@ -369,4 +369,4 @@ iPhone (Consumer)
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

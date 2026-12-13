@@ -1,6 +1,6 @@
 # FAQ
 
-> Solve common issues encountered when using YAT
+> Solve common issues encountered when using MarMesh
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## Installation Issues
 
-### Q: Which operating systems does YAT support?
+### Q: Which operating systems does MarMesh support?
 
 **Supported**:
 - ✅ macOS 10.15+ (Catalina)
@@ -43,7 +43,7 @@
 
 Or use command line:
 ```bash
-xattr -d com.apple.quarantine /Applications/YAT.app
+xattr -d com.apple.quarantine /Applications/MarMesh.app
 ```
 
 More options — the DMG one-click fix, Finder allow, System Settings allow, and local self-signing — are covered in the [macOS Installation Guide (Unsigned Build)](./macos-unsigned-install.md).
@@ -85,17 +85,17 @@ sudo yum install nss atk at-spi2-atk cups-libs \
 
 **macOS**:
 ```bash
-cat ~/Library/Logs/YAT/main.log
+cat ~/Library/Logs/yat/yat.log
 ```
 
 **Windows**:
 ```
-%APPDATA%\YAT\logs\main.log
+%APPDATA%\yat\logs\yat.log
 ```
 
 **Linux**:
 ```bash
-cat ~/.config/yat/logs/main.log
+cat ~/.config/yat/logs/yat.log
 ```
 
 3. **Reinstall**
@@ -134,7 +134,7 @@ cat ~/.config/yat/logs/main.log
 
 ### Q: Multi-device login conflict?
 
-**No conflict**. YAT supports multi-device simultaneous login.
+**No conflict**. MarMesh supports multi-device simultaneous login.
 
 ---
 
@@ -280,7 +280,7 @@ sudo systemctl restart edge
 
 **Auto Update** (Recommended):
 ```bash
-# Click "Update" button in YAT client
+# Click "Update" button in MarMesh client
 ```
 
 **Manual Update**:
@@ -302,7 +302,7 @@ sudo systemctl start edge
 ### Q: Edge certificate expired?
 
 **Auto Renewal** (Default):
-YAT will auto-renew 30 days before expiration.
+MarMesh will auto-renew 30 days before expiration.
 
 **Manual Renewal**:
 ```bash
@@ -354,7 +354,7 @@ Open Developer Tools > Console
 Check for loading errors
 ```
 
-4. **Restart YAT**
+4. **Restart MarMesh**
 
 ### Q: ARD extension connection failed?
 
@@ -481,14 +481,14 @@ Check for loading errors
    - P2P has low success rate on mobile networks
 
 2. **Enable auto reconnect**
-   - YAT enables by default
+   - MarMesh enables by default
 
 3. **Use WireGuard**
    - Well-optimized for mobile networks
 
 ### Q: IPv6 support?
 
-YAT's Edge server can be accessed via IPv6, and the client auto-detects IPv6 connectivity.
+MarMesh's Edge server can be accessed via IPv6, and the client auto-detects IPv6 connectivity.
 
 However, **WireGuard Networking currently only supports IPv4**:
 - Network CIDR assignment is IPv4-only (e.g., `10.0.0.0/24`)
@@ -551,7 +551,7 @@ The observed endpoint showing the **host's IP** (not the guest's IP) is expected
 
 ### Q: Why does same-LAN (same-NAT) use LAN endpoint instead of the observed public endpoint?
 
-When two peers are behind the same NAT (same public IP), you might wonder why YAT doesn't just use the observed public endpoint — after all, it's already verified working.
+When two peers are behind the same NAT (same public IP), you might wonder why MarMesh doesn't just use the observed public endpoint — after all, it's already verified working.
 
 **The reason is Hairpin NAT (NAT loopback) uncertainty.**
 
@@ -567,13 +567,13 @@ This requires the router to support **Hairpin NAT** — the ability to route tra
 - ⚠️ Have buggy/inconsistent implementations
 - ⚠️ Only support it for specific protocols (not UDP)
 
-**YAT's solution**: When same-NAT is detected (two peers share the same observed public IP), YAT prioritizes the LAN endpoint reported by each peer. This enables direct LAN communication without depending on the router's Hairpin NAT capability:
+**MarMesh's solution**: When same-NAT is detected (two peers share the same observed public IP), MarMesh prioritizes the LAN endpoint reported by each peer. This enables direct LAN communication without depending on the router's Hairpin NAT capability:
 
 ```
 Device A (192.168.1.100) → Direct LAN → Device B (192.168.1.101)
 ```
 
-If the LAN endpoint is unavailable or invalid, YAT automatically falls back to the observed public endpoint, and WireGuard's built-in self-healing mechanism (PersistentKeepalive every 25s) can recover from endpoint issues within seconds.
+If the LAN endpoint is unavailable or invalid, MarMesh automatically falls back to the observed public endpoint, and WireGuard's built-in self-healing mechanism (PersistentKeepalive every 25s) can recover from endpoint issues within seconds.
 
 ---
 
@@ -614,10 +614,10 @@ Set log level to DEBUG in client.
 **View logs**:
 ```bash
 # macOS
-tail -f ~/Library/Logs/YAT/main.log
+tail -f ~/Library/Logs/yat/yat.log
 
 # Filter tunnel-related logs
-grep -i tunnel ~/Library/Logs/YAT/main.log
+grep -i tunnel ~/Library/Logs/yat/yat.log
 ```
 
 ### Q: Data backup strategy?
@@ -628,11 +628,11 @@ grep -i tunnel ~/Library/Logs/YAT/main.log
 ```bash
 # Backup configuration
 tar czf yat-backup-$(date +%Y%m%d).tar.gz \
-  ~/Library/Application\ Support/YAT/
+  ~/Library/Application\ Support/yat/
 
 # Restore configuration
 tar xzf yat-backup-20241210.tar.gz \
-  -C ~/Library/Application\ Support/YAT/
+  -C ~/Library/Application\ Support/yat/
 ```
 
 ### Q: How to contribute code?
@@ -668,7 +668,7 @@ Search for similar issues in GitHub Issues.
 
 If issue unresolved, submit Issue with:
 - OS version
-- YAT version
+- MarMesh version
 - Error logs
 - Reproduction steps
 - Screenshots
@@ -692,4 +692,4 @@ If issue unresolved, submit Issue with:
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

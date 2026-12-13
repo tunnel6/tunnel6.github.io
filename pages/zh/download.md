@@ -10,7 +10,7 @@ import DownloadSection from '../../.vitepress/components/DownloadSection.vue'
 
 <div class="vp-doc">
 
-## 下载 YAT
+## 下载 MarMesh
 
 <DownloadSection />
 

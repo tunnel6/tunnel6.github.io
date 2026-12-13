@@ -457,4 +457,4 @@ edge networks rate-limit --help
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

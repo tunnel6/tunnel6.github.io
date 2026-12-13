@@ -1,6 +1,6 @@
 # Multi-Device and Role Management
 
-> Learn about YAT's Actor model and multi-device collaboration mechanism
+> Learn about MarMesh's Actor model and multi-device collaboration mechanism
 
 ---
 
@@ -19,7 +19,7 @@
 
 ### What is Actor Model?
 
-YAT uses **Actor model** to manage multi-device collaboration. Each device plays a **role (Actor)** in the tunnel, working together to complete remote access tasks.
+MarMesh uses **Actor model** to manage multi-device collaboration. Each device plays a **role (Actor)** in the tunnel, working together to complete remote access tasks.
 
 ### Why Need Actor Model?
 
@@ -33,7 +33,7 @@ Traditional solution:
 - Cannot control permissions
 - Confused state
 
-YAT Actor Model:
+MarMesh Actor Model:
 - Office computer = Consumer
 - Home Mac = Publisher
 - Clear roles, explicit permissions
@@ -41,7 +41,7 @@ YAT Actor Model:
 
 ### Identity Identification
 
-YAT uses two-layer identity identification:
+MarMesh uses two-layer identity identification:
 
 1. **Transport Layer Identity**: `session_id` / `device_id`
 2. **Business Layer Identity**: `actor_role` / `actor_session_id` / `actor_device_id`
@@ -146,7 +146,7 @@ Tester C (Consumer)
 
 #### Runtime Resolution
 
-YAT resolves roles from following sources:
+MarMesh resolves roles from following sources:
 
 1. **Participants list** - Runtime participant information
 2. **Sessions list** - Session information
@@ -318,7 +318,7 @@ Modification may cause:
 
 ### Q: Will multi-device simultaneous operations conflict?
 
-YAT uses **revision-based conflict resolution** mechanism:
+MarMesh uses **revision-based conflict resolution** mechanism:
 
 1. Increment revision on each modification
 2. Sync latest state on conflict
@@ -368,4 +368,4 @@ iPhone (Consumer)
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

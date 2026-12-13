@@ -78,4 +78,4 @@ sudo iptables -A INPUT -p udp --dport 58021:58100 -j ACCEPT
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

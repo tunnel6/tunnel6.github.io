@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — Zero-Trust Tunnels & Post-Quantum Private Networking
+title: MarMesh — Zero-Trust Tunnels & Post-Quantum Private Networking
 description: Open-source, self-hostable zero-trust networking. Expose local apps via encrypted tunnels or connect devices in a post-quantum encrypted private LAN with zero open inbound ports.
 ---
 
@@ -48,13 +48,13 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
       description: 'Built on an open architecture. Extend client capabilities with custom apps, webhooks, and APIs to fit any DevOps workflow.'
     }
   ]"
-  workflow-eyebrow="How YAT works"
+  workflow-eyebrow="How MarMesh works"
   workflow-title="From localhost to a controlled public endpoint in minutes"
-  workflow-description="No inbound firewall rules or infrastructure rewrites. Start a local service, connect through YAT, and publish it through an authenticated Edge."
+  workflow-description="No inbound firewall rules or infrastructure rewrites. Start a local service, connect through MarMesh, and publish it through an authenticated Edge."
   :workflow-steps="[
     {
       title: 'Install and sign in',
-      description: 'Install the YAT client and authenticate your device with a secure account.'
+      description: 'Install the MarMesh client and authenticate your device with a secure account.'
     },
     {
       title: 'Connect an Edge',
@@ -62,7 +62,7 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
     },
     {
       title: 'Create the tunnel',
-      description: 'Select the local service, protocol, and Edge. YAT generates a ready-to-share remote address.'
+      description: 'Select the local service, protocol, and Edge. MarMesh generates a ready-to-share remote address.'
     },
     {
       title: 'Control access',
@@ -73,7 +73,7 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
   :terminal-lines="[
     '$ python3 -m http.server 8080',
     '',
-    '# In YAT',
+    '# In MarMesh',
     '# Tunnels → Create Tunnel → HTTP Proxy',
     '# Local port: 8080 · Edge: production',
     '',
@@ -106,7 +106,7 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
   ]"
   architecture-eyebrow="Two networking models"
   architecture-title="One app for service tunnels and device networks"
-  architecture-description="YAT separates exposing a service from building a network, so you can choose the right model without managing another VPN tool."
+  architecture-description="MarMesh separates exposing a service from building a network, so you can choose the right model without managing another VPN tool."
   :tunnel-mode="{
     icon: '🛣️',
     eyebrow: 'Service access',
@@ -136,8 +136,8 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
     guideLabel: 'Read the WireGuard guide'
   }"
   community-eyebrow="Community"
-  community-title="Join the YAT community"
-  community-description="Share feature ideas, report bugs, and follow development with other YAT users."
+  community-title="Join the MarMesh community"
+  community-description="Share feature ideas, report bugs, and follow development with other MarMesh users."
   :community-links="[
     {
       icon: 'discord',
@@ -169,7 +169,7 @@ description: Open-source, self-hostable zero-trust networking. Expose local apps
     }
   ]"
   cta-title="Deploy your first secure tunnel today."
-  cta-description="Download YAT, connect an Edge, and create a zero-trust endpoint or WireGuard virtual LAN in minutes."
+  cta-description="Download MarMesh, connect an Edge, and create a zero-trust endpoint or WireGuard virtual LAN in minutes."
   :cta-action="{ text: 'Get started now', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=en' ,target:'_blank'}"
   :docs-action="{ text: 'Read the docs', link: '/guide/what-is-yat' }"
   hero-heading=""

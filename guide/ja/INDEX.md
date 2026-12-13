@@ -1,10 +1,10 @@
-# 📚 YAT ユーザードキュメント
+# 📚 MarMesh ユーザードキュメント
 
 > 日本語ガイドの全体索引です。初めて使う場合は順番に読み、必要なときだけリファレンスを参照してください。
 
 ## 推奨ルート
 
-1. [YAT とは](./what-is-yat.md)
+1. [MarMesh とは](./what-is-yat.md)
 2. [クイックスタート](./quick-start.md)
 3. [トンネル管理](./tunnel-management.md)
 4. [アプリと拡張機能](./apps-and-extensions.md)

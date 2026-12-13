@@ -12,7 +12,7 @@
 - **Latencia**: tiempo de ida y vuelta (RTT) de extremo a extremo.
 
 ### Herramientas
-- Panel de monitorización de la consola de YAT
+- Panel de monitorización de la consola de MarMesh
 - `top` / `htop` para procesos
 - `iftop` para tráfico de red
 - `iostat` para E/S de disco

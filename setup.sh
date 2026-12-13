@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "🚀 YAT Website Setup"
+echo "🚀 MarMesh Website Setup"
 echo "===================="
 echo ""
 

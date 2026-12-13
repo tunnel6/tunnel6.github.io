@@ -1,6 +1,6 @@
 # User Documentation Writing Summary
 
-> YAT User Documentation Completion Status
+> MarMesh User Documentation Completion Status
 
 ---
 
@@ -11,7 +11,7 @@
 ```
 docs/how-to-use/
 ├── README.md                      # Document index and navigation
-├── 01-what-is-yat.md             # What is YAT (278 lines)
+├── 01-what-is-yat.md             # What is MarMesh (278 lines)
 ├── 02-quick-start.md             # Quick Start (263 lines)
 ├── 03-tunnel-management.md       # Tunnel Management (461 lines)
 ├── edge/                         # Edge Management (directory)
@@ -56,15 +56,15 @@ docs/how-to-use/
 
 ### Getting Started (2 documents)
 
-#### 1. What is YAT
-- ✅ YAT core features and use cases
+#### 1. What is MarMesh
+- ✅ MarMesh core features and use cases
 - ✅ System architecture overview (ASCII diagrams)
 - ✅ Comparison table with other tunneling tools
 - ✅ Security features introduction
 -  Requires 3 interface screenshots
 
 #### 2. Quick Start
-- ✅ Install YAT client (macOS/Windows/Linux)
+- ✅ Install MarMesh client (macOS/Windows/Linux)
 - ✅ Registration and login process
 - ✅ Subscribe to Edge server
 - ✅ Create first HTTP tunnel
@@ -242,7 +242,7 @@ Follow the SCREENSHOTS.md checklist to add 37 screenshots.
 
 ### 3. Feature Update Synchronization
 
-When YAT adds new features, documents need to be updated:
+When MarMesh adds new features, documents need to be updated:
 - [ ] New app types
 - [ ] New transport modes
 - [ ] New extensions
@@ -261,7 +261,7 @@ When YAT adds new features, documents need to be updated:
 ### Documentation System
 
 ```
-YAT Documentation System
+MarMesh Documentation System
 ├── User Documentation (This Document)
 │   └── docs/how-to-use/     ← For end users
 │       ├── Getting Started
@@ -270,7 +270,7 @@ YAT Documentation System
 │       └── Settings and Maintenance
 │
 ├── Developer Documentation
-│   ├── docs/DEVELOPER_GUIDE.md      ← For YAT core maintainers
+│   ├── docs/DEVELOPER_GUIDE.md      ← For MarMesh core maintainers
 │   └── docs/EXTENSION_DEVELOPER_GUIDE.md  ← For extension developers
 │
 └── Technical Documentation
@@ -284,7 +284,7 @@ YAT Documentation System
 | Document Type | Audience | Content Focus |
 |--------------|----------|---------------|
 | **User Documentation** | End users | How to use, operation steps, problem solving |
-| **Developer Documentation** | YAT maintainers | Architecture design, code organization, development process |
+| **Developer Documentation** | MarMesh maintainers | Architecture design, code organization, development process |
 | **Extension Development Documentation** | Extension developers | Type system, Host API, extension packaging |
 | **Technical Documentation** | Developers | Protocol details, implementation principles, API reference |
 
@@ -295,7 +295,7 @@ YAT Documentation System
 ### For Users
 
 **Recommended reading order for new users**:
-1. [01-what-is-yat.md](./what-is-yat.md) - Learn about YAT
+1. [01-what-is-yat.md](./what-is-yat.md) - Learn about MarMesh
 2. [02-quick-start.md](./quick-start.md) - Quick start
 3. [03-tunnel-management.md](./tunnel-management.md) - Core features
 4. [10-faq.md](./faq.md) - Check when encountering issues
@@ -344,11 +344,11 @@ This documentation writing effort completed:
 - ✅ **30+ tables**
 - ✅ **Complete document navigation and cross-references**
 
-The documentation covers all core features of YAT, from beginner to advanced, from installation to troubleshooting, providing users with a complete usage guide.
+The documentation covers all core features of MarMesh, from beginner to advanced, from installation to troubleshooting, providing users with a complete usage guide.
 
 **Next step**: Add 37 screenshots, and the documentation is ready for publication!
 
 ---
 
 *Documentation writing completed: 2024-12-10*
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

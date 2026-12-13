@@ -152,4 +152,4 @@ channel:
 - [Configuración de WireGuard](./wireguard.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

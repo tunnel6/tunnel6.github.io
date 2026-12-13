@@ -19,7 +19,7 @@
 
 ### Core Concepts
 
-WireGuard networking is YAT's advanced networking feature that uses the WireGuard protocol to establish virtual LANs (VPNs) between multiple devices. Unlike traditional tunnel modes, WireGuard networking provides:
+WireGuard networking is MarMesh's advanced networking feature that uses the WireGuard protocol to establish virtual LANs (VPNs) between multiple devices. Unlike traditional tunnel modes, WireGuard networking provides:
 
 - 🌐 **Virtual LAN** - All members share the same IP subnet
 - 🔐 **End-to-end encryption** - WireGuard kernel-level encryption
@@ -64,13 +64,13 @@ WireGuard networking is YAT's advanced networking feature that uses the WireGuar
 
 ### Prerequisites
 
-- ✅ YAT client installed and logged in
+- ✅ MarMesh client installed and logged in
 - ✅ Subscribed to a WireGuard-enabled Edge server
 - ✅ Edge server has WireGuard functionality enabled (see [Edge WireGuard Configuration Guide](./edge/wireguard.md))
 
 ### Step 1: Create a WireGuard Network
 
-1. Open YAT client, go to **Networks** page
+1. Open MarMesh client, go to **Networks** page
 2. Click **Create Network** button
 3. Fill in network configuration:
    - **Network Name**: Custom name (e.g., "My Office Network")
@@ -103,7 +103,7 @@ Each device must click "Join Local Device" separately to participate in the netw
 
 Steps for other devices to join:
 
-1. Open YAT client on other devices
+1. Open MarMesh client on other devices
 2. Go to **Networks** page
 3. Find the target network (networks under the same Edge sync automatically)
 4. Click **Join Network**
@@ -140,7 +140,7 @@ Click a member to view connection details:
 
 ### Relay Mode Selection
 
-YAT supports three relay modes affecting connection strategy:
+MarMesh supports three relay modes affecting connection strategy:
 
 #### 1. `optional` Mode (Recommended)
 
@@ -209,11 +209,11 @@ Device A ──Direct only──► Device B
 
 ### Understanding Connection Paths
 
-YAT intelligently selects the optimal path:
+MarMesh intelligently selects the optimal path:
 
 #### Endpoint Selection Flowchart
 
-The following diagram shows how YAT determines which endpoint to use for each peer:
+The following diagram shows how MarMesh determines which endpoint to use for each peer:
 
 ```
                     ┌──────────────────────────────────┐
@@ -585,7 +585,7 @@ grep -A 10 "wireguard:" /etc/yat/config.yaml
 After creating network, current device didn't auto-join, need to manually click "Join Local Device".
 
 **Cause**:
-This is security design. YAT doesn't auto-add devices to networks, requiring explicit user authorization.
+This is security design. MarMesh doesn't auto-add devices to networks, requiring explicit user authorization.
 
 **Solution**:
 1. Find **Join Local Device** button on network card
@@ -630,7 +630,7 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -like "*WireGuard*"}
 # Should see similar:
 # Name  InterfaceDescription                  Status
 # ----  --------------------                  ------
-# YAT   WireGuard Tunnel: yat-network1        Up
+# MarMesh   WireGuard Tunnel: yat-network1        Up
 ```
 
 ### Issue 3: macOS WireGuard Debugging
@@ -669,7 +669,7 @@ ls -l /var/run/yat-wg-helper.sock
 # View helper daemon logs
 log show --predicate 'process == "yat-wg-helperd"' --last 5m
 
-# Or in YAT client:
+# Or in MarMesh client:
 # Settings > System > WireGuard Helper > View logs
 ```
 
@@ -680,12 +680,12 @@ log show --predicate 'process == "yat-wg-helperd"' --last 5m
 log show --predicate 'process == "yat-wg-helperd"' --last 5m
 
 # macOS: view log file directly
-tail -f /Library/Logs/YAT/yat-wg-helperd.log
+tail -f /var/log/yat-wg-helper.log
 
 # Windows: view log file
 type %ProgramData%\YAT\helper\wireguard\yat-wg-helperd.log
 
-# Or in YAT client:
+# Or in MarMesh client:
 # Settings > System > WireGuard Helper > View logs
 ```
 
@@ -714,8 +714,8 @@ sudo socat - UNIX-CONNECT:/var/run/yat-wg-helper.sock
 sudo ifconfig utun3 down
 sudo ifconfig utun3 destroy
 
-# Click "Sync Local Adapter" in YAT client
-# Or restart YAT client
+# Click "Sync Local Adapter" in MarMesh client
+# Or restart MarMesh client
 ```
 
 ### Issue 4: Windows Check Network Adapter Creation
@@ -785,21 +785,21 @@ New-NetFirewallRule -DisplayName "Allow ICMP" -Direction Inbound -Protocol ICMPv
 # Check Wintun driver (bundled with installer, no manual install needed)
 Get-WindowsDriver -Online | Where-Object {$_.ProviderName -like "*Wintun*"}
 
-# Driver should be ready after installing YAT client
-# If missing, rerun the YAT installer to repair
+# Driver should be ready after installing MarMesh client
+# If missing, rerun the MarMesh installer to repair
 ```
 
 #### 6. Restart WireGuard Service
 
 ```powershell
-# Stop YAT client
-Stop-Process -Name "YAT"
+# Stop MarMesh client
+Stop-Process -Name "yat"
 
 # Remove WireGuard adapter
 Remove-NetAdapter -Name "YAT-NET1" -Confirm:$false
 
-# Restart YAT client
-Start-Process "C:\Program Files\YAT\YAT.exe"
+# Restart MarMesh client
+Start-Process "$env:LOCALAPPDATA\Programs\MarMesh\yat.exe"
 
 # Wait 10 seconds, check if adapter recreated
 Get-NetAdapter | Where-Object {$_.InterfaceDescription -like "*WireGuard*"}
@@ -814,7 +814,7 @@ Two devices on same LAN (Same-NAT), unsure if successfully using LAN address for
 
 #### 1. View Member Details
 
-In YAT client:
+In MarMesh client:
 1. Go to network detail page
 2. Click target member
 3. View **Connection Info**
@@ -867,7 +867,7 @@ sudo wg show all
 # Use WireGuard CLI (if installed)
 & "C:\Program Files\WireGuard\wireguard.exe" /showall
 
-# Or view in YAT config panel
+# Or view in MarMesh config panel
 ```
 
 #### 5. Force LAN Discovery
@@ -902,7 +902,7 @@ sudo wg show all
 #   endpoint: 1.2.3.4:51820
 
 # Windows
-# View WireGuard status in YAT config panel
+# View WireGuard status in MarMesh config panel
 ```
 
 #### 2. Check Edge Observation Interface
@@ -995,13 +995,13 @@ journalctl -u edge -f | grep -i relay
 #### Prerequisites
 
 - Joined at least one WireGuard network
-- Helper daemon requires administrator privileges (YAT will automatically request elevation when joining a network)
+- Helper daemon requires administrator privileges (MarMesh will automatically request elevation when joining a network)
 
 #### Debug Information
 
 | Item | Path |
 |------|------|
-| Helper Log | `/Library/Logs/YAT/yat-wg-helperd.log` |
+| Helper Log | `/var/log/yat-wg-helper.log` |
 | WG Config | `~/Library/Application Support/yat/wireguard/networks/<networkId>/wg.conf` |
 
 #### View WireGuard Status
@@ -1017,7 +1017,7 @@ sudo wg show all
 #### Prerequisites
 
 - Joined at least one WireGuard network
-- Helper daemon requires administrator privileges (automatically configured by YAT installer)
+- Helper daemon requires administrator privileges (automatically configured by MarMesh installer)
 
 #### Debug Information
 
@@ -1064,7 +1064,7 @@ sudo ip link show type wireguard
 
 - ✅ Regularly review network members
 - ✅ Remove inactive devices promptly
-- ✅ Use strong passwords for YAT account
+- ✅ Use strong passwords for MarMesh account
 - ✅ Enable two-factor authentication (if supported)
 
 ### 3. Performance Optimization
@@ -1076,7 +1076,7 @@ sudo ip link show type wireguard
 
 ### 4. Fault Prevention
 
-- ✅ Keep YAT client updated
+- ✅ Keep MarMesh client updated
 - ✅ Regularly check Edge health
 - ✅ Backup important configurations
 - ✅ Document network topology and IP assignments
@@ -1093,4 +1093,4 @@ sudo ip link show type wireguard
 ---
 
 *Last updated: 2026-09-18*
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

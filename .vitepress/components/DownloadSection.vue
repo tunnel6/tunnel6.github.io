@@ -257,7 +257,7 @@ const validAssets = computed(() => {
   })
 })
 
-const getCleanName = (name) => name.replace(/YAT-/i, '').replace(/-\d+\.\d+\.\d+[^.]*/g, '').replace(/\.(exe.zip|exe|dmg|dmg.zip|AppImage|AppImage.zip|deb|deb.zip)$/i, '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+const getCleanName = (name) => name.replace(/(?:MarMesh|YAT)-/i, '').replace(/-\d+\.\d+\.\d+[^.]*/g, '').replace(/\.(exe.zip|exe|dmg|dmg.zip|AppImage|AppImage.zip|deb|deb.zip)$/i, '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
 
 const formatSize = (bytes) => {
   if (!bytes) return 'Unknown'

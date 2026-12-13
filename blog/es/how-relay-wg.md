@@ -1,8 +1,8 @@
 ---
 title: "Redes entre sitios: por qué usamos Edge como relay de peers WireGuard"
 date: 2026-11-11
-author: YAT Team
-description: "En qué capa se ejecuta el relay, cuántos puertos necesita y si puede ver texto en claro; cómo definimos el relay WireGuard de YAT."
+author: MarMesh Team
+description: "En qué capa se ejecuta el relay, cuántos puertos necesita y si puede ver texto en claro; cómo definimos el relay WireGuard de MarMesh."
 excerpt: "Dos equipos detrás de routers necesitan comunicarse. Si el hole punching falla, algo tiene que reenviar el tráfico. Elegir la capa, el modelo de puertos y la visibilidad reduce rápidamente el diseño."
 tags:
   - WireGuard
@@ -15,7 +15,7 @@ aside: false
 pageClass: blog-post
 ---
 
-Un NAS doméstico necesita acceder a una máquina de pruebas en la oficina. Ambos están detrás de routers y ninguno tiene dirección pública. YAT intenta primero la conexión directa. Si el hole punching falla, los paquetes pasan por un relay en un nodo Edge: un servidor Edge que despliega el propio usuario.
+Un NAS doméstico necesita acceder a una máquina de pruebas en la oficina. Ambos están detrás de routers y ninguno tiene dirección pública. MarMesh intenta primero la conexión directa. Si el hole punching falla, los paquetes pasan por un relay en un nodo Edge: un servidor Edge que despliega el propio usuario.
 
 Tres decisiones determinan el diseño: en qué capa vive el relay, cuántos puertos UDP usa y si puede ver el contenido. El nuestro puede ver el tráfico reenviado. Es una compensación deliberada; la sección 4 explica por qué.
 

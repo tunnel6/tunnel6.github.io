@@ -13,7 +13,7 @@
   - The DNS server is unavailable.
 
 ### DNS Verification Failure
-- **Symptom**: The YAT console displays "DNS Verification Failed".
+- **Symptom**: The MarMesh console displays "DNS Verification Failed".
 - **Possible causes**:
   - The CNAME record points to the wrong Edge address.
   - The DNS record TTL is too long, causing delayed updates.
@@ -24,7 +24,7 @@
 ### Step 1: Get the CNAME Record Value
 
 #### Get the record value in the Edge console
-1. Sign in to the YAT console → [Edge Management](./edge/management.md)
+1. Sign in to the MarMesh console → [Edge Management](./edge/management.md)
 2. Locate your Edge server in the Edge list.
 3. Click the **Manage** button or the Edge card to open the details page.
 4. Find the CNAME record value in the **Domain Health** or **DNS Configuration** section.
@@ -33,15 +33,15 @@
 > ![Tunnel snapshot](./images/snapshot-egde-dns01-en.png) Edge console DNS configuration prompt
 > Description: Shows the DNS configuration area in the Edge console, including the CNAME record type, name, value, and copy button.
 
-#### Get the record value in the yat-fe client
-1. Open the yat-fe client application.
+#### Get the record value in the MarMesh client
+1. Open the MarMesh client application.
 2. Select **Tunnel Management** in the left navigation bar.
 3. Locate the corresponding tunnel and open its details page.
 4. Find the CNAME record value in the **Remote Addresses** or **Domain Configuration** section.
 5. Click the copy button to copy the record value.
 
->  ![yat-fe client tunnel details](./images/snapshot-tunnel-status-04.png) yat-fe Client Tunnel Details
-> Description: Shows the tunnel details page in the yat-fe client, including remote addresses, the CNAME record, and the copy button.
+>  ![MarMesh client tunnel details](./images/snapshot-tunnel-status-04.png) MarMesh Client Tunnel Details
+> Description: Shows the tunnel details page in the MarMesh client, including remote addresses, the CNAME record, and the copy button.
 
 ### Step 2: Check the DNS Record Configuration
 1. Sign in to your DNS provider's console.
@@ -60,16 +60,16 @@ dig your-domain.com CNAME +short
 
 ### Step 3: Configure the Tunnel Alias Domain
 
-#### Configure the alias domain in the yat-fe client
-1. Open the yat-fe client application.
+#### Configure the alias domain in the MarMesh client
+1. Open the MarMesh client application.
 2. Select **Tunnel Management** in the left navigation bar.
 3. Click **+ Create Tunnel** in the upper-right corner.
 4. Select the application type in the tunnel creation wizard (for example, HTTP).
 5. Enter your custom domain in the **Domain Configuration** section (for example, `myapp.example.com`).
 6. Save the configuration and start the tunnel.
 
->  ![yat-fe tunnel creation domain configuration](./images/snapshot-tunnel-create-02.png) yat-fe Tunnel Creation Domain Configuration
-> Description: Shows the tunnel creation wizard in the yat-fe client, including the domain input field and save button.
+>  ![MarMesh tunnel creation domain configuration](./images/snapshot-tunnel-create-02.png) MarMesh Tunnel Creation Domain Configuration
+> Description: Shows the tunnel creation wizard in the MarMesh client, including the domain input field and save button.
 
 ### Step 4: Clear the Local DNS Cache
 ```bash
@@ -96,8 +96,8 @@ A: It usually takes 1–48 hours, depending on the TTL setting of the DNS record
 ### Q: How can I speed up DNS propagation?
 A: Set a short TTL (for example, 300 seconds) before configuring DNS. After the configuration is complete, you can restore a longer TTL.
 
-### Q: Which DNS providers does YAT support?
-A: YAT supports all major DNS providers, including Cloudflare, Alibaba Cloud DNS, Tencent Cloud DNS, GoDaddy, and Namecheap.
+### Q: Which DNS providers does MarMesh support?
+A: MarMesh supports all major DNS providers, including Cloudflare, Alibaba Cloud DNS, Tencent Cloud DNS, GoDaddy, and Namecheap.
 
 ---
 *Document last updated: 2026-05-04*

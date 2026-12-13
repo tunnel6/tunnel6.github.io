@@ -1,7 +1,7 @@
 {
   "name": "yat-website",
   "version": "1.0.0",
-  "description": "YAT Official Website - Yet Another Tunnel",
+  "description": "MarMesh Official Website - Mesh VPN & SD-WAN",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
@@ -14,7 +14,7 @@
     "nat-traversal",
     "vitepress"
   ],
-  "author": "YAT Team",
+  "author": "MarMesh Team",
   "license": "MIT",
   "devDependencies": {
     "vitepress": "^1.6.4"

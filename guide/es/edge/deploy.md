@@ -44,7 +44,7 @@ Crea `/etc/yat-edge/config.yaml` con la dirección pública, dominio y puertos. 
 
 ```ini
 [Unit]
-Description=YAT Edge
+Description=MarMesh Edge
 After=network-online.target
 
 [Service]
@@ -91,4 +91,4 @@ sudo ufw allow 51820/udp
 - [Referencia de configuración](./config-reference.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

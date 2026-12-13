@@ -86,17 +86,17 @@ const brandIcons = ['github', 'discord', 'x', 'bug']
 const productSlides = [
   {
     src: '/images/snapshot-index-01.png',
-    alt: 'YAT tunnel management dashboard',
+    alt: 'MarMesh tunnel management dashboard',
     url: 'app.yat.local'
   },
   {
     src: '/images/screenshot-web-dash.png',
-    alt: 'YAT web dashboard',
+    alt: 'MarMesh web dashboard',
     url: 'app.yat.local'
   },
   {
     src: '/images/snapshot-linux-dash.png',
-    alt: 'YAT Linux dashboard',
+    alt: 'MarMesh Linux dashboard',
     url: 'yat-desktop'
   }
 ]
@@ -201,7 +201,7 @@ function resumeProductCarousel() {
         <div
           class="home-carousel"
           role="group"
-          aria-label="YAT dashboard screenshots"
+          aria-label="MarMesh dashboard screenshots"
           aria-roledescription="carousel"
           @mouseenter="pauseProductCarousel"
           @mouseleave="resumeProductCarousel"
@@ -272,9 +272,9 @@ function resumeProductCarousel() {
               href="https://tunnel6.com/download"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Download YAT Desktop"
+              aria-label="Download MarMesh Desktop"
             >
-              <img src="/images/yat-download-light.svg" alt="Download YAT Desktop" height="44" />
+              <img src="/images/yat-download-light.svg" alt="Download MarMesh Desktop" height="44" />
             </a>
             <a
               class="home-store-badge"
@@ -332,7 +332,7 @@ function resumeProductCarousel() {
             </a>
           </div>
 
-          <ul class="home-hero-chips" aria-label="YAT">
+          <ul class="home-hero-chips" aria-label="MarMesh">
             <li v-for="chip in heroChips" :key="chip">{{ chip }}</li>
           </ul>
         </div>

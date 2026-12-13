@@ -1,7 +1,7 @@
 ---
 title: "Reenvío de relay WireGuard, parte 2: redirección en TC ingress con eBPF"
 date: 2026-11-24
-author: YAT Team
+author: MarMesh Team
 description: "Implementación de reenvío eBPF en un nodo relay: TC y clsact, por qué los flags de bpf_redirect deben ser 0, qué evita esta ruta y qué supuestos añade."
 excerpt: "El reenvío eBPF pone la decisión del relay en un programa de TC ingress y no depende de una cadena FORWARD que otro software puede reescribir. Cuesta más privilegios, menos cobertura de protocolos y un diagnóstico más difícil."
 tags:

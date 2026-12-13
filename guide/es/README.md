@@ -1,10 +1,10 @@
-# Guía de usuario de YAT
+# Guía de usuario de MarMesh
 
-> YAT permite publicar servicios de una red privada a través de un Edge público, sin abrir puertos en el router ni exponer la máquina interna.
+> MarMesh permite publicar servicios de una red privada a través de un Edge público, sin abrir puertos en el router ni exponer la máquina interna.
 
 ## Empieza aquí
 
-1. [Qué es YAT](./what-is-yat.md): conceptos y arquitectura.
+1. [Qué es MarMesh](./what-is-yat.md): conceptos y arquitectura.
 2. [Guía de inicio rápido](./quick-start.md): primer túnel en pocos minutos.
 3. [Gestión de túneles](./tunnel-management.md): estado, operación y uso diario.
 
@@ -31,4 +31,4 @@
 Consulta [INDEX.md](./INDEX.md) para ver todos los documentos disponibles.
 
 ---
-*YAT Team - Hacer más simple el acceso a redes privadas*
+*MarMesh Team - Hacer más simple el acceso a redes privadas*

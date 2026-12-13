@@ -1,6 +1,6 @@
 # macOS インストールガイド（未署名 / 自己署名ビルド）
 
-> YAT の macOS パッケージは現在**Apple の公証（notarization）を受けていません**。初回起動時に Gatekeeper によってブロックされる場合があります。このページでは、ワンクリック修復、Finder での許可、システム設定での許可、ターミナルコマンド、ローカルでの ad-hoc 自己署名まで、すべての解決方法をまとめています。
+> MarMesh の macOS パッケージは現在**Apple の公証（notarization）を受けていません**。初回起動時に Gatekeeper によってブロックされる場合があります。このページでは、ワンクリック修復、Finder での許可、システム設定での許可、ターミナルコマンド、ローカルでの ad-hoc 自己署名まで、すべての解決方法をまとめています。
 
 ---
 
@@ -11,7 +11,7 @@
 | macOS のメッセージ | 実際の意味 |
 |-------------------|-----------|
 | 「悪質なソフトウェアかどうかを検証できないため、開けません」 | 公証されていないアプリへの通常のブロック |
-| 「YAT は壊れているため開けません」 | 未署名ビルドに対する Gatekeeper の標準的なメッセージです。**ファイルが実際に壊れているわけではありません** |
+| 「MarMesh は壊れているため開けません」 | 未署名ビルドに対する Gatekeeper の標準的なメッセージです。**ファイルが実際に壊れているわけではありません** |
 | 「開発元を検証できません」 | 同上。未署名アプリでは想定内の挙動です |
 
 > ⚠️ 安全のために：ダウンロードは **GitHub Releases の公式ページ**からのみ行い、同梱の `SHA256SUMS.txt` でファイルの整合性を確認してから次の手順に進んでください。
@@ -21,11 +21,11 @@
 ## ✅ 方法 1：通常のインストール（まずはこれを試す）
 
 1. ダウンロードした `.dmg` をダブルクリックします。
-2. **YAT.app** を **Applications** フォルダのアイコンにドラッグします。
-3. DMG を取り出し、**Launchpad** または **Applications** から YAT を起動します。
+2. **MarMesh.app** を **Applications** フォルダのアイコンにドラッグします。
+3. DMG を取り出し、**Launchpad** または **Applications** から MarMesh を起動します。
 4. ブロックされた場合は、以下の方法を試してください。
 
-> 💡 必ず YAT.app を /Applications に移してから起動してください。DMG ウィンドウから直接実行すると、App Translocation（読み取り専用のランダムなマウント）が発生し、修正が永続化しません。詳しくは下の「App Translocation」のセクションを参照してください。
+> 💡 必ず MarMesh.app を /Applications に移してから起動してください。DMG ウィンドウから直接実行すると、App Translocation（読み取り専用のランダムなマウント）が発生し、修正が永続化しません。詳しくは下の「App Translocation」のセクションを参照してください。
 
 ---
 
@@ -33,12 +33,12 @@
 
 DMG にはワンクリック修復スクリプト `③ fixapp.command`（「初回起動に失敗したらこちら」）が同梱されています：
 
-1. **先に YAT.app を Applications に移動**し、その後スクリプトをデスクトップ（または Applications）にドラッグします。
+1. **先に MarMesh.app を Applications に移動**し、その後スクリプトをデスクトップ（または Applications）にドラッグします。
 2. デスクトップ上のスクリプトをダブルクリックします。
 3. スクリプトは自動的に次の処理を行います：
-   - `YAT.app` からのみ `com.apple.quarantine` フラグを削除（システム設定は変更しません）；
-   - YAT を起動；
-   - 起動が失敗した場合は、YAT を Gatekeeper の許可リストに追加して再試行；
+   - `MarMesh.app` からのみ `com.apple.quarantine` フラグを削除（システム設定は変更しません）；
+   - MarMesh を起動；
+   - 起動が失敗した場合は、MarMesh を Gatekeeper の許可リストに追加して再試行；
    - 結果をダイアログで通知。
 
 > ❓ **スクリプトをダブルクリックしても何も起きない？** macOS がスクリプトにも隔離フラグを付けている可能性があります。Finder で `Control` キーを押しながらスクリプトをクリック →「開く」を選択 → ダイアログでもう一度「開く」をクリックしてください。または、スクリプトを先にデスクトップへコピーしてから実行してください（読み取り専用の DMG から直接実行すると App Translocation の制限を受けます）。
@@ -47,7 +47,7 @@ DMG にはワンクリック修復スクリプト `③ fixapp.command`（「初�
 
 ## 🖱 方法 3：Finder で一度だけ許可（ターミナル不要）
 
-1. **Applications** を開き、`YAT` を見つけます。
+1. **Applications** を開き、`MarMesh` を見つけます。
 2. `Control` キーを押しながらアプリのアイコンをクリックし、**開く** を選択します。
 3. 確認ダイアログでもう一度 **開く** をクリックします。
 
@@ -59,9 +59,9 @@ DMG にはワンクリック修復スクリプト `③ fixapp.command`（「初�
 
 ## ⚙️ 方法 4：システム設定で許可する
 
-1. 方法 1 で通常どおりインストールし、YAT を一度ダブルクリックしてブロックを発生させます。
+1. 方法 1 で通常どおりインストールし、MarMesh を一度ダブルクリックしてブロックを発生させます。
 2. **システム設定 → プライバシーとセキュリティ** を開きます。
-3. 一番下までスクロールし、「YAT はブロックされました」の通知を見つけて、**このまま開く** をクリックします。
+3. 一番下までスクロールし、「MarMesh はブロックされました」の通知を見つけて、**このまま開く** をクリックします。
 4. 管理者パスワードを入力して確認します。
 
 ---
@@ -71,17 +71,17 @@ DMG にはワンクリック修復スクリプト `③ fixapp.command`（「初�
 ターミナルに慣れているユーザー向け。ワンクリック修復スクリプトの中核と同じ操作です：
 
 ```bash
-# YAT.app の隔離フラグのみを削除（システム全体の設定は変更しません）
-xattr -dr com.apple.quarantine "/Applications/YAT.app"
+# MarMesh.app の隔離フラグのみを削除（システム全体の設定は変更しません）
+xattr -dr com.apple.quarantine "/Applications/MarMesh.app"
 
 # 起動
-open "/Applications/YAT.app"
+open "/Applications/MarMesh.app"
 ```
 
 フラグが削除されたか確認するには：
 
 ```bash
-xattr -l "/Applications/YAT.app" | grep quarantine
+xattr -l "/Applications/MarMesh.app" | grep quarantine
 # 出力がなければ削除済みです
 ```
 
@@ -91,36 +91,36 @@ xattr -l "/Applications/YAT.app" | grep quarantine
 
 **こんなときに使用します**：
 
-- 方法 5 で隔離フラグを削除しても「YAT は壊れているため開けません」と表示され続ける（バンドル内の署名検証に失敗）；
+- 方法 5 で隔離フラグを削除しても「MarMesh は壊れているため開けません」と表示され続ける（バンドル内の署名検証に失敗）；
 - 企業 / チーム内での配布で、ローカルで一貫した署名状態にしたい；
 - パッケージをローカルで改変した（リソースの差し替えなど）ため、元の署名が検証されなくなった。
 
 ```bash
 # ad-hoc 署名でアプリ全体に再署名（Apple 開発者アカウントは不要）
-codesign --force --deep --sign - "/Applications/YAT.app"
+codesign --force --deep --sign - "/Applications/MarMesh.app"
 
 # 隔離フラグを削除して起動
-xattr -dr com.apple.quarantine "/Applications/YAT.app"
-open "/Applications/YAT.app"
+xattr -dr com.apple.quarantine "/Applications/MarMesh.app"
+open "/Applications/MarMesh.app"
 ```
 
 署名状態の確認：
 
 ```bash
-codesign --verify --deep --strict "/Applications/YAT.app"
-spctl --assess --verbose "/Applications/YAT.app"
+codesign --verify --deep --strict "/Applications/MarMesh.app"
+spctl --assess --verbose "/Applications/MarMesh.app"
 ```
 
 **注意**：
 
 - `--sign -` は **ad-hoc 署名**を作成します。証明書は不要で、バンドル内部の整合性のみを保証します。**Apple が認めた開発者アイデンティティではありません**。
-- YAT に組み込まれている WireGuard 特権ヘルパーと Network Agent デーモンは、ビルド時点で ad-hoc 署名済みです。この操作によりバンドル全体の署名状態が一貫します。
+- MarMesh に組み込まれている WireGuard 特権ヘルパーと Network Agent デーモンは、ビルド時点で ad-hoc 署名済みです。この操作によりバンドル全体の署名状態が一貫します。
 - 正式な企業向け配布では、ad-hoc ではなく Developer ID 署名 + 公証を推奨します。
 
-必要に応じて：YAT を Gatekeeper の許可リストに追加（スクリプトのフォールバック処理と同じ）：
+必要に応じて：MarMesh を Gatekeeper の許可リストに追加（スクリプトのフォールバック処理と同じ）：
 
 ```bash
-sudo spctl --add --label "YAT" "/Applications/YAT.app"
+sudo spctl --add --label "MarMesh" "/Applications/MarMesh.app"
 ```
 
 ---
@@ -134,7 +134,7 @@ sudo spctl --add --label "YAT" "/Applications/YAT.app"
 
 **正しいやり方**：
 
-1. `YAT.app` を **Applications** にドラッグし、`/Applications` から実行する；
+1. `MarMesh.app` を **Applications** にドラッグし、`/Applications` から実行する；
 2. 修復スクリプトも同様に、デスクトップか Applications にコピーしてからダブルクリックする。
 
 ---
@@ -143,17 +143,17 @@ sudo spctl --add --label "YAT" "/Applications/YAT.app"
 
 | 問題 | 対処 |
 |------|------|
-| 「YAT は壊れているため開けません」と表示される | 未署名アプリの標準的なメッセージであり、実際の破損ではありません。方法 5 または 6 で解決できます |
+| 「MarMesh は壊れているため開けません」と表示される | 未署名アプリの標準的なメッセージであり、実際の破損ではありません。方法 5 または 6 で解決できます |
 | 修復スクリプトをダブルクリックしても反応がない | Control-クリック →「開く」→「開く」。またはスクリプトを先にデスクトップへコピー |
-| 修復後もブロックされる | `YAT.app` が `/Applications` にあるか（DMG 内ではないか）確認し、方法 4 を使用 |
+| 修復後もブロックされる | `MarMesh.app` が `/Applications` にあるか（DMG 内ではないか）確認し、方法 4 を使用 |
 | ダウンロードの整合性確認方法 | `shasum -a 256 -c SHA256SUMS.txt` |
-| アンインストール方法 | `/Applications/YAT.app` をゴミ箱へドラッグ。ユーザーデータは `~/Library/Application Support/YAT` にあります。必要なら一緒に削除してください |
+| アンインストール方法 | `/Applications/MarMesh.app` をゴミ箱へドラッグ。ユーザーデータは `~/Library/Application Support/yat` にあります。必要なら一緒に削除してください |
 
 ---
 
 ## 🔒 セキュリティに関する注意
 
-- このページのすべてのコマンドは **YAT.app のみを対象**とし、Gatekeeper を全体的に無効化したりシステムのセキュリティを弱めたりしません。
+- このページのすべてのコマンドは **MarMesh.app のみを対象**とし、Gatekeeper を全体的に無効化したりシステムのセキュリティを弱めたりしません。
 - `sudo spctl --master-disable` のようなグローバルなバイパスコマンドは**実行しないでください**。
 - ad-hoc 自己署名は Apple のアイデンティティ信頼モデルを変更するものではなく、ローカルでの整合性修復専用です。
 - インストール前には、必ず公式 GitHub Releases からダウンロードし、SHA-256 チェックサムを検証してください。

@@ -1,4 +1,4 @@
-# YAT v1.4.2 Release Notes
+# MarMesh v1.4.2 Release Notes
 
 ## Highlights
 
@@ -6,7 +6,7 @@
 
 ## Improvements
 
-- **Clearer Upgrade Prompts:** When an Edge requires a newer client version, YAT now clearly prompts you to upgrade.
+- **Clearer Upgrade Prompts:** When an Edge requires a newer client version, MarMesh now clearly prompts you to upgrade.
 - **Linux Polish:** Improved Wayland desktop compatibility and refined Snap packaging for more reliable installation on Linux.
 
 ## Fixes

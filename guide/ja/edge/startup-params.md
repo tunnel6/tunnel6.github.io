@@ -208,4 +208,4 @@ CLI 引数 > 環境変数 > 起動設定 JSON > YAML 設定ファイル > 既定
 - [WireGuard ネットワーク](../wireguard-networking.md) - WireGuard の詳細設定
 
 ---
-*YAT Team*
+*MarMesh Team*

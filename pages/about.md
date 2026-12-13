@@ -3,11 +3,11 @@ layout: page
 title: About
 ---
 
-# About YAT
+# About MarMesh
 
 ## Our Mission
 
-YAT (Yet Another Tunnel) is an open-source intranet penetration platform designed to make remote access simple, secure, and high-performance.
+MarMesh is an open-source intranet penetration platform designed to make remote access simple, secure, and high-performance.
 
 We believe everyone should have the ability to access their services from anywhere without compromising security or dealing with complex network configurations.
 
@@ -21,11 +21,11 @@ We believe everyone should have the ability to access their services from anywhe
 
 ## Team
 
-YAT is developed by a passionate team of developers who believe in open source and secure networking.
+MarMesh is developed by a passionate team of developers who believe in open source and secure networking.
 
 ## Technology Stack
 
-### Client (yat-fe)
+### Client (MarMesh)
 - **Framework**: Vue 3 + TypeScript
 - **Desktop**: Electron
 - **Build**: Vite
@@ -44,7 +44,7 @@ YAT is developed by a passionate team of developers who believe in open source a
 
 ## Open Source
 
-YAT is open source under the MIT License.
+MarMesh is open source under the MIT License.
 
 - **GitHub**: [https://github.com/tunnel6/yat](https://github.com/tunnel6/yat)
 - **Issues**: [Report bugs](https://github.com/tunnel6/yat/issues)
@@ -61,7 +61,7 @@ YAT is open source under the MIT License.
 ```
 MIT License
 
-Copyright (c) 2024 YAT Team
+Copyright (c) 2024 MarMesh Team
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

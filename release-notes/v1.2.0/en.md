@@ -1,10 +1,10 @@
-# YAT Desktop v1.2.0
+# MarMesh Desktop v1.2.0
 
 ## What's New
 
 ### Networking — WireGuard Private Network
 
-Create and manage your own WireGuard-based private networks directly from YAT. Connect multiple devices into one private network, with automatic subnet assignment and real-time link health monitoring.
+Create and manage your own WireGuard-based private networks directly from MarMesh. Connect multiple devices into one private network, with automatic subnet assignment and real-time link health monitoring.
 
 - **Create & manage networks** — pick a coordinator Edge node, define a subnet (e.g. `10.24.0.0/24`), and choose a relay mode (disabled / optional / force) to fit your connectivity needs.
 - **Device members** — view who has joined, add or remove devices, rename hostnames, and edit assigned IPs from a dedicated detail page.
@@ -19,4 +19,4 @@ Create and manage your own WireGuard-based private networks directly from YAT. C
 
 ---
 
-Thank you for using YAT — happy tunneling!
+Thank you for using MarMesh — happy tunneling!

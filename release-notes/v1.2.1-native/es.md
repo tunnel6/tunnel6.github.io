@@ -1,4 +1,4 @@
-# Notas de versión de YAT Desktop v1.2.1-native
+# Notas de versión de MarMesh Desktop v1.2.1-native
 
 ## Novedades
 

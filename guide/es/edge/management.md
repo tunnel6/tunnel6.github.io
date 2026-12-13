@@ -85,4 +85,4 @@ Los límites dependen del plan y del hardware. Los valores habituales que hay qu
 - [FAQ de Edge](./faq.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

@@ -84,7 +84,7 @@ TTL: 300
 
 TCP/UDP tunnels **do not support** custom domains, can only use IP:Port.
 
-### Step 3: Configure in YAT
+### Step 3: Configure in MarMesh
 
 1. Open tunnel details
 2. Find **Custom Domain** section
@@ -92,13 +92,13 @@ TCP/UDP tunnels **do not support** custom domains, can only use IP:Port.
 4. Enter your domain
 5. Click **Save**
 
->  ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain-setup.png) YAT Custom Domain Configuration
+>  ![Tunnel snapshot](./images/snapshot-tunnel-alias-domain-setup.png) MarMesh Custom Domain Configuration
 > 
 > Description: Shows domain input, save button, verification status
 
 ### Step 4: Verify DNS
 
-YAT will automatically verify DNS configuration:
+MarMesh will automatically verify DNS configuration:
 
 - ✅ **Verification Passed** - Domain available, auto-apply certificate
 - ⏳ **Verifying** - Waiting for DNS propagation
@@ -157,7 +157,7 @@ curl -I https://api.yourcompany.com
 
 ### Automatic Certificate Issuance
 
-After verification passes, YAT will automatically:
+After verification passes, MarMesh will automatically:
 
 1. **DNS-01 Challenge** - Verify domain ownership
 2. **Apply Certificate** - Let's Encrypt free certificate
@@ -186,7 +186,7 @@ After verification passes, YAT will automatically:
 ### Verification Process
 
 ```
-1. YAT checks DNS record
+1. MarMesh checks DNS record
    ↓
 2. Resolve CNAME target
    ↓
@@ -244,7 +244,7 @@ Currently **does not support** multiple domains. One tunnel can only configure o
 
 ### Q: Do custom domains require additional payment?
 
-**No**. YAT provides free certificates and domain configuration.
+**No**. MarMesh provides free certificates and domain configuration.
 
 ### Q: Are wildcard domains supported?
 
@@ -256,7 +256,7 @@ Currently **does not support** wildcard domains (e.g., `*.example.com`).
 
 ### Q: Will certificate auto-renew after expiration?
 
-**Yes**. YAT will auto-renew 30 days before expiration.
+**Yes**. MarMesh will auto-renew 30 days before expiration.
 
 ### Q: How to view certificate information?
 
@@ -301,4 +301,4 @@ Always use HTTPS to avoid mixed content warnings.
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

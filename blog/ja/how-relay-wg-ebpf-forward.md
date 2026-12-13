@@ -1,7 +1,7 @@
 ---
 title: "WireGuard relay 転送 その2: eBPF による TC ingress でのパケット redirect"
 date: 2026-11-24
-author: YAT Team
+author: MarMesh Team
 description: "relay ノード上の eBPF 転送実装。TC と clsact、bpf_redirect の flags を 0 にする理由、この経路が迂回する対象と追加される前提を説明します。"
 excerpt: "eBPF 転送は relay の判定を TC ingress プログラム内に置き、他のソフトウェアが書き換えられる FORWARD チェーンに依存しません。代償はより高い権限、狭いプロトコル対応、難しい障害調査です。"
 tags:

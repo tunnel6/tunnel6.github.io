@@ -3,7 +3,7 @@ layout: doc
 sidebar: false
 ---
 
-# End User License Agreement (YAT Desktop Client)
+# End User License Agreement (MarMesh Desktop Client)
 
 **Effective Date: October 1, 2025**
 

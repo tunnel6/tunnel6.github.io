@@ -20,7 +20,7 @@ This document lists all locations where screenshots are needed for easy referenc
 
 | No. | Location | Description | Status |
 |-----|----------|-------------|--------|
-| 1.1 | Interface Preview - Main Interface | YAT main interface showing tunnel list, statistics cards, create button | ⬜ Pending |
+| 1.1 | Interface Preview - Main Interface | MarMesh main interface showing tunnel list, statistics cards, create button | ⬜ Pending |
 | 1.2 | Interface Preview - Tunnel Details | Tunnel details page showing status, remote addresses, channel list | ⬜ Pending |
 | 1.3 | Interface Preview - Edge Management | Edge management page showing Edge list, deployment dialog | ⬜ Pending |
 
@@ -30,12 +30,12 @@ This document lists all locations where screenshots are needed for easy referenc
 
 | No. | Location | Description | Status |
 |-----|----------|-------------|--------|
-| 2.1 | Step 1 - Verify Installation | YAT main interface - first launch showing welcome page and login button | ⬜ Pending |
+| 2.1 | Step 1 - Verify Installation | MarMesh main interface - first launch showing welcome page and login button | ⬜ Pending |
 | 2.2 | Step 2 - Login Methods | Login page showing GitHub/Google login buttons | ⬜ Pending |
 | 2.3 | Step 3 - Subscribe to Shared Edge | Edge marketplace page showing subscribable Edge list | ⬜ Pending |
 | 2.4 | Step 4 - Create Tunnel | Create tunnel dialog showing app selection, Edge selection, configuration form | ⬜ Pending |
 | 2.5 | Step 5 - Start Tunnel | Tunnel startup process showing start button, status changes | ⬜ Pending |
-| 2.6 | Step 6 - Access Remote Service | Browser accessing remote address showing webpage accessed through YAT tunnel | ⬜ Pending |
+| 2.6 | Step 6 - Access Remote Service | Browser accessing remote address showing webpage accessed through MarMesh tunnel | ⬜ Pending |
 
 ---
 
@@ -86,7 +86,7 @@ This document lists all locations where screenshots are needed for easy referenc
 |-----|----------|-------------|--------|
 | 6.1 | DNS Configuration - Example | DNS configuration example showing DNS provider backend, CNAME record | ⬜ Pending |
 | 6.2 | DNS Configuration - Cloudflare | Cloudflare DNS configuration showing Cloudflare interface | ⬜ Pending |
-| 6.3 | YAT Configuration - Domain Setup | YAT custom domain configuration showing domain input, save button | ⬜ Pending |
+| 6.3 | MarMesh Configuration - Domain Setup | MarMesh custom domain configuration showing domain input, save button | ⬜ Pending |
 
 ---
 

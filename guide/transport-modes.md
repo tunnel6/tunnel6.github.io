@@ -1,6 +1,6 @@
 # Transport Modes and Protocols
 
-> Learn about transport modes supported by YAT, choose the most suitable solution
+> Learn about transport modes supported by MarMesh, choose the most suitable solution
 
 ---
 
@@ -22,7 +22,7 @@
 
 Transport mode determines how data is transmitted between client and Edge server.
 
-YAT supports three transport modes:
+MarMesh supports three transport modes:
 
 1. **Relay** - Forward through Edge server
 2. **P2P (Peer-to-Peer)** - Direct device connection
@@ -227,7 +227,7 @@ Need low latency?
 
 ### Auto Fallback
 
-YAT supports auto fallback mechanism:
+MarMesh supports auto fallback mechanism:
 
 ```
 P2P attempt failed
@@ -320,4 +320,4 @@ Regularly monitor tunnel performance:
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

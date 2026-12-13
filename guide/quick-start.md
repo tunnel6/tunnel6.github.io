@@ -1,6 +1,6 @@
 # Quick Start
 
-> Get started with YAT in 5 minutes, create your first tunnel
+> Get started with MarMesh in 5 minutes, create your first tunnel
 
 ---
 
@@ -8,11 +8,11 @@
 
 - ✅ macOS 10.15+ / Windows 10+ / Linux (Ubuntu 18.04+)
 - ✅ Network connection
-- ✅ YAT account (supports GitHub/Google login)
+- ✅ MarMesh account (supports GitHub/Google login)
 
 ---
 
-## Step 1: Install YAT Client
+## Step 1: Install MarMesh Client
 
 ### macOS
 
@@ -97,15 +97,15 @@ Common commands:
 
 ---
 
-## ⚡ Quick Look at YAT Tunnel Capabilities
+## ⚡ Quick Look at MarMesh Tunnel Capabilities
 
-[YAT Dashboard](https://dash.tunnel6.com) is the web console for managing your YAT account and resources from a browser. Use it as the central starting point for account access and tunnel management.
+[MarMesh Dashboard](https://dash.tunnel6.com) is the web console for managing your MarMesh account and resources from a browser. Use it as the central starting point for account access and tunnel management.
 
 1. Open [https://dash.tunnel6.com](https://dash.tunnel6.com)
-2. Sign in with your YAT account
+2. Sign in with your MarMesh account
 3. Manage your tunnels, Edge servers, and related resources from the dashboard
 
->  ![YAT Dashboard](./images/screenshot-dash.png) YAT Dashboard
+>  ![MarMesh Dashboard](./images/screenshot-dash.png) MarMesh Dashboard
 >
 > Description: Shows the dashboard navigation and resource-management views.
 
@@ -115,7 +115,7 @@ Common commands:
 
 ### Login Methods
 
-YAT supports the following login methods:
+MarMesh supports the following login methods:
 
 1. **GitHub Login** (Recommended)
 2. **Google Login**
@@ -125,7 +125,7 @@ YAT supports the following login methods:
 
 1. Click the **Login** button
 2. Select login method
-3. Authorize YAT to access your account
+3. Authorize MarMesh to access your account
 4. Complete login
 
 > ![Tunnel snapshot](./images/snapshot-login.png) Login Page
@@ -146,7 +146,7 @@ After successful login, you'll enter the main interface where you can see:
 
 ## Step 3: Subscribe to Edge Server
 
-Edge servers are YAT network's relay nodes. For new users, we recommend subscribing to shared Edge servers first.
+Edge servers are MarMesh network's relay nodes. For new users, we recommend subscribing to shared Edge servers first.
 
 ### Subscribe to Shared Edge
 
@@ -244,17 +244,17 @@ https://abc123-def456.myroxy.dev
 
 >  ![Tunnel snapshot](./images/snapshot-tunnel-status-02.png)  Browser Accessing Remote Address
 > 
-> Description: Shows webpage accessed through YAT tunnel
+> Description: Shows webpage accessed through MarMesh tunnel
 
 ### 🎉 Congratulations!
 
-You've successfully created and started your first YAT tunnel!
+You've successfully created and started your first MarMesh tunnel!
 
 ---
 
 ## 🎯 5-Minute Experience Checklist
 
-- [x] Install YAT client
+- [x] Install MarMesh client
 - [x] Register and login
 - [x] Subscribe to Edge server
 - [x] Create HTTP tunnel
@@ -265,7 +265,7 @@ You've successfully created and started your first YAT tunnel!
 
 ## 🚀 Next Steps
 
-Now that you've experienced YAT's basic features, explore more advanced features:
+Now that you've experienced MarMesh's basic features, explore more advanced features:
 
 ### Recommended Learning Path
 
@@ -318,13 +318,13 @@ Now that you've experienced YAT's basic features, explore more advanced features
 
 ## 📚 Related Documentation
 
-- [What is YAT](./what-is-yat.md) - Learn YAT's core features
+- [What is MarMesh](./what-is-yat.md) - Learn MarMesh's core features
 - [Tunnel Management](./tunnel-management.md) - Deep dive into tunnel management
 - [Edge Server Management](./edge/management.md) - Deploy and manage Edge
 - [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux client release notes and CLI usage
-- [YAT Dashboard](https://dash.tunnel6.com) - Web console for managing YAT resources
+- [MarMesh Dashboard](https://dash.tunnel6.com) - Web console for managing MarMesh resources
 - [FAQ](./faq.md) - Solve common issues
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

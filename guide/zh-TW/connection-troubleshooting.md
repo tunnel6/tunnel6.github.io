@@ -52,7 +52,7 @@ nc -zv your-edge-domain.com 8080
 
 ## 📊 連線狀態監控
 
-YAT 提供以下連線狀態指標：
+MarMesh 提供以下連線狀態指標：
 - **連線狀態**: Online/Offline/Connecting
 - **延遲**: RTT (Round-Trip Time)
 - **丟包率**: Packet loss percentage

@@ -1,7 +1,7 @@
 ---
 title: "WireGuard relay forwarding, part 2: redirecting packets at TC ingress with eBPF"
 date: 2026-11-24
-author: YAT Team
+author: MarMesh Team
 description: "The eBPF forwarding implementation on a relay node: TC and clsact, why bpf_redirect flags must be 0, what this path bypasses, and the assumptions it adds."
 excerpt: "eBPF forwarding puts the relay decision in a TC ingress program and does not depend on a FORWARD chain that other software can rewrite. It costs more privileges, narrower protocol coverage, and harder failure diagnosis."
 tags:

@@ -33,4 +33,4 @@ sudo iptables -A INPUT -p udp --dport 58021 -j ACCEPT
 - [FAQ](./faq.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

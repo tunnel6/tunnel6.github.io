@@ -84,7 +84,7 @@ TTL: 300
 
 TCP/UDP 隧道**不支援**自定義域名，只能使用 IP:Port。
 
-### 步驟 3：在 YAT 中配置
+### 步驟 3：在 MarMesh 中配置
 
 1. 開啟隧道詳情
 2. 找到 **自定義域名** 區域
@@ -92,13 +92,13 @@ TCP/UDP 隧道**不支援**自定義域名，只能使用 IP:Port。
 4. 輸入您的域名
 5. 點選 **儲存**
 
->  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain-setup.png)YAT 自定義域名配置
+>  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain-setup.png)MarMesh 自定義域名配置
 > 
 > 說明：顯示域名輸入框、儲存按鈕、驗證狀態
 
 ### 步驟 4：驗證 DNS
 
-YAT 會自動驗證 DNS 配置：
+MarMesh 會自動驗證 DNS 配置：
 
 - ✅ **驗證通過** - 域名可用，自動申請證書
 - ⏳ **驗證中** - 等待 DNS 傳播
@@ -157,7 +157,7 @@ curl -I https://api.yourcompany.com
 
 ### 自動證書籤發
 
-驗證通過後，YAT 會自動：
+驗證通過後，MarMesh 會自動：
 
 1. **DNS-01 挑戰** - 驗證域名所有權
 2. **申請證書** - Let's Encrypt 免費證書
@@ -186,7 +186,7 @@ curl -I https://api.yourcompany.com
 ### 驗證流程
 
 ```
-1. YAT 檢查 DNS 記錄
+1. MarMesh 檢查 DNS 記錄
    ↓
 2. 解析 CNAME 目標
    ↓
@@ -244,7 +244,7 @@ ipconfig /flushdns
 
 ### Q: 自定義域名需要額外付費嗎？
 
-**不需要**。YAT 提供免費證書和域名配置。
+**不需要**。MarMesh 提供免費證書和域名配置。
 
 ### Q: 支援萬用字元域名嗎？
 
@@ -256,7 +256,7 @@ ipconfig /flushdns
 
 ### Q: 證書到期後會自動續期嗎？
 
-**會**。YAT 會在到期前 30 天自動續期。
+**會**。MarMesh 會在到期前 30 天自動續期。
 
 ### Q: 如何檢視證書資訊？
 
@@ -301,4 +301,4 @@ ipconfig /flushdns
 
 ---
 
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

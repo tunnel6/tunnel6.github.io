@@ -21,7 +21,7 @@
 
 ### What is a Tunnel?
 
-Tunnel is YAT's core working unit, used to expose internal network services to the public network.
+Tunnel is MarMesh's core working unit, used to expose internal network services to the public network.
 
 **Tunnel Components**:
 - **Intent** - What you want to do (protocol, configuration)
@@ -251,7 +251,7 @@ Some apps provide additional tabs:
 
 ### Sharing Modes
 
-YAT supports two sharing modes:
+MarMesh supports two sharing modes:
 
 #### Exclusive
 
@@ -457,4 +457,4 @@ Use meaningful names:
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

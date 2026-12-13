@@ -53,8 +53,8 @@ function guideSidebar(prefix, text) {
 }
 
 export default defineConfig({
-  title: 'YAT(Yet Another Tunnel)',
-  description: 'Yet Another Tunnel - Making intranet penetration simpler',
+  title: 'MarMesh',
+  description: 'MarMesh - Making intranet penetration simpler',
   base: '/',
   head: [
     [
@@ -118,7 +118,7 @@ export default defineConfig({
             {
               text: 'Getting Started',
               items: [
-                { text: 'What is YAT', link: '/guide/what-is-yat' },
+                { text: 'What is MarMesh', link: '/guide/what-is-yat' },
                 { text: 'Quick Start', link: '/guide/quick-start' },
                 { text: 'macOS Install (Unsigned)', link: '/guide/macos-unsigned-install' }
               ]
@@ -192,7 +192,7 @@ export default defineConfig({
         ],
         footer: {
           message: 'Released under the MIT License.',
-          copyright: 'Copyright © 2026 YAT Team · <a href="/legal/privacy">Privacy Policy</a> · <a href="/legal/eula">Terms of Service</a>'
+          copyright: 'Copyright © 2026 MarMesh Team · <a href="/legal/privacy">Privacy Policy</a> · <a href="/legal/eula">Terms of Service</a>'
         }
       }
     },
@@ -214,7 +214,7 @@ export default defineConfig({
             {
               text: '快速开始',
               items: [
-                { text: 'YAT 是什么', link: '/zh/guide/what-is-yat' },
+                { text: 'MarMesh 是什么', link: '/zh/guide/what-is-yat' },
                 { text: '快速上手', link: '/zh/guide/quick-start' },
                 { text: 'macOS 安装指南（未签名）', link: '/zh/guide/macos-unsigned-install' }
               ]
@@ -280,7 +280,7 @@ export default defineConfig({
         },
         footer: {
           message: '基于 MIT 许可证发布。',
-          copyright: '版权所有 © 2026 YAT Team · <a href="/zh/legal/privacy">隐私政策</a> · <a href="/zh/legal/eula">服务条款</a>'
+          copyright: '版权所有 © 2026 MarMesh Team · <a href="/zh/legal/privacy">隐私政策</a> · <a href="/zh/legal/eula">服务条款</a>'
         }
       }
     },
@@ -298,7 +298,7 @@ export default defineConfig({
         sidebar: {
           '/zh-TW/guide/': guideSidebar('/zh-TW', {
             gettingStarted: '快速開始',
-            whatIsYat: 'YAT 是什麼',
+            whatIsYat: 'MarMesh 是什麼',
             quickStart: '快速上手',
             macosInstall: 'macOS 安裝指南（未簽名）',
             coreFeatures: '核心功能',
@@ -326,7 +326,7 @@ export default defineConfig({
         },
         footer: {
           message: '以 MIT 授權條款發布。',
-          copyright: '版權所有 © 2026 YAT Team'
+          copyright: '版權所有 © 2026 MarMesh Team'
         }
       }
     },
@@ -344,7 +344,7 @@ export default defineConfig({
         sidebar: {
           '/es/guide/': guideSidebar('/es', {
             gettingStarted: 'Primeros pasos',
-            whatIsYat: 'Qué es YAT',
+            whatIsYat: 'Qué es MarMesh',
             quickStart: 'Inicio rápido',
             macosInstall: 'Guía de instalación de macOS (sin firmar)',
             coreFeatures: 'Funciones principales',
@@ -372,7 +372,7 @@ export default defineConfig({
         },
         footer: {
           message: 'Publicado bajo la licencia MIT.',
-          copyright: 'Copyright © 2026 YAT Team'
+          copyright: 'Copyright © 2026 MarMesh Team'
         }
       }
     },
@@ -390,7 +390,7 @@ export default defineConfig({
         sidebar: {
           '/ja/guide/': guideSidebar('/ja', {
             gettingStarted: 'はじめに',
-            whatIsYat: 'YAT とは',
+            whatIsYat: 'MarMesh とは',
             quickStart: 'クイックスタート',
             macosInstall: 'macOS インストールガイド（未署名）',
             coreFeatures: '主要機能',
@@ -418,7 +418,7 @@ export default defineConfig({
         },
         footer: {
           message: 'MIT ライセンスで公開。',
-          copyright: 'Copyright © 2026 YAT Team'
+          copyright: 'Copyright © 2026 MarMesh Team'
         }
       }
     }

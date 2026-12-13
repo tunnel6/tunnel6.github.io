@@ -44,4 +44,4 @@ journalctl -u yat-edge -f
 - [接続トラブルシューティング](../connection-troubleshooting.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

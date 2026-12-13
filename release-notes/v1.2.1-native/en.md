@@ -1,8 +1,8 @@
-# YAT Desktop v1.2.1-native
+# MarMesh Desktop v1.2.1-native
 
 ## What's New
 
-This release marks a major architectural milestone: **the networking layer of YAT Desktop has been fully rewritten in native code (Rust / Go)**, replacing the previous pure Node.js implementation. The core networking logic is now delivered as pre-built native binaries, bringing significant improvements in performance, stability, and cross-platform consistency.
+This release marks a major architectural milestone: **the networking layer of MarMesh Desktop has been fully rewritten in native code (Rust / Go)**, replacing the previous pure Node.js implementation. The core networking logic is now delivered as pre-built native binaries, bringing significant improvements in performance, stability, and cross-platform consistency.
 
 ### Why Native?
 
@@ -32,4 +32,4 @@ The prior Node.js-based networking layer faced growing challenges: platform-spec
 
 ---
 
-Thank you for using YAT — happy tunneling!
+Thank you for using MarMesh — happy tunneling!

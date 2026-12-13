@@ -79,4 +79,4 @@ edge server start --help
 - [Edge 管理](./management.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

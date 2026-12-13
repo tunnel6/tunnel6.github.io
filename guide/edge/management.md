@@ -6,7 +6,7 @@
 
 ## What is Edge Server
 
-Edge server is YAT network's **core node**, responsible for:
+Edge server is MarMesh network's **core node**, responsible for:
 
 - 🔄 **Traffic Forwarding** — Relay traffic between clients and servers
 - 🔐 **mTLS Authentication** — Mutual TLS verification
@@ -19,7 +19,7 @@ Edge server is YAT network's **core node**, responsible for:
 Traditional solution (requires public IP + port forwarding):
   External users → Router configuration → Internal service
 
-YAT solution (no configuration needed):
+MarMesh solution (no configuration needed):
   External users → Edge server → Internal service
 ```
 
@@ -141,12 +141,12 @@ You can configure custom domain for Edge:
 
 1. Add custom domain in Edge management (e.g., `edge.example.com`)
 2. Add CNAME record pointing to the system-assigned domain
-3. YAT automatically verifies DNS configuration
+3. MarMesh automatically verifies DNS configuration
 4. After verification, Let's Encrypt certificate is applied automatically
 
 ### Health Check
 
-YAT checks Edge domain health every 5 minutes:
+MarMesh checks Edge domain health every 5 minutes:
 
 | Status | Description | Action |
 |--------|-------------|--------|
@@ -169,4 +169,4 @@ YAT checks Edge domain health every 5 minutes:
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — Túneles Zero-Trust y Redes Privadas Poscuánticas
+title: MarMesh — Túneles Zero-Trust y Redes Privadas Poscuánticas
 description: Redes Zero-Trust de código abierto y autoalojables. Publica apps locales con proxy inverso cifrado o crea una LAN poscuántica con WireGuard sin abrir puertos.
 
 ---
@@ -52,18 +52,18 @@ description: Redes Zero-Trust de código abierto y autoalojables. Publica apps l
   ]"
   workflow-eyebrow="Cómo funciona"
   workflow-title="Convierte un servicio local en una entrada pública controlada"
-  workflow-description="No cambies el firewall entrante ni reescribas la infraestructura. Inicia el servicio local, conéctalo a YAT y publícalo mediante un Edge autenticado."
+  workflow-description="No cambies el firewall entrante ni reescribas la infraestructura. Inicia el servicio local, conéctalo a MarMesh y publícalo mediante un Edge autenticado."
   :workflow-steps="[
-    { title: 'Instala e inicia sesión', description: 'Instala el cliente YAT y autentica tu dispositivo con una cuenta segura.' },
+    { title: 'Instala e inicia sesión', description: 'Instala el cliente MarMesh y autentica tu dispositivo con una cuenta segura.' },
     { title: 'Conecta un Edge', description: 'Suscríbete a un relé administrado o despliega tu propio Edge en un servidor público.' },
-    { title: 'Crea el túnel', description: 'Elige servicio local, protocolo y Edge; YAT genera una dirección remota lista para compartir.' },
+    { title: 'Crea el túnel', description: 'Elige servicio local, protocolo y Edge; MarMesh genera una dirección remota lista para compartir.' },
     { title: 'Controla el acceso', description: 'Inicia el túnel, supervisa tráfico, comparte la entrada o restríngela a identidades concretas.' }
   ]"
   terminal-title="Inicio rápido"
   :terminal-lines="[
     '$ python3 -m http.server 8080',
     '',
-    '# En YAT',
+    '# En MarMesh',
     '# Tuneles → Crear túnel → Proxy HTTP',
     '# Puerto local: 8080 · Edge: production',
     '',
@@ -80,7 +80,7 @@ description: Redes Zero-Trust de código abierto y autoalojables. Publica apps l
   ]"
   architecture-eyebrow="Dos modelos de red"
   architecture-title="Una aplicación para túneles y redes de dispositivos"
-  architecture-description="YAT separa publicar un servicio de construir una red, para que no tengas que mantener otra herramienta VPN."
+  architecture-description="MarMesh separa publicar un servicio de construir una red, para que no tengas que mantener otra herramienta VPN."
   :tunnel-mode="{
     icon: '🛣️',
     eyebrow: 'Acceso a servicios',
@@ -110,7 +110,7 @@ description: Redes Zero-Trust de código abierto y autoalojables. Publica apps l
     guideLabel: 'Leer la guía de WireGuard'
   }"
   community-eyebrow="Comunidad"
-  community-title="Únete a la comunidad de YAT"
+  community-title="Únete a la comunidad de MarMesh"
   community-description="Comparte ideas de funciones, reporta errores y sigue el desarrollo junto a otros usuarios."
   :community-links="[
     {
@@ -143,7 +143,7 @@ description: Redes Zero-Trust de código abierto y autoalojables. Publica apps l
     }
   ]"
   cta-title="Despliega hoy tu primer túnel seguro."
-  cta-description="Descarga YAT, conecta un Edge y crea una entrada zero trust o una LAN virtual WireGuard en minutos."
+  cta-description="Descarga MarMesh, conecta un Edge y crea una entrada zero trust o una LAN virtual WireGuard en minutos."
   :cta-action="{ text: 'Empezar ahora', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=es', target: '_blank' }"
   :docs-action="{ text: 'Leer la documentación', link: '/es/guide/what-is-yat.html' }"
 />

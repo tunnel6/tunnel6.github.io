@@ -52,7 +52,7 @@ nc -zv your-edge-domain.com 8080
 
 ## 📊 接続状態の指標
 
-YAT では次の値を確認できます。
+MarMesh では次の値を確認できます。
 - **状態**：`Online`、`Offline`、`Connecting`
 - **レイテンシ**：RTT（往復時間）
 - **パケットロス**：損失率

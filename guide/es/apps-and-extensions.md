@@ -28,7 +28,7 @@ No pueden ejecutarse fuera del cliente ni cambiar la configuración global del s
 
 ### Instalación local
 1. Descarga o compila la extensión.
-2. Copia el directorio `dist` en el directorio de extensiones de YAT.
+2. Copia el directorio `dist` en el directorio de extensiones de MarMesh.
 3. Reinicia el cliente.
 4. Abre **Extensions** y activa la extensión.
 
@@ -88,7 +88,7 @@ Flujo general:
 2. Implementa los formularios y la lógica local.
 3. Compila a `dist`.
 4. Copia el resultado al directorio de extensiones.
-5. Reinicia YAT y prueba con un túnel nuevo.
+5. Reinicia MarMesh y prueba con un túnel nuevo.
 
 Consulta `EXTENSION_DEVELOPER_GUIDE.md` para el formato del manifiesto y la API disponible.
 

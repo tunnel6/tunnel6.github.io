@@ -1,6 +1,6 @@
 # Account and Settings
 
-> Manage your YAT account and client settings
+> Manage your MarMesh account and client settings
 
 ---
 
@@ -18,7 +18,7 @@
 
 ### Login Methods
 
-YAT supports the following login methods:
+MarMesh supports the following login methods:
 
 - **GitHub** - Login with GitHub account (Recommended)
 - **Google** - Login with Google account
@@ -26,7 +26,7 @@ YAT supports the following login methods:
 
 ### Login Process
 
-1. Open YAT client
+1. Open MarMesh client
 2. Click **Login** button
 3. Select login method
 4. Authorize access
@@ -64,7 +64,7 @@ After login, view account information:
 
 Click **Settings** icon in left navigation.
 
-> ![yat-fe Settings Page](./images/snapshot-setting-theme-en.png) Settings Page
+> ![MarMesh Settings Page](./images/snapshot-setting-theme-en.png) Settings Page
 > 
 > Description: Shows settings items list
 
@@ -72,7 +72,7 @@ Click **Settings** icon in left navigation.
 
 #### Auto Start
 
-- **Enable**: YAT starts with system
+- **Enable**: MarMesh starts with system
 - **Disable**: Manual start
 
 **macOS**:
@@ -101,7 +101,7 @@ Task Manager > Startup
 
 ### Language Settings
 
-YAT supports multiple languages:
+MarMesh supports multiple languages:
 
 - ✅ **简体中文** (zh-CN)
 - ✅ **English** (en)
@@ -115,7 +115,7 @@ YAT supports multiple languages:
 
 ### Theme Settings
 
-YAT supports three theme modes:
+MarMesh supports three theme modes:
 
 #### Light
 
@@ -135,7 +135,7 @@ YAT supports three theme modes:
 - Auto follows system theme
 - Auto changes when system switches
 
-> ![yat-fe Settings Page](./images/snapshot-setting-theme-en.png) Settings Page
+> ![MarMesh Settings Page](./images/snapshot-setting-theme-en.png) Settings Page
 > Description: Shows Light/Dark/System options
 
 ### Theme Adaptation
@@ -157,11 +157,11 @@ hooks: {
 
 ### Data Location
 
-YAT data is stored in following locations:
+MarMesh data is stored in following locations:
 
 **macOS**:
 ```
-~/Library/Application Support/YAT/
+~/Library/Application Support/yat/
 ├── config.json        # Configuration file
 ├── tunnels.db         # Tunnel data
 ├── edges.db           # Edge data
@@ -170,7 +170,7 @@ YAT data is stored in following locations:
 
 **Windows**:
 ```
-%APPDATA%/YAT/
+%APPDATA%/yat/
 ```
 
 **Linux**:
@@ -184,7 +184,7 @@ If encountering display issues, try clearing cache:
 
 1. Settings > Data Management
 2. Click **Clear Cache**
-3. Restart YAT
+3. Restart MarMesh
 
 > ⚠️ **Note**: Clearing cache won't delete:
 > - Tunnel configuration
@@ -245,7 +245,7 @@ View logged-in devices:
 
 #### Data Collection
 
-YAT collects following data to improve product:
+MarMesh collects following data to improve product:
 
 - ✅ Usage statistics (anonymous)
 - ✅ Error logs (anonymous)
@@ -262,7 +262,7 @@ Settings > Privacy > Disable telemetry
 
 ### Q: What if I forget password?
 
-YAT uses OAuth login, no password needed.
+MarMesh uses OAuth login, no password needed.
 
 If using email login:
 1. Click **Forgot Password**
@@ -319,7 +319,7 @@ Yes, but **irreversible**:
 ```bash
 # Backup configuration directory
 tar czf yat-backup-$(date +%Y%m%d).tar.gz \
-  ~/Library/Application\ Support/YAT/
+  ~/Library/Application\ Support/yat/
 ```
 
 ### 2. Keep Client Updated
@@ -350,4 +350,4 @@ tar czf yat-backup-$(date +%Y%m%d).tar.gz \
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

@@ -19,7 +19,7 @@
 
 ### 核心概念
 
-WireGuard 組網是 YAT 的高階網路功能，使用 WireGuard 協議在多臺裝置間建立虛擬區域網（VPN）。與傳統的隧道模式不同，WireGuard 組網提供：
+WireGuard 組網是 MarMesh 的高階網路功能，使用 WireGuard 協議在多臺裝置間建立虛擬區域網（VPN）。與傳統的隧道模式不同，WireGuard 組網提供：
 
 - 🌐 **虛擬區域網** - 所有成員共享同一 IP 網段
 - 🔐 **端到端加密** - WireGuard 核心級加密
@@ -64,13 +64,13 @@ WireGuard 組網是 YAT 的高階網路功能，使用 WireGuard 協議在多臺
 
 ### 前置要求
 
-- ✅ YAT 客戶端已安裝並登入
+- ✅ MarMesh 客戶端已安裝並登入
 - ✅ 已訂閱支援 WireGuard 的 Edge 伺服器
 - ✅ Edge 伺服器已啟用 WireGuard 功能（參見 [Edge WireGuard 配置指南](edge/wireguard.md)）
 
 ### 步驟 1：建立 WireGuard 網路
 
-1. 開啟 YAT 客戶端，進入 **Networks** 頁面
+1. 開啟 MarMesh 客戶端，進入 **Networks** 頁面
 2. 點選 **建立網路** 按鈕
 3. 填寫網路配置：
    - **網路名稱**：自定義名稱（如 "我的辦公室網路"）
@@ -103,7 +103,7 @@ WireGuard 組網是 YAT 的高階網路功能，使用 WireGuard 協議在多臺
 
 其他裝置加入網路的步驟：
 
-1. 在其他裝置上開啟 YAT 客戶端
+1. 在其他裝置上開啟 MarMesh 客戶端
 2. 進入 **Networks** 頁面
 3. 找到目標網路（同一 Edge 下的網路會自動同步）
 4. 點選 **加入網路**
@@ -144,7 +144,7 @@ ping 10.0.0.3
 
 ### 中繼模式選擇
 
-YAT 支援三種中繼模式，影響裝置間的連線策略：
+MarMesh 支援三種中繼模式，影響裝置間的連線策略：
 
 #### 1. `optional` 模式（推薦）
 
@@ -213,11 +213,11 @@ YAT 支援三種中繼模式，影響裝置間的連線策略：
 
 ### 理解連線路徑
 
-YAT 會智慧選擇最優路徑：
+MarMesh 會智慧選擇最優路徑：
 
 #### Endpoint 選擇流程圖
 
-下圖展示了 YAT 如何為每個 peer 確定使用哪個 endpoint：
+下圖展示了 MarMesh 如何為每個 peer 確定使用哪個 endpoint：
 
 ```
                     ┌──────────────────────────────────┐
@@ -588,7 +588,7 @@ grep -A 10 "wireguard:" /etc/yat/config.yaml
 建立網路後，當前裝置沒有自動加入網路，需要手動點選"加入本地裝置"。
 
 **原因**：
-這是安全設計。YAT 不會自動將裝置加入網路，需要使用者明確授權。
+這是安全設計。MarMesh 不會自動將裝置加入網路，需要使用者明確授權。
 
 **解決**：
 1. 在網路卡片上找到 **加入本地裝置** 按鈕
@@ -633,7 +633,7 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -like "*WireGuard*"}
 # 應該看到類似：
 # Name  InterfaceDescription                  Status
 # ----  --------------------                  ------
-# YAT   WireGuard Tunnel: yat-network1        Up
+# MarMesh   WireGuard Tunnel: yat-network1        Up
 ```
 
 ### 問題 3：macOS WireGuard 除錯
@@ -672,7 +672,7 @@ ls -l /var/run/yat-wg-helper.sock
 # 檢視 helper daemon 日誌
 log show --predicate 'process == "yat-wg-helperd"' --last 5m
 
-# 或在 YAT 客戶端中檢視：
+# 或在 MarMesh 客戶端中檢視：
 # 設定 > 系統 > WireGuard Helper > 檢視日誌
 ```
 
@@ -683,12 +683,12 @@ log show --predicate 'process == "yat-wg-helperd"' --last 5m
 log show --predicate 'process == "yat-wg-helperd"' --last 5m
 
 # macOS：直接檢視日誌檔案
-tail -f /Library/Logs/YAT/yat-wg-helperd.log
+tail -f /var/log/yat-wg-helper.log
 
 # Windows：檢視日誌檔案
 type %ProgramData%\YAT\helper\wireguard\yat-wg-helperd.log
 
-# 或在 YAT 客戶端中檢視：
+# 或在 MarMesh 客戶端中檢視：
 # 設定 > 系統 > WireGuard Helper > 檢視日誌
 ```
 
@@ -704,8 +704,8 @@ type %ProgramData%\YAT\helper\wireguard\yat-wg-helperd.log
 sudo ifconfig utun3 down
 sudo ifconfig utun3 destroy
 
-# 在 YAT 客戶端中點選"同步本地 Adapter"
-# 或重啟 YAT 客戶端
+# 在 MarMesh 客戶端中點選"同步本地 Adapter"
+# 或重啟 MarMesh 客戶端
 ```
 
 ### 問題 4：Windows 檢查網路介面卡是否組建
@@ -775,21 +775,21 @@ New-NetFirewallRule -DisplayName "Allow ICMP" -Direction Inbound -Protocol ICMPv
 # 檢查 Wintun 驅動（安裝程式已自動包含，無需手動安裝）
 Get-WindowsDriver -Online | Where-Object {$_.ProviderName -like "*Wintun*"}
 
-# 正常情況下安裝 YAT 客戶端後驅動已就緒
-# 如確實缺失，可重新執行 YAT 安裝程式修復
+# 正常情況下安裝 MarMesh 客戶端後驅動已就緒
+# 如確實缺失，可重新執行 MarMesh 安裝程式修復
 ```
 
 #### 6. 重啟 WireGuard 服務
 
 ```powershell
-# 停止 YAT 客戶端
-Stop-Process -Name "YAT"
+# 停止 MarMesh 客戶端
+Stop-Process -Name "yat"
 
 # 刪除 WireGuard 介面卡
 Remove-NetAdapter -Name "YAT-NET1" -Confirm:$false
 
-# 重新啟動 YAT 客戶端
-Start-Process "C:\Program Files\YAT\YAT.exe"
+# 重新啟動 MarMesh 客戶端
+Start-Process "$env:LOCALAPPDATA\Programs\MarMesh\yat.exe"
 
 # 等待 10 秒，檢查介面卡是否重新建立
 Get-NetAdapter | Where-Object {$_.InterfaceDescription -like "*WireGuard*"}
@@ -804,7 +804,7 @@ Get-NetAdapter | Where-Object {$_.InterfaceDescription -like "*WireGuard*"}
 
 #### 1. 檢視成員詳情
 
-在 YAT 客戶端中：
+在 MarMesh 客戶端中：
 1. 進入網路詳情頁
 2. 點選目標成員
 3. 檢視 **連線資訊**
@@ -861,7 +861,7 @@ sudo wg show all
 # 使用 WireGuard CLI（如果安裝）
 & "C:\Program Files\WireGuard\wireguard.exe" /showall
 
-# 或在 YAT 配置面板中檢視
+# 或在 MarMesh 配置面板中檢視
 ```
 
 #### 5. 強制 LAN 發現
@@ -896,7 +896,7 @@ sudo wg show all
 #   endpoint: 1.2.3.4:51820
 
 # Windows
-# 檢視 YAT 配置面板中的 WireGuard 狀態
+# 檢視 MarMesh 配置面板中的 WireGuard 狀態
 ```
 
 #### 2. 檢查 Edge 觀測介面
@@ -989,13 +989,13 @@ journalctl -u yat-edge -f | grep -i relay
 #### 前提條件
 
 - 已加入至少一個 WireGuard 網路
-- Helper daemon 需要管理員許可權（首次加入網路時 YAT 會自動請求提權）
+- Helper daemon 需要管理員許可權（首次加入網路時 MarMesh 會自動請求提權）
 
 #### 除錯資訊
 
 | 專案 | 路徑 |
 |------|------|
-| Helper 日誌 | `/Library/Logs/YAT/yat-wg-helperd.log` |
+| Helper 日誌 | `/var/log/yat-wg-helper.log` |
 | WG 配置檔案 | `~/Library/Application Support/yat/wireguard/networks/<networkId>/wg.conf` |
 
 #### 檢視 WireGuard 狀態
@@ -1011,7 +1011,7 @@ sudo wg show all
 #### 前提條件
 
 - 已加入至少一個 WireGuard 網路
-- Helper daemon 需要管理員許可權（YAT 安裝程式已自動配置）
+- Helper daemon 需要管理員許可權（MarMesh 安裝程式已自動配置）
 
 #### 除錯資訊
 
@@ -1058,7 +1058,7 @@ sudo ip link show type wireguard
 
 - ✅ 定期審查網路成員
 - ✅ 及時移除不活躍裝置
-- ✅ 使用強密碼保護 YAT 賬戶
+- ✅ 使用強密碼保護 MarMesh 賬戶
 - ✅ 啟用兩步驗證（如果支援）
 
 ### 3. 效能最佳化
@@ -1070,7 +1070,7 @@ sudo ip link show type wireguard
 
 ### 4. 故障預防
 
-- ✅ 保持 YAT 客戶端更新
+- ✅ 保持 MarMesh 客戶端更新
 - ✅ 定期檢查 Edge 健康狀態
 - ✅ 備份重要配置
 - ✅ 記錄網路拓撲和 IP 分配
@@ -1087,4 +1087,4 @@ sudo ip link show type wireguard
 ---
 
 *最後更新：2026-09-18*
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

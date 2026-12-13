@@ -1,7 +1,7 @@
 ---
 title: "WireGuard relay forwarding, part 1: kernel ip_forward and the nftables forward chain"
 date: 2026-11-23
-author: YAT Team
+author: MarMesh Team
 description: "The middle hop on a relay node: ip_forward, rp_filter, the netfilter FORWARD hook, and why the nftables chain declaration matters."
 excerpt: "The relay decrypts A's packet and encrypts it again for B. Kernel WireGuard does both; the design problem is whether Linux will forward a packet received from an interface back through that same interface."
 tags:

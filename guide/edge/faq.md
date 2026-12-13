@@ -107,4 +107,4 @@ Currently no limit, but recommended:
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

@@ -3,7 +3,7 @@ layout: doc
 sidebar: false
 ---
 
-# 最終ユーザー使用許諾契約書（YAT Desktop Client）
+# 最終ユーザー使用許諾契約書（MarMesh Desktop Client）
 
 **発効日：2025 年 10 月 1 日**
 

@@ -21,11 +21,11 @@ Al cerrar sesión se detienen los túneles locales; puedes volver a iniciarlos c
 | Tema | Claro, oscuro o automático | El modo automático sigue al sistema |
 | Escala | Tamaños de interfaz | Útil en pantallas de alta densidad |
 
->  ![yat-fe Settings Page](../../guide/images/snapshot-setting-theme-en.png) Ajustes de tema e idioma
+>  ![MarMesh Settings Page](../../guide/images/snapshot-setting-theme-en.png) Ajustes de tema e idioma
 
 ## Datos locales
 
-YAT guarda configuración, estados y caché en el directorio de datos del usuario. Puedes:
+MarMesh guarda configuración, estados y caché en el directorio de datos del usuario. Puedes:
 
 - **Exportar configuración**: genera una copia de ajustes no secretos.
 - **Borrar caché**: limpia datos temporales.

@@ -13,7 +13,7 @@
   - El servidor DNS no está disponible.
 
 ### Fallo de verificación DNS
-- **Síntoma**: la consola de YAT muestra `DNS Verification Failed`.
+- **Síntoma**: la consola de MarMesh muestra `DNS Verification Failed`.
 - **Causas posibles**:
   - El registro CNAME apunta a una dirección de Edge incorrecta.
   - El TTL del registro es demasiado largo y retrasa la actualización.
@@ -24,7 +24,7 @@
 ### Paso 1: obtén el valor del CNAME
 
 #### Desde la consola de Edge
-1. Inicia sesión en la consola de YAT → [Gestión de Edge](./edge/management.md)
+1. Inicia sesión en la consola de MarMesh → [Gestión de Edge](./edge/management.md)
 2. Busca tu servidor Edge en la lista.
 3. Abre la página de detalles desde el botón **Manage** o desde la tarjeta.
 4. Copia el valor del CNAME en **Domain Health** o **DNS Configuration**.
@@ -33,14 +33,14 @@
 > ![Tunnel snapshot](../../guide/images/snapshot-egde-dns01-en.png) Configuración DNS en la consola de Edge
 > Descripción: área de configuración DNS con tipo de registro, nombre, valor y botón de copia.
 
-#### Desde el cliente yat-fe
-1. Abre la aplicación yat-fe.
+#### Desde el cliente MarMesh
+1. Abre la aplicación MarMesh.
 2. Selecciona **Tunnel Management** en la navegación izquierda.
 3. Abre los detalles del túnel correspondiente.
 4. Busca el valor del CNAME en **Remote Addresses** o **Domain Configuration**.
 5. Usa el botón de copia.
 
->  ![yat-fe client tunnel details](../../guide/images/snapshot-tunnel-status-04.png) Detalles del túnel en yat-fe
+>  ![MarMesh client tunnel details](../../guide/images/snapshot-tunnel-status-04.png) Detalles del túnel en MarMesh
 > Descripción: direcciones remotas, registro CNAME y botón de copia.
 
 ### Paso 2: revisa el registro
@@ -59,15 +59,15 @@ dig your-domain.com CNAME +short
 
 ### Paso 4: configura un dominio alias
 
-#### En el cliente yat-fe
-1. Abre la aplicación yat-fe.
+#### En el cliente MarMesh
+1. Abre la aplicación MarMesh.
 2. Selecciona **Tunnel Management**.
 3. Pulsa **+ Create Tunnel**.
 4. Elige el tipo de aplicación, por ejemplo HTTP.
 5. Escribe tu dominio en **Domain Configuration**, por ejemplo `myapp.example.com`.
 6. Guarda e inicia el túnel.
 
->  ![yat-fe tunnel creation domain configuration](../../guide/images/snapshot-tunnel-create-02.png) Configuración de dominio al crear un túnel
+>  ![MarMesh tunnel creation domain configuration](../../guide/images/snapshot-tunnel-create-02.png) Configuración de dominio al crear un túnel
 > Descripción: asistente de creación con campo de dominio y botón de guardado.
 
 ### Paso 5: limpia la caché DNS local
@@ -96,7 +96,7 @@ Normalmente entre 1 y 48 horas, según el TTL del registro.
 Configura un TTL corto, por ejemplo 300 segundos, antes de cambiar el DNS. Cuando la configuración sea estable, puedes aumentarlo de nuevo.
 
 ### ¿Qué proveedores DNS son compatibles?
-YAT funciona con los proveedores habituales, incluidos Cloudflare, Alibaba Cloud DNS, Tencent Cloud DNS, GoDaddy y Namecheap.
+MarMesh funciona con los proveedores habituales, incluidos Cloudflare, Alibaba Cloud DNS, Tencent Cloud DNS, GoDaddy y Namecheap.
 
 ---
 *Última actualización del documento: 2026-05-04*

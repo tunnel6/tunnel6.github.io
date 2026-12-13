@@ -209,4 +209,4 @@ The injected JSON follows the `config.StartupParams` schema. Environment variabl
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

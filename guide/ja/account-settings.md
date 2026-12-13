@@ -21,11 +21,11 @@
 | テーマ | ライト、ダーク、自動 | 自動は OS 設定に追従 |
 | 表示スケール | 複数サイズ | 高解像度画面で有効 |
 
->  ![yat-fe Settings Page](../../guide/images/snapshot-setting-theme-en.png) テーマと言語の設定
+>  ![MarMesh Settings Page](../../guide/images/snapshot-setting-theme-en.png) テーマと言語の設定
 
 ## ローカルデータ
 
-YAT は設定、状態、キャッシュをユーザーのデータディレクトリに保存します。
+MarMesh は設定、状態、キャッシュをユーザーのデータディレクトリに保存します。
 
 - **設定のエクスポート**：秘密情報を含まない設定のコピーを作成
 - **キャッシュの削除**：一時データを整理

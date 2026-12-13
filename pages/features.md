@@ -103,7 +103,7 @@ const extensionFeatures = ref([
 
 # Features
 
-Discover what makes YAT the best choice for intranet penetration.
+Discover what makes MarMesh the best choice for intranet penetration.
 
 ## Core Features
 

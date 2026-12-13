@@ -1,12 +1,12 @@
-# 📚 YAT 使用者檔案
+# 📚 MarMesh 使用者檔案
 
-> 完整的 YAT 使用者使用指南，從入門到高階
+> 完整的 MarMesh 使用者使用指南，從入門到高階
 
 ---
 
 ## 🎉 檔案已完成！
 
-我們為您準備了 **15 篇完整檔案**（共 **5,123 行**），涵蓋 YAT 的所有核心功能。
+我們為您準備了 **15 篇完整檔案**（共 **5,123 行**），涵蓋 MarMesh 的所有核心功能。
 
 ---
 
@@ -14,7 +14,7 @@
 
 ### 新使用者推薦閱讀順序
 
-1. ⭐ **[YAT 是什麼](what-is-yat.md)** - 瞭解 YAT 能做什麼（5 分鐘）
+1. ⭐ **[MarMesh 是什麼](what-is-yat.md)** - 瞭解 MarMesh 能做什麼（5 分鐘）
 2. 🚀 **[快速開始](quick-start.md)** - 5 分鐘建立第一個隧道
 3. 🔌 **[隧道管理](tunnel-management.md)** - 學習核心功能（10 分鐘）
 
@@ -38,7 +38,7 @@
 | 編號 | 檔案 | 行數 | 說明 |
 |------|------|------|------|
 | 0 | [README.md](README.md) | 133 | 檔案索引和導航 |
-| 1 | [01-what-is-yat.md](what-is-yat.md) | 278 | YAT 介紹和架構 |
+| 1 | [01-what-is-yat.md](what-is-yat.md) | 278 | MarMesh 介紹和架構 |
 | 2 | [02-quick-start.md](quick-start.md) | 263 | 5 分鐘快速上手 |
 | 3 | [03-tunnel-management.md](tunnel-management.md) | 461 | 隧道完整管理 |
 | 4 | [04-edge-deploy.md](edge/deploy.md) | 109 | Edge 部署指南 |
@@ -103,7 +103,7 @@
 
 ### 開發者檔案
 
-- [DEVELOPER_GUIDE.md](https://github.com/tunnel6/yat/blob/main/docs/DEVELOPER_GUIDE.md) - YAT 核心架構開發者指南
+- [DEVELOPER_GUIDE.md](https://github.com/tunnel6/yat/blob/main/docs/DEVELOPER_GUIDE.md) - MarMesh 核心架構開發者指南
 - [EXTENSION_DEVELOPER_GUIDE.md](https://github.com/tunnel6/yat/blob/main/docs/extension/EXTENSION_DEVELOPER_GUIDE.md) - 擴充套件開發指南
 
 ### 技術檔案
@@ -126,7 +126,7 @@
 
 ### 更新檔案
 
-當 YAT 功能更新時，請同步更新對應檔案：
+當 MarMesh 功能更新時，請同步更新對應檔案：
 
 1. 找到相關檔案
 2. 更新內容
@@ -225,4 +225,4 @@
 ---
 
 *檔案完成時間：2024-12-10*
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

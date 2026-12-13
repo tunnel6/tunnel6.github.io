@@ -15,7 +15,7 @@
 
 - Edge con WireGuard habilitado
 - Kernel con soporte de WireGuard y reenvío IP
-- Cliente YAT conectado
+- Cliente MarMesh conectado
 - Firewall que permita la interfaz `wg-yat0-*`
 - Puerto UDP del Edge accesible
 
@@ -69,7 +69,7 @@ Si Direct falla, cambia a Relay y verifica la conectividad. Después puedes volv
 Comprueba que el cliente está conectado y que el miembro está registrado en la red.
 
 ### Un miembro está offline
-Revisa el estado de YAT, la conexión con Edge y el puerto UDP.
+Revisa el estado de MarMesh, la conexión con Edge y el puerto UDP.
 
 ### Ping no funciona
 En Edge:

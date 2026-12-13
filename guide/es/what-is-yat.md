@@ -1,10 +1,10 @@
-# Qué es YAT
+# Qué es MarMesh
 
-> YAT expone servicios de una red privada a través de un Edge público, sin abrir puertos en el router ni exponer la máquina interna.
+> MarMesh expone servicios de una red privada a través de un Edge público, sin abrir puertos en el router ni exponer la máquina interna.
 
 ## Qué resuelve
 
-El NAS, una base de datos, un entorno de desarrollo o un servicio de escritorio remoto suelen estar dentro de una red privada. Con YAT, el cliente local mantiene una conexión autenticada con un Edge público; el tráfico externo entra por Edge y llega al servicio interno a través de esa conexión.
+El NAS, una base de datos, un entorno de desarrollo o un servicio de escritorio remoto suelen estar dentro de una red privada. Con MarMesh, el cliente local mantiene una conexión autenticada con un Edge público; el tráfico externo entra por Edge y llega al servicio interno a través de esa conexión.
 
 ```
 visitante → Edge → conexión autenticada → servicio interno
@@ -39,7 +39,7 @@ Las extensiones añaden aplicaciones y flujos de trabajo al cliente. ARD, por ej
 
 | Componente | Rol |
 |------------|-----|
-| `yat-fe` | Cliente de escritorio donde se configuran túneles, Edge y extensiones |
+| `MarMesh` | Cliente de escritorio donde se configuran túneles, Edge y extensiones |
 | `Edge` | Nodo público que recibe tráfico y lo reenvía al cliente autenticado |
 | `Captain` | Control plane: identidades, autorizaciones, nodos y estado |
 | Extensiones | Módulos locales que aportan funciones adicionales |
@@ -48,12 +48,12 @@ El canal de control y el canal de datos usan identidad y cifrado. La confianza n
 
 ## Comparación con herramientas tradicionales
 
-| Herramienta | Enfoque | Diferencia con YAT |
+| Herramienta | Enfoque | Diferencia con MarMesh |
 |-------------|---------|---------------------|
-| Port forwarding | Configuración del router | YAT no requiere abrir puertos en la red interna |
-| VPN tradicional | Red completa | YAT publica servicios concretos y controla dominios por túnel |
-| Reverse proxy manual | Servidor y DNS propios | YAT gestiona Edge, certificados y estado |
-| Port mapping en la nube | Infraestructura adicional | YAT puede usar nodos oficiales o un Edge propio |
+| Port forwarding | Configuración del router | MarMesh no requiere abrir puertos en la red interna |
+| VPN tradicional | Red completa | MarMesh publica servicios concretos y controla dominios por túnel |
+| Reverse proxy manual | Servidor y DNS propios | MarMesh gestiona Edge, certificados y estado |
+| Port mapping en la nube | Infraestructura adicional | MarMesh puede usar nodos oficiales o un Edge propio |
 
 ## Casos de uso
 
@@ -93,4 +93,4 @@ El canal de control y el canal de datos usan identidad y cifrado. La confianza n
 - [Preguntas frecuentes](./faq.md)
 
 ---
-*YAT Team - Hacer más simple el acceso a redes privadas*
+*MarMesh Team - Hacer más simple el acceso a redes privadas*

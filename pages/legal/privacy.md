@@ -3,7 +3,7 @@ layout: doc
 sidebar: false
 ---
 
-# Privacy Policy (YAT Desktop Client)
+# Privacy Policy (MarMesh Desktop Client)
 
 **Last Updated: October 1, 2025**
 
@@ -11,7 +11,7 @@ This Privacy Policy applies to **all users**, including users who register/login
 
 ## 1. Data Controller
 
-Controller: alpha pei / YAT Studio
+Controller: alpha pei / MarMesh Studio
 Contact Email: support@tunnel6.com
 
 ## 2. Data We Collect

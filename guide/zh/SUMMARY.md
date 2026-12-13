@@ -1,6 +1,6 @@
 # 用户文档编写总结
 
-> YAT 用户使用文档完成情况
+> MarMesh 用户使用文档完成情况
 
 ---
 
@@ -11,7 +11,7 @@
 ```
 docs/how-to-use/
 ├── README.md                      # 文档索引和导航
-├── 01-what-is-yat.md             # YAT 是什么（278 行）
+├── 01-what-is-yat.md             # MarMesh 是什么（278 行）
 ├── 02-quick-start.md             # 快速开始（263 行）
 ├── 03-tunnel-management.md       # 隧道管理（461 行）
 ├── 04-edge-management.md         # Edge 服务器管理（554 行）
@@ -49,15 +49,15 @@ docs/how-to-use/
 
 ### 入门篇（2 篇）
 
-#### 1. YAT 是什么
-- ✅ YAT 的核心功能与应用场景
+#### 1. MarMesh 是什么
+- ✅ MarMesh 的核心功能与应用场景
 - ✅ 系统架构简介（ASCII 图）
 - ✅ 与其他内网穿透工具对比表格
 - ✅ 安全特性介绍
 -  需要 3 张界面截图
 
 #### 2. 快速开始
-- ✅ 安装 YAT 客户端（macOS/Windows/Linux）
+- ✅ 安装 MarMesh 客户端（macOS/Windows/Linux）
 - ✅ 注册与登录流程
 - ✅ 订阅 Edge 服务器
 - ✅ 创建第一个 HTTP 隧道
@@ -235,7 +235,7 @@ docs/how-to-use/
 
 ### 3. 功能更新同步
 
-当 YAT 新增功能时，需要同步更新文档：
+当 MarMesh 新增功能时，需要同步更新文档：
 - [ ] 新增应用类型
 - [ ] 新增传输模式
 - [ ] 新增扩展
@@ -254,7 +254,7 @@ docs/how-to-use/
 ### 文档体系
 
 ```
-YAT 文档体系
+MarMesh 文档体系
 ├── 用户文档（本文档）
 │   └── docs/how-to-use/     ← 面向最终用户
 │       ├── 入门篇
@@ -263,7 +263,7 @@ YAT 文档体系
 │       └── 设置与维护篇
 │
 ├── 开发者文档
-│   ├── docs/DEVELOPER_GUIDE.md      ← 面向 YAT 核心维护者
+│   ├── docs/DEVELOPER_GUIDE.md      ← 面向 MarMesh 核心维护者
 │   └── docs/EXTENSION_DEVELOPER_GUIDE.md  ← 面向扩展开发者
 │
 └── 技术文档
@@ -277,7 +277,7 @@ YAT 文档体系
 | 文档类型 | 受众 | 内容重点 |
 |---------|------|---------|
 | **用户文档** | 最终用户 | 如何使用、操作步骤、问题解决 |
-| **开发者文档** | YAT 维护者 | 架构设计、代码组织、开发流程 |
+| **开发者文档** | MarMesh 维护者 | 架构设计、代码组织、开发流程 |
 | **扩展开发文档** | 扩展开发者 | 类型系统、Host API、扩展打包 |
 | **技术文档** | 开发者 | 协议细节、实现原理、API 参考 |
 
@@ -288,7 +288,7 @@ YAT 文档体系
 ### 对于用户
 
 **新用户推荐阅读顺序**：
-1. [01-what-is-yat.md](./what-is-yat.md) - 了解 YAT
+1. [01-what-is-yat.md](./what-is-yat.md) - 了解 MarMesh
 2. [02-quick-start.md](./quick-start.md) - 快速上手
 3. [03-tunnel-management.md](./tunnel-management.md) - 核心功能
 4. [10-faq.md](./faq.md) - 遇到问题时查看
@@ -337,11 +337,11 @@ YAT 文档体系
 - ✅ **30+ 个表格**
 - ✅ **完整的文档导航和交叉引用**
 
-文档覆盖了 YAT 的所有核心功能，从入门到高级，从安装到故障排查，为用户提供完整的使用指南。
+文档覆盖了 MarMesh 的所有核心功能，从入门到高级，从安装到故障排查，为用户提供完整的使用指南。
 
 **下一步**：补充 37 张截图，文档即可发布！
 
 ---
 
 *文档编写完成时间：2024-12-10*
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

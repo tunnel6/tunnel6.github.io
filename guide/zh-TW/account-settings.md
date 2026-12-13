@@ -1,6 +1,6 @@
 # 賬戶與設定
 
-> 管理您的 YAT 賬戶和客戶端設定
+> 管理您的 MarMesh 賬戶和客戶端設定
 
 ---
 
@@ -18,7 +18,7 @@
 
 ### 登入方式
 
-YAT 支援以下登入方式：
+MarMesh 支援以下登入方式：
 
 - **GitHub** - 使用 GitHub 賬號登入（推薦）
 - **Google** - 使用 Google 賬號登入
@@ -26,7 +26,7 @@ YAT 支援以下登入方式：
 
 ### 登入流程
 
-1. 開啟 YAT 客戶端
+1. 開啟 MarMesh 客戶端
 2. 點選 **登入** 按鈕
 3. 選擇登入方式
 4. 授權訪問
@@ -64,7 +64,7 @@ YAT 支援以下登入方式：
 
 點選左側導航欄的 **Settings** 圖示。
 
-> >  ![yat-fe 主題設定](../../guide/images/snapshot-setting-theme-en.png) yat-fe 客戶端主題設定
+> >  ![MarMesh 主題設定](../../guide/images/snapshot-setting-theme-en.png) MarMesh 客戶端主題設定
 > 
 > 說明：顯示設定項列表
 
@@ -72,7 +72,7 @@ YAT 支援以下登入方式：
 
 #### 開機自啟
 
-- **啟用**: YAT 隨系統啟動
+- **啟用**: MarMesh 隨系統啟動
 - **停用**: 手動啟動
 
 **macOS**:
@@ -101,7 +101,7 @@ YAT 支援以下登入方式：
 
 ### 語言設定
 
-YAT 支援多語言：
+MarMesh 支援多語言：
 
 - ✅ **簡體中文** (zh-CN)
 - ✅ **English** (en)
@@ -115,7 +115,7 @@ YAT 支援多語言：
 
 ### 主題設定
 
-YAT 支援三種主題模式：
+MarMesh 支援三種主題模式：
 
 #### Light（亮色）
 
@@ -135,7 +135,7 @@ YAT 支援三種主題模式：
 - 自動跟隨系統主題
 - 系統切換時自動變化
 
-> ![yat-fe 主題設定](../../guide/images/snapshot-setting-theme-en.png) yat-fe 客戶端主題設定
+> ![MarMesh 主題設定](../../guide/images/snapshot-setting-theme-en.png) MarMesh 客戶端主題設定
 > 
 > 說明：顯示 Light/Dark/System 選項
 
@@ -158,11 +158,11 @@ hooks: {
 
 ### 資料位置
 
-YAT 資料儲存在以下位置：
+MarMesh 資料儲存在以下位置：
 
 **macOS**:
 ```
-~/Library/Application Support/YAT/
+~/Library/Application Support/yat/
 ├── config.json        # 配置檔案
 ├── tunnels.db         # 隧道資料
 ├── edges.db           # Edge 資料
@@ -171,7 +171,7 @@ YAT 資料儲存在以下位置：
 
 **Windows**:
 ```
-%APPDATA%/YAT/
+%APPDATA%/yat/
 ```
 
 **Linux**:
@@ -185,7 +185,7 @@ YAT 資料儲存在以下位置：
 
 1. Settings > 資料管理
 2. 點選 **清除快取**
-3. 重啟 YAT
+3. 重啟 MarMesh
 
 > ⚠️ **注意**：清除快取不會刪除：
 > - 隧道配置
@@ -246,7 +246,7 @@ YAT 資料儲存在以下位置：
 
 #### 資料收集
 
-YAT 收集以下資料用於改進產品：
+MarMesh 收集以下資料用於改進產品：
 
 - ✅ 使用統計（匿名）
 - ✅ 錯誤日誌（匿名）
@@ -263,7 +263,7 @@ Settings > 隱私 > 停用遙測
 
 ### Q: 忘記密碼怎麼辦？
 
-YAT 使用 OAuth 登入，無需密碼。
+MarMesh 使用 OAuth 登入，無需密碼。
 
 如果使用郵箱登入：
 1. 點選 **忘記密碼**
@@ -320,7 +320,7 @@ YAT 使用 OAuth 登入，無需密碼。
 ```bash
 # 備份配置目錄
 tar czf yat-backup-$(date +%Y%m%d).tar.gz \
-  ~/Library/Application\ Support/YAT/
+  ~/Library/Application\ Support/yat/
 ```
 
 ### 2. 保持客戶端更新
@@ -351,4 +351,4 @@ tar czf yat-backup-$(date +%Y%m%d).tar.gz \
 
 ---
 
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

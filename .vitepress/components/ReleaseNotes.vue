@@ -13,7 +13,7 @@ const interfaceText = computed(() => {
       eyebrow: 'Product updates',
       title: 'Release Notes',
       description:
-        'Learn what changed in each YAT release, from service tunnels to WireGuard networking.',
+        'Learn what changed in each MarMesh release, from service tunnels to WireGuard networking.',
       indexTitle: 'All releases',
       pagerTitle: 'Release pagination',
       previousLabel: 'Older release',
@@ -22,13 +22,13 @@ const interfaceText = computed(() => {
       latestLabel: 'Latest:',
       footerDescription:
         'Download the latest client to get all current fixes and networking improvements.',
-      downloadLabel: 'Download YAT',
+      downloadLabel: 'Download MarMesh',
       downloadLink: '/download.html'
     },
     zh: {
       eyebrow: '产品更新',
       title: '更新说明',
-      description: '了解每个 YAT 版本的变化，覆盖服务隧道和 WireGuard 组网能力。',
+      description: '了解每个 MarMesh 版本的变化，覆盖服务隧道和 WireGuard 组网能力。',
       indexTitle: '全部版本',
       pagerTitle: '版本分页',
       previousLabel: '较早版本',
@@ -36,13 +36,13 @@ const interfaceText = computed(() => {
       errorLabel: '无法加载此版本说明。',
       latestLabel: '最新版本：',
       footerDescription: '下载最新客户端，即可获得当前所有修复和组网改进。',
-      downloadLabel: '下载 YAT',
+      downloadLabel: '下载 MarMesh',
       downloadLink: '/zh/download.html'
     },
     'zh-TW': {
       eyebrow: '產品更新',
       title: '更新說明',
-      description: '了解每個 YAT 版本的變化，涵蓋服務隧道與 WireGuard 組網能力。',
+      description: '了解每個 MarMesh 版本的變化，涵蓋服務隧道與 WireGuard 組網能力。',
       indexTitle: '全部版本',
       pagerTitle: '版本分頁',
       previousLabel: '較早版本',
@@ -50,13 +50,13 @@ const interfaceText = computed(() => {
       errorLabel: '無法載入此版本說明。',
       latestLabel: '最新版本：',
       footerDescription: '下載最新用戶端，即可取得目前所有修復與組網改進。',
-      downloadLabel: '下載 YAT',
+      downloadLabel: '下載 MarMesh',
       downloadLink: '/zh-TW/download.html'
     },
     es: {
       eyebrow: 'Novedades del producto',
       title: 'Notas de la versión',
-      description: 'Consulta los cambios de cada versión de YAT, desde los túneles hasta las redes WireGuard.',
+      description: 'Consulta los cambios de cada versión de MarMesh, desde los túneles hasta las redes WireGuard.',
       indexTitle: 'Todas las versiones',
       pagerTitle: 'Paginación de versiones',
       previousLabel: 'Versión anterior',
@@ -64,13 +64,13 @@ const interfaceText = computed(() => {
       errorLabel: 'No se pudo cargar esta nota de versión.',
       latestLabel: 'Última versión:',
       footerDescription: 'Descarga el cliente más reciente para obtener todas las correcciones y mejoras de red.',
-      downloadLabel: 'Descargar YAT',
+      downloadLabel: 'Descargar MarMesh',
       downloadLink: '/es/download.html'
     },
     ja: {
       eyebrow: '製品アップデート',
       title: 'リリースノート',
-      description: 'サービストンネルから WireGuard ネットワークまで、YAT の各バージョン変更を確認できます。',
+      description: 'サービストンネルから WireGuard ネットワークまで、MarMesh の各バージョン変更を確認できます。',
       indexTitle: 'すべてのリリース',
       pagerTitle: 'リリースページング',
       previousLabel: '前のリリース',
@@ -78,7 +78,7 @@ const interfaceText = computed(() => {
       errorLabel: 'このリリースノートを読み込めませんでした。',
       latestLabel: '最新バージョン:',
       footerDescription: '最新クライアントをダウンロードすると、現在の修正とネットワーク改善をすべて利用できます。',
-      downloadLabel: 'YAT をダウンロード',
+      downloadLabel: 'MarMesh をダウンロード',
       downloadLink: '/ja/download.html'
     }
   }

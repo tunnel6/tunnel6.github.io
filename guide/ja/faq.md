@@ -38,7 +38,7 @@ curl -I http://127.0.0.1:3000
 [DNS トラブルシューティング](./dns-troubleshooting.md) を参照してください。同じ名前の A レコードがないことと、DNS 伝播の完了も確認します。
 
 ### 証明書が期限切れになる
-YAT は 30 日前に自動更新します。手動で更新するには：
+MarMesh は 30 日前に自動更新します。手動で更新するには：
 
 ```bash
 ./edge certs renew --config config.yaml

@@ -1,12 +1,12 @@
-# 📚 YAT User Documentation
+# 📚 MarMesh User Documentation
 
-> Complete YAT user guide, from beginner to advanced
+> Complete MarMesh user guide, from beginner to advanced
 
 ---
 
 ## 🎉 Documentation Complete!
 
-We have prepared **15 complete documents** (total **5,123 lines**) covering all core features of YAT.
+We have prepared **15 complete documents** (total **5,123 lines**) covering all core features of MarMesh.
 
 ---
 
@@ -14,7 +14,7 @@ We have prepared **15 complete documents** (total **5,123 lines**) covering all 
 
 ### Recommended Reading Order for New Users
 
-1. ⭐ **[What is YAT](./what-is-yat.md)** - Learn what YAT can do (5 minutes)
+1. ⭐ **[What is MarMesh](./what-is-yat.md)** - Learn what MarMesh can do (5 minutes)
 2. 🚀 **[Quick Start](./quick-start.md)** - Create your first tunnel in 5 minutes
 3. 🔌 **[Tunnel Management](./tunnel-management.md)** - Learn core features (10 minutes)
 
@@ -35,7 +35,7 @@ We have prepared **15 complete documents** (total **5,123 lines**) covering all 
 | No. | Document | Lines | Description |
 |-----|----------|-------|-------------|
 | 0 | [README.md](./README.md) | 133 | Document index and navigation |
-| 1 | [01-what-is-yat.md](./what-is-yat.md) | 278 | YAT introduction and architecture |
+| 1 | [01-what-is-yat.md](./what-is-yat.md) | 278 | MarMesh introduction and architecture |
 | 2 | [02-quick-start.md](./quick-start.md) | 263 | 5-minute quick start |
 | 3 | [03-tunnel-management.md](./tunnel-management.md) | 461 | Complete tunnel management |
 | 4 | [04-edge-deploy.md](./edge/deploy.md) | 109 | Edge deployment guide |
@@ -100,7 +100,7 @@ Once screenshots are completed, the documentation is ready for publication!
 
 ### Developer Documentation
 
-- [DEVELOPER_GUIDE.md](../DEVELOPER_GUIDE.md) - YAT core architecture developer guide
+- [DEVELOPER_GUIDE.md](../DEVELOPER_GUIDE.md) - MarMesh core architecture developer guide
 - [EXTENSION_DEVELOPER_GUIDE.md](../EXTENSION_DEVELOPER_GUIDE.md) - Extension development guide
 
 ### Technical Documentation
@@ -123,7 +123,7 @@ Once screenshots are completed, the documentation is ready for publication!
 
 ### Updating Documents
 
-When YAT features are updated, please update the corresponding documents:
+When MarMesh features are updated, please update the corresponding documents:
 
 1. Find related documents
 2. Update content
@@ -223,4 +223,4 @@ Intermediate foundation
 ---
 
 *Documentation completed: 2024-12-10*
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

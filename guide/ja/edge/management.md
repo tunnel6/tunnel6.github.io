@@ -73,4 +73,4 @@ sudo journalctl -u yat-edge -f
 - [Edge FAQ](./faq.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

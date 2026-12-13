@@ -1,7 +1,7 @@
 ---
 title: "WireGuard relay 転送 その1: カーネル ip_forward と nftables forward チェーン"
 date: 2026-11-23
-author: YAT Team
+author: MarMesh Team
 description: "relay ノード上の中間ホップ。ip_forward、rp_filter、netfilter FORWARD hook、そして nftables チェーン宣言が重要な理由を説明します。"
 excerpt: "relay は A のパケットを復号し、B 向けに再暗号化します。どちらもカーネル WireGuard が行います。設計上の問題は、Linux があるインターフェースで受け取ったパケットを同じインターフェースから出せるかどうかです。"
 tags:

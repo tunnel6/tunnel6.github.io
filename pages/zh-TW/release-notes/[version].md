@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-titleTemplate: ':title - YAT(Yet Another Tunnel)'
+titleTemplate: ':title - MarMesh'
 pageClass: release-notes-page
 ---
 

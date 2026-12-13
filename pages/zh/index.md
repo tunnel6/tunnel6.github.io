@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — 零信任内网穿透与后量子加密私网
+title: MarMesh — 零信任内网穿透与后量子加密私网
 description: 开源可自托管的零信任网络与内网穿透工具。无需开放公网端口，一键发布本地应用，或基于 WireGuard 组建后量子加密私有局域网，支持全平台与 CLI。
 
 ---
@@ -52,11 +52,11 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
   ]"
   workflow-eyebrow="工作方式"
   workflow-title="几分钟内，把本地服务变成可控公网入口"
-  workflow-description="无需修改入站防火墙，也不需要重构基础设施。启动本地服务，连接 YAT，再通过认证 Edge 发布访问入口。"
+  workflow-description="无需修改入站防火墙，也不需要重构基础设施。启动本地服务，连接 MarMesh，再通过认证 Edge 发布访问入口。"
   :workflow-steps="[
     {
       title: '安装并登录',
-      description: '安装 YAT 客户端，并使用安全账号认证你的设备。'
+      description: '安装 MarMesh 客户端，并使用安全账号认证你的设备。'
     },
     {
       title: '接入 Edge',
@@ -64,7 +64,7 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
     },
     {
       title: '创建隧道',
-      description: '选择本地服务、协议和 Edge，YAT 会生成可分享的远程地址。'
+      description: '选择本地服务、协议和 Edge，MarMesh 会生成可分享的远程地址。'
     },
     {
       title: '控制访问',
@@ -75,7 +75,7 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
   :terminal-lines="[
     '$ python3 -m http.server 8080',
     '',
-    '# 在 YAT 中',
+    '# 在 MarMesh 中',
     '# 隧道 → 创建隧道 → HTTP 代理',
     '# 本地端口：8080 · Edge：production',
     '',
@@ -108,7 +108,7 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
   ]"
   architecture-eyebrow="两种组网模式"
   architecture-title="一个应用，覆盖服务隧道与设备网络"
-  architecture-description="YAT 把“发布单个服务”和“组建设备网络”分开建模，让你不必再维护另一套 VPN 工具。"
+  architecture-description="MarMesh 把“发布单个服务”和“组建设备网络”分开建模，让你不必再维护另一套 VPN 工具。"
   :tunnel-mode="{
     icon: '🛣️',
     eyebrow: '服务访问',
@@ -138,7 +138,7 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
     guideLabel: '阅读 WireGuard 指南'
   }"
   community-eyebrow="社区"
-  community-title="加入 YAT 社区"
+  community-title="加入 MarMesh 社区"
   community-description="和其他用户一起交流功能想法、反馈问题，并跟踪产品进展。"
   :community-links="[
     {
@@ -171,7 +171,7 @@ description: 开源可自托管的零信任网络与内网穿透工具。无需�
     }
   ]"
   cta-title="今天部署你的第一条安全隧道。"
-  cta-description="下载 YAT，接入 Edge，几分钟内创建零信任入口或 WireGuard 虚拟局域网。"
+  cta-description="下载 MarMesh，接入 Edge，几分钟内创建零信任入口或 WireGuard 虚拟局域网。"
   :cta-action="{ text: '立即开始', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=zh-CN', target:'_blank'}"
   :docs-action="{ text: '阅读文档', link: '/zh/guide/what-is-yat' }"
 />

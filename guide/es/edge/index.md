@@ -5,7 +5,7 @@ description: Qué es un Edge, qué funciones tiene y en qué orden leer las guí
 
 # Nodo Edge
 
-> Edge es el servidor que YAT coloca en internet para retransmitir tráfico. Esta página explica su función y el orden recomendado para leer las guías.
+> Edge es el servidor que MarMesh coloca en internet para retransmitir tráfico. Esta página explica su función y el orden recomendado para leer las guías.
 
 ---
 
@@ -30,7 +30,7 @@ Ve directamente a [Desplegar un servidor Edge](./deploy.md). El script generado 
 
 ## Qué es Edge
 
-Tu NAS, tu base de datos y el servidor de desarrollo del portátil están en una red privada y no son accesibles desde internet. Edge cubre ese hueco: se ejecuta en una máquina con dirección pública y mantiene una conexión persistente con tu cliente YAT local, autenticada en ambas direcciones con mTLS. La petición externa llega primero a Edge y luego se entrega a tu servicio por esa conexión. No necesitas abrir puertos en la máquina interna ni cambiar el router.
+Tu NAS, tu base de datos y el servidor de desarrollo del portátil están en una red privada y no son accesibles desde internet. Edge cubre ese hueco: se ejecuta en una máquina con dirección pública y mantiene una conexión persistente con tu cliente MarMesh local, autenticada en ambas direcciones con mTLS. La petición externa llega primero a Edge y luego se entrega a tu servicio por esa conexión. No necesitas abrir puertos en la máquina interna ni cambiar el router.
 
 ```
 Sin Edge:   visitante ✗ -- el router no reenvía el puerto, la petición no entra
@@ -51,7 +51,7 @@ Con Edge:   visitante → Edge (entrada pública) → conexión autenticada → 
 
 | Origen | Detalle | Encaja con |
 |--------|---------|-------------|
-| **Nodos oficiales** | Operados por YAT en varias regiones y disponibles al crear la cuenta | La mayoría de usuarios y equipos |
+| **Nodos oficiales** | Operados por MarMesh en varias regiones y disponibles al crear la cuenta | La mayoría de usuarios y equipos |
 | **Edge propio** | Instalado en tu VPS, con ancho de banda, puertos y certificados exclusivos | Producción o necesidad de controlar la salida |
 | **Edge compartido** | Un Edge compartido por otros dispositivos o terceros, al que te suscribes | Pruebas o uso esporádico |
 
@@ -61,7 +61,7 @@ Los nodos propios y compartidos se administran en la página **Edges** del clien
 
 ## Documentación relacionada
 
-- [Qué es YAT](../what-is-yat.md) — dónde encaja Edge en la plataforma
+- [Qué es MarMesh](../what-is-yat.md) — dónde encaja Edge en la plataforma
 - [Gestión de túneles](../tunnel-management.md) — cómo se vincula un túnel a un Edge
 - [Redes WireGuard](../wireguard-networking.md) — lado del cliente de una LAN virtual
 - [Modos y protocolos de transporte](../transport-modes.md) — diferencias entre HTTP, TCP, UDP y WireGuard
@@ -69,4 +69,4 @@ Los nodos propios y compartidos se administran en la página **Edges** del clien
 
 ---
 
-*YAT Team - Hacer más simple el acceso a redes privadas*
+*MarMesh Team - Hacer más simple el acceso a redes privadas*

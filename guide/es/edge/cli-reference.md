@@ -94,4 +94,4 @@ edge server start --help
 - [Gestión de Edge](./management.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — ゼロトラスト・トンネル＆耐量子プライベート網
+title: MarMesh — ゼロトラスト・トンネル＆耐量子プライベート網
 description: オープンソース・セルフホスト対応のゼロトラスト網。ポート開放不要の暗号化リバースプロキシと、WireGuard ベースの耐量子暗号プライベートLANをこれひとつで実現。
 
 ---
@@ -52,9 +52,9 @@ description: オープンソース・セルフホスト対応のゼロトラス�
   ]"
   workflow-eyebrow="仕組み"
   workflow-title="数分でローカルサービスを制御された公開入口に変える"
-  workflow-description="受信ファイアウォールを変更せず、インフラを作り直す必要もありません。ローカルサービスを起動し、YAT に接続して、認証済み Edge 経由で入口を公開します。"
+  workflow-description="受信ファイアウォールを変更せず、インフラを作り直す必要もありません。ローカルサービスを起動し、MarMesh に接続して、認証済み Edge 経由で入口を公開します。"
   :workflow-steps="[
-    { title: 'インストールとサインイン', description: 'YAT クライアントをインストールし、安全なアカウントでデバイスを認証します。' },
+    { title: 'インストールとサインイン', description: 'MarMesh クライアントをインストールし、安全なアカウントでデバイスを認証します。' },
     { title: 'Edge に接続', description: '管理されたリレーを購読するか、公開サーバーに独自 Edge をデプロイします。' },
     { title: 'トンネルを作成', description: 'ローカルサービス、プロトコル、Edge を選ぶと、共有可能なリモートアドレスが生成されます。' },
     { title: 'アクセスを制御', description: 'トンネルを起動し、トラフィックを監視し、入口を共有するか特定の識別情報だけに限定します。' }
@@ -63,7 +63,7 @@ description: オープンソース・セルフホスト対応のゼロトラス�
   :terminal-lines="[
     '$ python3 -m http.server 8080',
     '',
-    '# YAT で',
+    '# MarMesh で',
     '# Tunnels → Create Tunnel → HTTP Proxy',
     '# ローカルポート: 8080 · Edge: production',
     '',
@@ -80,7 +80,7 @@ description: オープンソース・セルフホスト対応のゼロトラス�
   ]"
   architecture-eyebrow="2 つのネットワークモデル"
   architecture-title="サービス公開とデバイスネットワークを 1 つのアプリで"
-  architecture-description="YAT はサービスの公開とネットワーク構築を分けてモデル化するため、別の VPN ツールを維持する必要がありません。"
+  architecture-description="MarMesh はサービスの公開とネットワーク構築を分けてモデル化するため、別の VPN ツールを維持する必要がありません。"
   :tunnel-mode="{
     icon: '🛣️',
     eyebrow: 'サービスアクセス',
@@ -110,7 +110,7 @@ description: オープンソース・セルフホスト対応のゼロトラス�
     guideLabel: 'WireGuard ガイドを読む'
   }"
   community-eyebrow="コミュニティ"
-  community-title="YAT コミュニティに参加"
+  community-title="MarMesh コミュニティに参加"
   community-description="他のユーザーと機能のアイデアを交換し、不具合を報告し、開発の最新情報をフォローできます。"
   :community-links="[
     {
@@ -143,7 +143,7 @@ description: オープンソース・セルフホスト対応のゼロトラス�
     }
   ]"
   cta-title="今日、最初の安全なトンネルをデプロイしましょう。"
-  cta-description="YAT をダウンロードして Edge に接続すれば、数分でゼロトラスト入口または WireGuard 仮想 LAN を作成できます。"
+  cta-description="MarMesh をダウンロードして Edge に接続すれば、数分でゼロトラスト入口または WireGuard 仮想 LAN を作成できます。"
   :cta-action="{ text: '今すぐ始める', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=ja', target: '_blank' }"
   :docs-action="{ text: 'ドキュメントを読む', link: '/ja/guide/what-is-yat.html' }"
 />

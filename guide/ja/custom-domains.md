@@ -1,6 +1,6 @@
 # カスタムドメイン
 
-> 独自ドメインを使うと、システム割り当てのアドレスではなく自分の名前でトンネルにアクセスできます。YAT は CNAME 検証と HTTPS 証明書を管理します。
+> 独自ドメインを使うと、システム割り当てのアドレスではなく自分の名前でトンネルにアクセスできます。MarMesh は CNAME 検証と HTTPS 証明書を管理します。
 
 ## システム割り当てドメイン
 
@@ -17,10 +17,10 @@
 1. DNS プロバイダーのコンソールを開きます。
 2. CNAME レコードを作成します。
 3. 名前にサブドメインを設定します。
-4. YAT が表示する値（例：`xxx.edge.tunnel6.com`）を入力します。
+4. MarMesh が表示する値（例：`xxx.edge.tunnel6.com`）を入力します。
 5. 初回設定では TTL を 300 秒など短くします。
 
-### 3. YAT で設定
+### 3. MarMesh で設定
 
 1. クライアントの **Tunnel Management** を開きます。
 2. 対象トンネルを編集します。
@@ -35,14 +35,14 @@ nslookup app.example.com
 curl -I https://app.example.com
 ```
 
-CNAME が YAT の値を返し、伝播後に証明書が発行されれば成功です。
+CNAME が MarMesh の値を返し、伝播後に証明書が発行されれば成功です。
 
 >  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain.png) ドメイン設定
 >  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain-setup.png) ドメインと CNAME
 
 ## 証明書
 
-YAT は Let's Encrypt で証明書を自動発行・更新します。
+MarMesh は Let's Encrypt で証明書を自動発行・更新します。
 
 | 状態 | 意味 |
 |------|------|

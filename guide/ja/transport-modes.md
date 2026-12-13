@@ -64,7 +64,7 @@ WireGuard は暗号化インターフェースを作成し、デバイス間の�
 
 - Edge で WireGuard が有効であること
 - カーネルが IP 転送をサポートしていること
-- YAT インターフェースがファイアウォールで許可されていること
+- MarMesh インターフェースがファイアウォールで許可されていること
 
 詳細は [WireGuard ネットワーク](./wireguard-networking.md) と [Edge WireGuard 設定](./edge/wireguard.md) を参照してください。
 

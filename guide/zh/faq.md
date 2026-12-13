@@ -1,6 +1,6 @@
 # 常见问题
 
-> 解决使用 YAT 过程中遇到的常见问题
+> 解决使用 MarMesh 过程中遇到的常见问题
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## 安装问题
 
-### Q: YAT 支持哪些操作系统？
+### Q: MarMesh 支持哪些操作系统？
 
 **支持**：
 - ✅ macOS 10.15+ (Catalina)
@@ -43,7 +43,7 @@
 
 或者使用命令行：
 ```bash
-xattr -d com.apple.quarantine /Applications/YAT.app
+xattr -d com.apple.quarantine /Applications/MarMesh.app
 ```
 
 更多方案（DMG 一键修复、Finder 放行、系统设置放行、本地自签名）见 [macOS 安装指南（未签名 / 自签名版本）](./macos-unsigned-install.md)。
@@ -85,17 +85,17 @@ sudo yum install nss atk at-spi2-atk cups-libs \
 
 **macOS**:
 ```bash
-cat ~/Library/Logs/YAT/main.log
+cat ~/Library/Logs/yat/yat.log
 ```
 
 **Windows**:
 ```
-%APPDATA%\YAT\logs\main.log
+%APPDATA%\yat\logs\yat.log
 ```
 
 **Linux**:
 ```bash
-cat ~/.config/yat/logs/main.log
+cat ~/.config/yat/logs/yat.log
 ```
 
 3. **重新安装**
@@ -134,7 +134,7 @@ cat ~/.config/yat/logs/main.log
 
 ### Q: 多设备登录冲突？
 
-**不会冲突**。YAT 支持多设备同时登录。
+**不会冲突**。MarMesh 支持多设备同时登录。
 
 ---
 
@@ -280,7 +280,7 @@ sudo systemctl restart yat-edge
 
 **自动更新**（推荐）:
 ```bash
-# YAT 客户端中点击"更新"按钮
+# MarMesh 客户端中点击"更新"按钮
 ```
 
 **手动更新**:
@@ -295,7 +295,7 @@ killall edge && edge server start
 ### Q: Edge 证书过期？
 
 **自动续期**（默认）:
-YAT 会在到期前 30 天自动续期。
+MarMesh 会在到期前 30 天自动续期。
 
 **手动续期**:
 ```bash
@@ -347,7 +347,7 @@ export const extension = { ... }
 查看是否有加载错误
 ```
 
-4. **重启 YAT**
+4. **重启 MarMesh**
 
 ### Q: ARD 扩展连接失败？
 
@@ -474,14 +474,14 @@ export const extension = { ... }
    - P2P 在移动网络下成功率低
 
 2. **启用自动重连**
-   - YAT 默认启用
+   - MarMesh 默认启用
 
 3. **使用 WireGuard**
    - 对移动网络优化好
 
 ### Q: IPv6 支持？
 
-YAT 的 Edge 服务器可以通过 IPv6 访问，客户端也会自动检测 IPv6 连通性。
+MarMesh 的 Edge 服务器可以通过 IPv6 访问，客户端也会自动检测 IPv6 连通性。
 
 但 **WireGuard 网络当前仅支持 IPv4**：
 - 网络 CIDR 分配仅支持 IPv4（如 `10.0.0.0/24`）
@@ -560,13 +560,13 @@ observed endpoint 显示的是 **host 的 IP**（而非 guest 的 IP），这在
 - ⚠️ 实现有 bug 或不稳定
 - ⚠️ 仅对特定协议支持（不一定支持 UDP）
 
-**YAT 的方案**：当检测到 same-NAT（两个 peer 共享相同的 observed 公网 IP）时，优先使用各 peer 上报的 LAN endpoint，实现局域网直连，不依赖路由器的 Hairpin NAT 能力：
+**MarMesh 的方案**：当检测到 same-NAT（两个 peer 共享相同的 observed 公网 IP）时，优先使用各 peer 上报的 LAN endpoint，实现局域网直连，不依赖路由器的 Hairpin NAT 能力：
 
 ```
 设备 A (192.168.1.100) → 局域网直连 → 设备 B (192.168.1.101)
 ```
 
-如果 LAN endpoint 不可用或无效，YAT 会自动回退到 observed 公网 endpoint，并且 WireGuard 内置的自愈机制（PersistentKeepalive 每 25 秒）可以在数秒内恢复 endpoint 问题。
+如果 LAN endpoint 不可用或无效，MarMesh 会自动回退到 observed 公网 endpoint，并且 WireGuard 内置的自愈机制（PersistentKeepalive 每 25 秒）可以在数秒内恢复 endpoint 问题。
 
 ---
 
@@ -607,10 +607,10 @@ edge:
 **查看日志**：
 ```bash
 # macOS
-tail -f ~/Library/Logs/YAT/main.log
+tail -f ~/Library/Logs/yat/yat.log
 
 # 过滤隧道相关日志
-grep -i tunnel ~/Library/Logs/YAT/main.log
+grep -i tunnel ~/Library/Logs/yat/yat.log
 ```
 
 ### Q: 数据备份策略？
@@ -621,11 +621,11 @@ grep -i tunnel ~/Library/Logs/YAT/main.log
 ```bash
 # 备份配置
 tar czf yat-backup-$(date +%Y%m%d).tar.gz \
-  ~/Library/Application\ Support/YAT/
+  ~/Library/Application\ Support/yat/
 
 # 恢复配置
 tar xzf yat-backup-20241210.tar.gz \
-  -C ~/Library/Application\ Support/YAT/
+  -C ~/Library/Application\ Support/yat/
 ```
 
 ### Q: 如何贡献代码？
@@ -661,7 +661,7 @@ tar xzf yat-backup-20241210.tar.gz \
 
 如果问题未解决，提交 Issue 并附带：
 - 操作系统版本
-- YAT 版本
+- MarMesh 版本
 - 错误日志
 - 复现步骤
 - 截图
@@ -684,4 +684,4 @@ tar xzf yat-backup-20241210.tar.gz \
 - **Email**: support@tunnel6.com
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

@@ -46,4 +46,4 @@ Hasta que esté disponible, usa tu propio Edge en varios dispositivos de la mism
 
 ---
 
-*YAT Team - Hacer más simple el acceso a redes privadas*
+*MarMesh Team - Hacer más simple el acceso a redes privadas*

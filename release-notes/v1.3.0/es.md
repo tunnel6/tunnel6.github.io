@@ -1,4 +1,4 @@
-# Notas de versión de YAT v1.3.0
+# Notas de versión de MarMesh v1.3.0
 
 ## Destacados
 

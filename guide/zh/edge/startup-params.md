@@ -209,4 +209,4 @@ CLI 参数 > 环境变量 > 启动配置 JSON > YAML 配置文件 > 默认值
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

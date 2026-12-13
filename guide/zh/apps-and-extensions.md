@@ -1,6 +1,6 @@
 # 应用与扩展
 
-> 了解 YAT 的应用生态和扩展系统
+> 了解 MarMesh 的应用生态和扩展系统
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### 什么是应用（App）？
 
-在 YAT 中，**应用（App）** 是一种特定远程访问能力的定义，包括：
+在 MarMesh 中，**应用（App）** 是一种特定远程访问能力的定义，包括：
 
 - 📝 **配置表单** - 创建隧道时的配置界面
 - 🎨 **UI 组件** - 隧道详情中的自定义展示
@@ -113,7 +113,7 @@
 
 ```
 ┌─────────────────────────────────┐
-│         YAT 客户端               │
+│         MarMesh 客户端            │
 │  ┌───────────────────────────┐  │
 │  │   Extension Runtime Host  │  │
 │  │  - 扩展加载器              │  │
@@ -181,7 +181,7 @@
 ~/.config/yat/extensions/
 ```
 
-3. 重启 YAT 客户端
+3. 重启 MarMesh 客户端
 4. 扩展自动加载
 
 ### 验证安装
@@ -206,7 +206,7 @@
 
 ## 使用 ARD 远程桌面
 
-ARD (Apple Remote Desktop) 扩展是 YAT 的第一个官方扩展，用于 macOS 远程桌面访问。
+ARD (Apple Remote Desktop) 扩展是 MarMesh 的第一个官方扩展，用于 macOS 远程桌面访问。
 
 ### 功能特性
 
@@ -221,11 +221,11 @@ ARD (Apple Remote Desktop) 扩展是 YAT 的第一个官方扩展，用于 macOS
 **Publisher（服务器端）**：
 - ✅ macOS 系统
 - ✅ 已开启屏幕共享或远程管理
-- ✅ YAT 客户端 + ARD 扩展
+- ✅ MarMesh 客户端 + ARD 扩展
 
 **Consumer（客户端）**：
 - ✅ 任意系统（macOS/Windows/Linux）
-- ✅ YAT 客户端 + ARD 扩展
+- ✅ MarMesh 客户端 + ARD 扩展
 - ✅ VNC 客户端（如 RealVNC、TightVNC）
 
 ### 配置 Publisher
@@ -275,7 +275,7 @@ ARD (Apple Remote Desktop) 扩展是 YAT 的第一个官方扩展，用于 macOS
 
 #### 步骤 2：连接远程桌面
 
-**方式一：通过 YAT 客户端**
+**方式一：通过 MarMesh 客户端**
 
 1. 点击 **连接远程桌面** 按钮
 2. 自动调起 VNC 客户端
@@ -373,7 +373,7 @@ export const extension: AppExtensionPackage = {
 ```bash
 npm run build
 # 将 dist 目录复制到扩展目录
-# 重启 YAT 客户端
+# 重启 MarMesh 客户端
 ```
 
 #### 5. 发布扩展
@@ -395,7 +395,7 @@ npm run build
 **检查清单**：
 1. 扩展目录结构是否正确
 2. 是否包含 `index.js` 入口文件
-3. 是否重启了 YAT 客户端
+3. 是否重启了 MarMesh 客户端
 4. 查看开发者工具控制台是否有错误
 
 ### Q: ARD 扩展连接失败？
@@ -440,7 +440,7 @@ defaults read /var/db/launchd.db/com.apple.launchd/overrides.plist com.apple.scr
 目前不支持自动更新，需要：
 1. 下载新版本
 2. 替换旧版本
-3. 重启 YAT
+3. 重启 MarMesh
 
 自动更新功能开发中。
 
@@ -478,4 +478,4 @@ defaults read /var/db/launchd.db/com.apple.launchd/overrides.plist com.apple.scr
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*

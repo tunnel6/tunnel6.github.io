@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT — 零信任內網穿透與後量子加密私網
+title: MarMesh — 零信任內網穿透與後量子加密私網
 description: 開源支援自託管的零信任網路與內網穿透平台。無須開放對外連接埠，一鍵發布本地應用，或基於 WireGuard 串聯後量子加密私有內網，支援全平台與 CLI。
 
 ---
@@ -52,18 +52,18 @@ description: 開源支援自託管的零信任網路與內網穿透平台。無�
   ]"
   workflow-eyebrow="運作方式"
   workflow-title="幾分鐘內，把本地服務變成可控公網入口"
-  workflow-description="無需修改入站防火牆，也不需要重構基礎設施。啟動本地服務、連接 YAT，再透過認證 Edge 發布存取入口。"
+  workflow-description="無需修改入站防火牆，也不需要重構基礎設施。啟動本地服務、連接 MarMesh，再透過認證 Edge 發布存取入口。"
   :workflow-steps="[
-    { title: '安裝並登入', description: '安裝 YAT 用戶端，並使用安全帳號認證你的設備。' },
+    { title: '安裝並登入', description: '安裝 MarMesh 用戶端，並使用安全帳號認證你的設備。' },
     { title: '接入 Edge', description: '訂閱託管中繼節點，或在公網伺服器上部署私有 Edge。' },
-    { title: '建立隧道', description: '選擇本地服務、協議與 Edge，YAT 會生成可分享的遠端地址。' },
+    { title: '建立隧道', description: '選擇本地服務、協議與 Edge，MarMesh 會生成可分享的遠端地址。' },
     { title: '控制存取', description: '啟動隧道、監控流量、分享入口，或繼續限制給指定身份存取。' }
   ]"
   terminal-title="快速開始"
   :terminal-lines="[
     '$ python3 -m http.server 8080',
     '',
-    '# 在 YAT 中',
+    '# 在 MarMesh 中',
     '# 隧道 → 建立隧道 → HTTP 代理',
     '# 本地連接埠：8080 · Edge：production',
     '',
@@ -80,7 +80,7 @@ description: 開源支援自託管的零信任網路與內網穿透平台。無�
   ]"
   architecture-eyebrow="兩種組網模式"
   architecture-title="一個應用，涵蓋服務隧道與設備網路"
-  architecture-description="YAT 將「發布單一服務」與「組建設備網路」分開建模，讓你不必再維護另一套 VPN 工具。"
+  architecture-description="MarMesh 將「發布單一服務」與「組建設備網路」分開建模，讓你不必再維護另一套 VPN 工具。"
   :tunnel-mode="{
     icon: '🛣️',
     eyebrow: '服務存取',
@@ -110,7 +110,7 @@ description: 開源支援自託管的零信任網路與內網穿透平台。無�
     guideLabel: '閱讀 WireGuard 指南'
   }"
   community-eyebrow="社群"
-  community-title="加入 YAT 社群"
+  community-title="加入 MarMesh 社群"
   community-description="與其他使用者交流功能想法、回報問題，並追蹤產品進展。"
   :community-links="[
     {
@@ -143,7 +143,7 @@ description: 開源支援自託管的零信任網路與內網穿透平台。無�
     }
   ]"
   cta-title="今天部署你的第一條安全隧道。"
-  cta-description="下載 YAT、接入 Edge，幾分鐘內建立零信任入口或 WireGuard 虛擬區域網路。"
+  cta-description="下載 MarMesh、接入 Edge，幾分鐘內建立零信任入口或 WireGuard 虛擬區域網路。"
   :cta-action="{ text: '立即開始', link: 'https://dash.tunnel6.com/login?redirect=%2F&source=wiki&locale=zh-TW', target: '_blank' }"
   :docs-action="{ text: '閱讀文件', link: '/zh-TW/guide/what-is-yat.html' }"
 />

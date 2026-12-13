@@ -1,4 +1,4 @@
-# YAT Desktop v1.2.1
+# MarMesh Desktop v1.2.1
 
 ## What's New
 
@@ -24,4 +24,4 @@
 
 ---
 
-Thank you for using YAT — happy tunneling!
+Thank you for using MarMesh — happy tunneling!

@@ -1,4 +1,4 @@
-# Notas de versión de YAT v1.4.2
+# Notas de versión de MarMesh v1.4.2
 
 ## Destacados
 
@@ -6,7 +6,7 @@
 
 ## Mejoras
 
-- **Avisos de actualización más claros**: cuando un Edge requiere una versión más reciente del cliente, YAT ahora te avisa claramente para que lo actualices.
+- **Avisos de actualización más claros**: cuando un Edge requiere una versión más reciente del cliente, MarMesh ahora te avisa claramente para que lo actualices.
 - **Mejoras en Linux**: mejor compatibilidad con escritorios Wayland y paquetes Snap más refinados para una instalación más fiable en Linux.
 
 ## Correcciones

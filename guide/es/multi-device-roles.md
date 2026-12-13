@@ -1,6 +1,6 @@
 # Multidispositivo y roles
 
-> YAT permite usar varios dispositivos en la misma cuenta y compartir recursos con permisos distintos.
+> MarMesh permite usar varios dispositivos en la misma cuenta y compartir recursos con permisos distintos.
 
 ## Dispositivos
 

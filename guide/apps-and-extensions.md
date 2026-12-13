@@ -1,6 +1,6 @@
 # Apps and Extensions
 
-> Learn about YAT's application ecosystem and extension system
+> Learn about MarMesh's application ecosystem and extension system
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### What is an App?
 
-In YAT, an **App** is a definition of specific remote access capabilities, including:
+In MarMesh, an **App** is a definition of specific remote access capabilities, including:
 
 - 📝 **Configuration Form** - Configuration UI when creating tunnels
 - 🎨 **UI Components** - Custom display in tunnel details
@@ -113,7 +113,7 @@ In YAT, an **App** is a definition of specific remote access capabilities, inclu
 
 ```
 ┌─────────────────────────────────┐
-│         YAT Client               │
+│         MarMesh Client            │
 │  ┌───────────────────────────┐  │
 │  │   Extension Runtime Host  │  │
 │  │  - Extension Loader       │  │
@@ -181,7 +181,7 @@ For security reasons, extensions **cannot**:
 ~/.config/yat/extensions/
 ```
 
-3. Restart YAT client
+3. Restart MarMesh client
 4. Extension auto-loads
 
 ### Verify Installation
@@ -206,7 +206,7 @@ For security reasons, extensions **cannot**:
 
 ## Use ARD Remote Desktop
 
-ARD (Apple Remote Desktop) extension is YAT's first official extension for macOS remote desktop access.
+ARD (Apple Remote Desktop) extension is MarMesh's first official extension for macOS remote desktop access.
 
 ### Features
 
@@ -221,11 +221,11 @@ ARD (Apple Remote Desktop) extension is YAT's first official extension for macOS
 **Publisher (Server Side)**:
 - ✅ macOS system
 - ✅ Screen sharing or remote management enabled
-- ✅ YAT client + ARD extension
+- ✅ MarMesh client + ARD extension
 
 **Consumer (Client Side)**:
 - ✅ Any system (macOS/Windows/Linux)
-- ✅ YAT client + ARD extension
+- ✅ MarMesh client + ARD extension
 - ✅ VNC client (e.g., RealVNC, TightVNC)
 
 ### Configure Publisher
@@ -275,7 +275,7 @@ On Consumer device:
 
 #### Step 2: Connect to Remote Desktop
 
-**Method 1: Through YAT Client**
+**Method 1: Through MarMesh Client**
 
 1. Click **Connect Remote Desktop** button
 2. VNC client auto-launches
@@ -373,7 +373,7 @@ Create Vue/React components for configuration forms and detail pages.
 ```bash
 npm run build
 # Copy dist directory to extension directory
-# Restart YAT client
+# Restart MarMesh client
 ```
 
 #### 5. Publish Extension
@@ -395,7 +395,7 @@ Package extension and publish to marketplace (coming soon).
 **Checklist**:
 1. Is extension directory structure correct
 2. Does it contain `index.js` entry file
-3. Did you restart YAT client
+3. Did you restart MarMesh client
 4. Check developer tools console for errors
 
 ### Q: ARD extension connection failed?
@@ -440,7 +440,7 @@ Extensions **cannot** access:
 Currently doesn't support auto-update. Need to:
 1. Download new version
 2. Replace old version
-3. Restart YAT
+3. Restart MarMesh
 
 Auto-update feature in development.
 
@@ -478,4 +478,4 @@ Auto-update feature in development.
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

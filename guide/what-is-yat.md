@@ -1,18 +1,18 @@
-# What is YAT
+# What is MarMesh
 
-> Learn about YAT's core features, use cases, and system architecture
+> Learn about MarMesh's core features, use cases, and system architecture
 
 ---
 
 ## 📌 One-Sentence Introduction
 
-**YAT (Yet Another Tunnel)** is a powerful **intranet penetration and application extension platform** that enables you to securely and quickly access internal network services from anywhere.
+**MarMesh** is a powerful **intranet penetration and application extension platform** that enables you to securely and quickly access internal network services from anywhere.
 
 ---
 ## 🔥 Features
 - **Private Deployment:** Allows users to build dedicated edge nodes, controlling data sovereignty and network performance
 - **Zero-Trust Full Chain:** Abandon traditional perimeter defense, build end-to-end encryption and dynamic verification security防线
-- **Full-Stack Network Extension:** Provide layer 4/7 network capabilities based on YAT framework, meeting high-performance forwarding and complex business routing needs
+- **Full-Stack Network Extension:** Provide layer 4/7 network capabilities based on MarMesh framework, meeting high-performance forwarding and complex business routing needs
 
 ## 🎯 Core Features
 
@@ -36,7 +36,7 @@ IoT devices → Cloud management
 
 ### 2. Edge Server Network
 
-YAT uses **Edge servers** as relay nodes to provide stable connection services.
+MarMesh uses **Edge servers** as relay nodes to provide stable connection services.
 
 **Features**:
 - **🌍 Wide Network Coverage:** Official multi-region nodes, support nearest access, and allow building exclusive Edge nodes
@@ -47,7 +47,7 @@ YAT uses **Edge servers** as relay nodes to provide stable connection services.
 
 ### 3. Application Extension System
 
-Through the extension mechanism, YAT can support various remote access scenarios.
+Through the extension mechanism, MarMesh can support various remote access scenarios.
 
 **Built-in Extensions**:
 - 🖥️ **HTTP Proxy** - HTTP Proxy service
@@ -74,10 +74,10 @@ Support multiple devices working together, each playing different roles:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                   YAT Ecosystem                        │
+│                   MarMesh Ecosystem                    │
 │                                                      │
 │  ┌──────────────┐      ┌──────────────┐             │
-│  │  yat-fe      │      │   Edge       │             │
+│  │  MarMesh      │      │   Edge       │             │
 │  │  Desktop     │◄────►│   Server     │              │
 │  │  Client      │ mTLS │              │             │
 │  └──────────────┘      └──────┬───────┘             │
@@ -96,7 +96,7 @@ Support multiple devices working together, each playing different roles:
 
 ### Component Description
 
-#### 1. YAT (Desktop Client)
+#### 1. MarMesh (Desktop Client)
 
 - **Features**:
   - Manage tunnels (create, start, stop)
@@ -123,7 +123,7 @@ Support multiple devices working together, each playing different roles:
 
 ### Tunnel
 
-Tunnel is YAT's core working unit, representing a remote access connection.
+Tunnel is MarMesh's core working unit, representing a remote access connection.
 
 **Properties**:
 - **Name**: User-defined
@@ -153,7 +153,7 @@ Rule 2: UDP 5900 → Remote 5900
 
 ### Edge Server
 
-Edge server is a node in the YAT network, responsible for traffic forwarding, service coordination, etc.
+Edge server is a node in the MarMesh network, responsible for traffic forwarding, service coordination, etc.
 
 **Properties**:
 - **ID**: Unique identifier
@@ -167,7 +167,7 @@ Edge server is a node in the YAT network, responsible for traffic forwarding, se
 
 ## 🆚 Comparison with Other Tools
 
-| Feature | YAT | frp | ngrok | Cloudflare Tunnel |
+| Feature | MarMesh | frp | ngrok | Cloudflare Tunnel |
 |---------|-----|-----|-------|-------------------|
 | **GUI Client** | ✅ Electron desktop app | ❌ CLI | ✅ Web | ✅ Web |
 | **Extension System** | ✅ Plugin architecture | ❌ | ❌ | ❌ |
@@ -253,7 +253,7 @@ All connections use mTLS (Mutual TLS), ensuring:
 
 ## 🚀 Next Steps
 
-Now that you understand what YAT is, let's start using it!
+Now that you understand what MarMesh is, let's start using it!
 
 👉 **Read the [Quick Start Guide](./quick-start.md)**
 
@@ -261,11 +261,11 @@ Now that you understand what YAT is, let's start using it!
 
 ## 📚 Related Documentation
 
-- [Quick Start](./quick-start.md) - Get started with YAT in 5 minutes
+- [Quick Start](./quick-start.md) - Get started with MarMesh in 5 minutes
 - [Tunnel Management](./tunnel-management.md) - Learn core features
 - [Edge Server Management](./edge/management.md) - Deploy and manage Edge
 - [Developer Documentation](../DEVELOPER_GUIDE.md) - Understand technical architecture
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

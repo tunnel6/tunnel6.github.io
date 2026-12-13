@@ -38,7 +38,7 @@ Mide latencia y pérdida. Si la red es mala, considera TCP o Relay Mode.
 Consulta [Diagnóstico de DNS](./dns-troubleshooting.md). Comprueba que no existe un registro A en el mismo nombre y espera la propagación.
 
 ### El certificado caduca
-YAT renueva automáticamente 30 días antes. Para forzar la renovación:
+MarMesh renueva automáticamente 30 días antes. Para forzar la renovación:
 
 ```bash
 ./edge certs renew --config config.yaml
@@ -74,7 +74,7 @@ Abre la gestión de dispositivos y elimina la instalación que ya no uses.
 ### ¿Cómo comparto un túnel?
 Usa la sección de colaboración y asigna el rol mínimo necesario.
 
-### ¿Puedo usar YAT gratis?
+### ¿Puedo usar MarMesh gratis?
 Consulta la página de descarga o el panel de cuenta para los límites vigentes del plan.
 
 ## Recursos

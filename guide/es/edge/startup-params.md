@@ -208,4 +208,4 @@ El JSON inyectado sigue el esquema `config.StartupParams`. Las variables de ento
 - [Redes WireGuard](../wireguard-networking.md) - Configuración detallada de WireGuard
 
 ---
-*YAT Team*
+*MarMesh Team*

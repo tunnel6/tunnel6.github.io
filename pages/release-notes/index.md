@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 outline: false
-title: YAT Release Notes
-description: Product updates, WireGuard networking improvements, and fixes in YAT Desktop.
+title: MarMesh Release Notes
+description: Product updates, WireGuard networking improvements, and fixes in MarMesh Desktop.
 pageClass: release-notes-page
 ---
 

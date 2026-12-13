@@ -3,7 +3,7 @@ layout: doc
 sidebar: false
 ---
 
-# 隐私政策（YAT Desktop Client）
+# 隐私政策（MarMesh Desktop Client）
 
 **更新日期：2025 年 10 月 1 日**
 
@@ -11,7 +11,7 @@ sidebar: false
 
 ## 1. 数据控制者
 
-数据控制主体：alpha pei / YAT Studio
+数据控制主体：alpha pei / MarMesh Studio
 联系邮箱：support@tunnel6.com
 
 ## 2. 我们收集的数据

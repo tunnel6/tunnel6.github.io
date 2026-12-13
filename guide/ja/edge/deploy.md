@@ -42,7 +42,7 @@ sudo mv ./edge /usr/local/bin/edge
 
 ```ini
 [Unit]
-Description=YAT Edge
+Description=MarMesh Edge
 After=network-online.target
 
 [Service]
@@ -89,4 +89,4 @@ sudo ufw allow 51820/udp
 - [設定リファレンス](./config-reference.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

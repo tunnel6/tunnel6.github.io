@@ -1,10 +1,10 @@
-# YAT ユーザーガイド
+# MarMesh ユーザーガイド
 
-> YAT は、ルーターのポート開放や内部マシンの公開なしに、プライベートネットワーク内のサービスを公開できる Edge 型トンネルサービスです。
+> MarMesh は、ルーターのポート開放や内部マシンの公開なしに、プライベートネットワーク内のサービスを公開できる Edge 型トンネルサービスです。
 
 ## 最初に読むページ
 
-1. [YAT とは](./what-is-yat.md)：概念と構成
+1. [MarMesh とは](./what-is-yat.md)：概念と構成
 2. [クイックスタート](./quick-start.md)：最初のトンネルを作成
 3. [トンネル管理](./tunnel-management.md)：日常的な操作と状態管理
 
@@ -31,4 +31,4 @@
 すべてのドキュメントは [INDEX.md](./INDEX.md) に一覧されています。
 
 ---
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

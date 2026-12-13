@@ -1,8 +1,8 @@
 ---
 title: "Cross-site networking: why we use Edge as a WireGuard peer relay"
 date: 2026-11-11
-author: YAT Team
-description: "Which layer the relay runs at, how many ports it needs, and whether it can see plaintext—how YAT's WireGuard relay design was settled."
+author: MarMesh Team
+description: "Which layer the relay runs at, how many ports it needs, and whether it can see plaintext—how MarMesh's WireGuard relay design was settled."
 excerpt: "Two machines behind routers need to talk. When hole punching fails, something has to relay. Choosing the layer, the port model, and the visibility trade-off narrows the design quickly."
 tags:
   - WireGuard
@@ -15,7 +15,7 @@ aside: false
 pageClass: blog-post
 ---
 
-A home NAS needs to reach a test machine at the office. Both are behind routers and neither has a public address. YAT tries a direct connection first. If hole punching fails, packets go through a relay on an Edge node—an Edge server that you deploy yourself.
+A home NAS needs to reach a test machine at the office. Both are behind routers and neither has a public address. MarMesh tries a direct connection first. If hole punching fails, packets go through a relay on an Edge node—an Edge server that you deploy yourself.
 
 Three choices shape the design: where the relay runs, how many UDP ports it uses, and whether it can see packet contents. Ours can see relayed traffic. That is a deliberate trade-off; Section 4 explains why.
 

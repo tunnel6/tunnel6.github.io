@@ -1,8 +1,8 @@
 ---
 title: 异地组网：为什么我们用 Edge 做 WireGuard peer relay
 date: 2026-11-11
-author: YAT Team
-description: 中继要跑在哪一层、用几个端口、能不能看到明文——记录 YAT 的 WireGuard 中继是怎么定下来的。
+author: MarMesh Team
+description: 中继要跑在哪一层、用几个端口、能不能看到明文——记录 MarMesh 的 WireGuard 中继是怎么定下来的。
 excerpt: 两台都在路由器后面的机器要互相访问，打洞失败时就得有人接力。接力的人跑在哪一层、用几个端口、能不能看到内容，这三个问题回答完，方案基本就只剩一个了。
 tags:
   - WireGuard
@@ -15,7 +15,7 @@ aside: false
 pageClass: blog-post
 ---
 
-家里的 NAS 要访问公司的测试机，两台都在路由器后面，都没有公网地址。YAT 先尝试直连；打洞失败后，把包交给 Edge 节点上的中继。Edge 由你自己部署。
+家里的 NAS 要访问公司的测试机，两台都在路由器后面，都没有公网地址。MarMesh 先尝试直连；打洞失败后，把包交给 Edge 节点上的中继。Edge 由你自己部署。
 
 中继跑在哪一层、用几个端口、能不能看到内容，决定了后面整个设计。结论是：我们的中继看得到转发的内容。这是主动接受的代价，原因在第四节。
 

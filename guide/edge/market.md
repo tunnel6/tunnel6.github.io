@@ -46,4 +46,4 @@ Until sharing is available, use your own Edge on multiple devices in the same ac
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

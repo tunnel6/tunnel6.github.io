@@ -2,9 +2,9 @@
 
 > Los certificados son la base de la seguridad de las comunicaciones. Revisa su validez con regularidad y renuévalos antes de que expiren para evitar cortes de servicio.
 
-## 🔐 Visión general de los certificados de YAT
+## 🔐 Visión general de los certificados de MarMesh
 
-YAT usa mTLS (TLS mutuo) para proteger todas las comunicaciones:
+MarMesh usa mTLS (TLS mutuo) para proteger todas las comunicaciones:
 - **Certificado Root CA**: raíz con la que se emiten el resto de los certificados.
 - **Certificado TLS de Edge**: certificado del nodo Edge para el acceso HTTPS.
 - **Certificado gRPC**: protege la comunicación entre servicios gRPC.
@@ -13,7 +13,7 @@ YAT usa mTLS (TLS mutuo) para proteger todas las comunicaciones:
 ## 📅 Ciclo de vida
 
 ### Gestión automática
-YAT puede emitir y renovar certificados automáticamente:
+MarMesh puede emitir y renovar certificados automáticamente:
 - **Let's Encrypt**: solicita certificados SSL/TLS gratuitos.
 - **Renovación automática**: se inicia 30 días antes del vencimiento.
 - **Supervisión de estado**: muestra en todo momento la validez del certificado.

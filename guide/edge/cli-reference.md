@@ -457,4 +457,4 @@ edge networks rate-limit --help
 
 ---
 
-*YAT Team - Making intranet penetration simpler*
+*MarMesh Team - Making intranet penetration simpler*

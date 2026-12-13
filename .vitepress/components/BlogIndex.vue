@@ -14,10 +14,10 @@ const interfaceText = computed(() => {
   const translations = {
     en: {
       dateLocale: 'en-US',
-      eyebrow: 'YAT Blog',
+      eyebrow: 'MarMesh Blog',
       title: 'Build, connect, and stay in control',
       lede:
-        'Product updates, security notes, architecture decisions, and practical guides for running YAT.',
+        'Product updates, security notes, architecture decisions, and practical guides for running MarMesh.',
       listLabel: 'Latest posts',
       readMoreLabel: 'Read article',
       languageSwitcherLabel: 'Blog language',
@@ -25,9 +25,9 @@ const interfaceText = computed(() => {
     },
     zh: {
       dateLocale: 'zh-CN',
-      eyebrow: 'YAT 博客',
+      eyebrow: 'MarMesh 博客',
       title: '构建连接，保持掌控',
-      lede: '发布产品更新、安全说明、架构决策，以及运行和维护 YAT 的实践经验。',
+      lede: '发布产品更新、安全说明、架构决策，以及运行和维护 MarMesh 的实践经验。',
       listLabel: '最新文章',
       readMoreLabel: '阅读文章',
       languageSwitcherLabel: '博客语言',
@@ -35,10 +35,10 @@ const interfaceText = computed(() => {
     },
     es: {
       dateLocale: 'es-ES',
-      eyebrow: 'Blog de YAT',
+      eyebrow: 'Blog de MarMesh',
       title: 'Construye, conecta y mantén el control',
       lede:
-        'Actualizaciones de producto, notas de seguridad, decisiones de arquitectura y guías prácticas para usar YAT.',
+        'Actualizaciones de producto, notas de seguridad, decisiones de arquitectura y guías prácticas para usar MarMesh.',
       listLabel: 'Últimas entradas',
       readMoreLabel: 'Leer artículo',
       languageSwitcherLabel: 'Idioma del blog',
@@ -46,10 +46,10 @@ const interfaceText = computed(() => {
     },
     ja: {
       dateLocale: 'ja-JP',
-      eyebrow: 'YAT ブログ',
+      eyebrow: 'MarMesh ブログ',
       title: '構築、接続、そして制御を維持',
       lede:
-        'YAT を運用するための製品アップデート、セキュリティノート、アーキテクチャの決定、実践ガイドを公開しています。',
+        'MarMesh を運用するための製品アップデート、セキュリティノート、アーキテクチャの決定、実践ガイドを公開しています。',
       listLabel: '最新記事',
       readMoreLabel: '記事を読む',
       languageSwitcherLabel: 'ブログの言語',

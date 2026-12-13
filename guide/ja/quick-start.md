@@ -1,19 +1,19 @@
 # クイックスタート
 
-> YAT をインストールし、サインインして Edge を購読すれば、5 分程度で最初のローカルサービスを公開できます。
+> MarMesh をインストールし、サインインして Edge を購読すれば、5 分程度で最初のローカルサービスを公開できます。
 
 ## 前提条件
 
 - macOS 10.15 以降、Windows 10 以降、または Linux
 - インターネット接続
-- GitHub または Google でサインインできる YAT アカウント
+- GitHub または Google でサインインできる MarMesh アカウント
 - 公開したいローカルサービス（例：HTTP サーバー）
 
 ## 手順 1：クライアントをインストール
 
 ### macOS
 1. `.dmg` ファイルをダウンロードします。
-2. ファイルを開き、YAT を **Applications** に移動します。
+2. ファイルを開き、MarMesh を **Applications** に移動します。
 3. Launchpad または Applications から起動します。
 
 > ⚠️ macOS が開発元を検証できないと警告した場合は、**システム設定 → プライバシーとセキュリティ → このまま開く** を選択してください。
@@ -23,7 +23,7 @@
 ### Windows
 1. `.exe` インストーラーをダウンロードします。
 2. ウィザードに従ってインストールします。
-3. 完了後、YAT を起動します。
+3. 完了後、MarMesh を起動します。
 
 ### Linux Desktop
 
@@ -92,15 +92,15 @@ sudo yat-client serve --listen 127.0.0.1:9909
 
 ---
 
-## ⚡ YAT Tunnel の機能をすぐに確認
+## ⚡ MarMesh Tunnel の機能をすぐに確認
 
-[YAT Dashboard](https://dash.tunnel6.com) は、ブラウザーで YAT アカウントとリソースを管理するための Web コンソールです。アカウントアクセスとトンネル管理の中心的な入口として利用できます。
+[MarMesh Dashboard](https://dash.tunnel6.com) は、ブラウザーで MarMesh アカウントとリソースを管理するための Web コンソールです。アカウントアクセスとトンネル管理の中心的な入口として利用できます。
 
 1. [https://dash.tunnel6.com](https://dash.tunnel6.com) を開きます
-2. YAT アカウントでサインインします
+2. MarMesh アカウントでサインインします
 3. Dashboard でトンネル、Edge、関連リソースを管理します
 
->  ![YAT Dashboard](../images/Screenshot-dash.png) YAT Dashboard
+>  ![MarMesh Dashboard](../images/screenshot-dash.png) MarMesh Dashboard
 > 
 > 説明：Dashboard のナビゲーションとリソース管理画面を表示します。
 
@@ -108,7 +108,7 @@ sudo yat-client serve --listen 127.0.0.1:9909
 
 ## 手順 2：サインイン
 
-1. YAT を開きます。
+1. MarMesh を開きます。
 2. **GitHub** または **Google** を選択します。
 3. ブラウザーで認可します。
 4. クライアントに戻ると、サインイン状態が保存されます。
@@ -192,7 +192,7 @@ npx serve -l 3000 .
 - [カスタムドメイン](./custom-domains.md)
 - [トランスポートモード](./transport-modes.md)
 - [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux クライアントのリリースノートと CLI の使い方
-- [YAT Dashboard](https://dash.tunnel6.com) - YAT リソースを管理する Web コンソール
+- [MarMesh Dashboard](https://dash.tunnel6.com) - MarMesh リソースを管理する Web コンソール
 
 ---
-*YAT Team*
+*MarMesh Team*

@@ -1,8 +1,8 @@
-# Notas de versión de YAT v1.5.0: el cifrado poscuántico ML-DSA-87 ya está disponible (desde v1.4.1)
+# Notas de versión de MarMesh v1.5.0: el cifrado poscuántico ML-DSA-87 ya está disponible (desde v1.4.1)
 
 ## 🛡️ Criptografía poscuántica (PQC): ML-DSA-87
 
-YAT 1.5.0 es compatible oficialmente con **ML-DSA-87**, un algoritmo de firma poscuántico definido por NIST FIPS 204, designado por NSA CNSA 2.0 y clasificado en el nivel de seguridad 5. Ofrece protección resistente a la computación cuántica para la autenticación mTLS y defiende RSA/ECC frente a los ataques posibles gracias a la computación cuántica.
+MarMesh 1.5.0 es compatible oficialmente con **ML-DSA-87**, un algoritmo de firma poscuántico definido por NIST FIPS 204, designado por NSA CNSA 2.0 y clasificado en el nivel de seguridad 5. Ofrece protección resistente a la computación cuántica para la autenticación mTLS y defiende RSA/ECC frente a los ataques posibles gracias a la computación cuántica.
 
 - **Autenticación resistente a la computación cuántica:** Edge puede activar una cadena de certificados ML-DSA-87 para que la autenticación use certificados poscuánticos de extremo a extremo, con un mínimo de TLS 1.3 en toda la cadena.
 - **Transición fluida:** La cadena clásica de certificados RSA-4096 sigue disponible. Las implementaciones existentes de Edge no se ven afectadas tras actualizar; las nuevas implementaciones deberían preferir ML-DSA-87.

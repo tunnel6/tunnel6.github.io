@@ -57,4 +57,4 @@ Linux x86_64 y ARM64 en versiones modernas. Docker también funciona si configur
 - [Diagnóstico de conexiones](../connection-troubleshooting.md)
 
 ---
-*YAT Team*
+*MarMesh Team*

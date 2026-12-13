@@ -1,7 +1,7 @@
 ---
 title: "Reenvío de relay WireGuard, parte 1: ip_forward del kernel y la cadena forward de nftables"
 date: 2026-11-23
-author: YAT Team
+author: MarMesh Team
 description: "El salto intermedio en el nodo relay: ip_forward, rp_filter, el hook FORWARD de netfilter y por qué importa la declaración de la cadena nftables."
 excerpt: "El relay descifra el paquete de A y lo cifra de nuevo para B. WireGuard en kernel hace ambas operaciones; el problema es si Linux reenviará un paquete recibido por una interfaz hacia esa misma interfaz."
 tags:

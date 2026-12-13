@@ -1,6 +1,6 @@
 # Dominios personalizados
 
-> Un dominio propio permite acceder a un túnel con tu nombre en lugar del dominio asignado por el sistema. YAT gestiona la verificación CNAME y el certificado HTTPS.
+> Un dominio propio permite acceder a un túnel con tu nombre en lugar del dominio asignado por el sistema. MarMesh gestiona la verificación CNAME y el certificado HTTPS.
 
 ## Dominio asignado
 
@@ -17,10 +17,10 @@ Elige un subdominio del dominio que controles, por ejemplo `app.example.com`. Si
 1. Abre la consola de tu proveedor DNS.
 2. Crea un registro CNAME.
 3. Usa el subdominio como nombre.
-4. Usa el valor CNAME mostrado por YAT, por ejemplo `xxx.edge.tunnel6.com`.
+4. Usa el valor CNAME mostrado por MarMesh, por ejemplo `xxx.edge.tunnel6.com`.
 5. Guarda un TTL corto, por ejemplo 300 segundos, durante la primera configuración.
 
-### 3. Configura el dominio en YAT
+### 3. Configura el dominio en MarMesh
 
 1. Abre **Tunnel Management** en el cliente.
 2. Edita el túnel.
@@ -35,14 +35,14 @@ nslookup app.example.com
 curl -I https://app.example.com
 ```
 
-El CNAME debe devolver el valor de YAT y el certificado debe emitirse después de la propagación.
+El CNAME debe devolver el valor de MarMesh y el certificado debe emitirse después de la propagación.
 
 >  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain.png) Configuración del dominio
 >  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-alias-domain-setup.png) Dominio y CNAME
 
 ## Certificados
 
-YAT usa Let's Encrypt para emitir y renovar certificados automáticamente. El estado puede ser:
+MarMesh usa Let's Encrypt para emitir y renovar certificados automáticamente. El estado puede ser:
 
 | Estado | Significado |
 |--------|--------------|

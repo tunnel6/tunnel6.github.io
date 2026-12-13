@@ -1,10 +1,10 @@
-# 📚 Documentación de usuario de YAT
+# 📚 Documentación de usuario de MarMesh
 
 > Índice completo de la guía en español. Síguelo en orden si empiezas desde cero; usa las referencias cuando necesites un dato concreto.
 
 ## Ruta recomendada
 
-1. [Qué es YAT](./what-is-yat.md)
+1. [Qué es MarMesh](./what-is-yat.md)
 2. [Guía de inicio rápido](./quick-start.md)
 3. [Gestión de túneles](./tunnel-management.md)
 4. [Aplicaciones y extensiones](./apps-and-extensions.md)

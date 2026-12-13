@@ -1,7 +1,7 @@
 ---
 title: WireGuard relay 转发之一：内核 ip_forward 与 nftables 的 forward 链
 date: 2026-11-23
-author: YAT Team
+author: MarMesh Team
 description: 中继节点上包要先拆封再重封，本篇讲中间那一步：ip_forward、rp_filter、netfilter FORWARD hook，以及为什么关键在 nftables 那条链的声明方式。
 excerpt: 中继把 A 的包拆成明文、再重新加密发给 B。拆封与重封都是内核 WireGuard 在做，真正需要设计的是中间那一步：Linux 能不能把一个从某接口收到的包再从同一个接口发出去。
 tags:

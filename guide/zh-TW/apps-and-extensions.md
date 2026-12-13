@@ -1,6 +1,6 @@
 # 應用與擴充套件
 
-> 瞭解 YAT 的應用生態和擴充套件系統
+> 瞭解 MarMesh 的應用生態和擴充套件系統
 
 ---
 
@@ -20,7 +20,7 @@
 
 ### 什麼是應用（App）？
 
-在 YAT 中，**應用（App）** 是一種特定遠端訪問能力的定義，包括：
+在 MarMesh 中，**應用（App）** 是一種特定遠端訪問能力的定義，包括：
 
 - 📝 **配置表單** - 建立隧道時的配置介面
 - 🎨 **UI 元件** - 隧道詳情中的自定義展示
@@ -113,7 +113,7 @@
 
 ```
 ┌─────────────────────────────────┐
-│         YAT 客戶端               │
+│         MarMesh 客戶端            │
 │  ┌───────────────────────────┐  │
 │  │   Extension Runtime Host  │  │
 │  │  - 擴充套件載入器              │  │
@@ -181,7 +181,7 @@
 ~/.config/yat/extensions/
 ```
 
-3. 重啟 YAT 客戶端
+3. 重啟 MarMesh 客戶端
 4. 擴充套件自動載入
 
 ### 驗證安裝
@@ -206,7 +206,7 @@
 
 ## 使用 ARD 遠端桌面
 
-ARD (Apple Remote Desktop) 擴充套件是 YAT 的第一個官方擴充套件，用於 macOS 遠端桌面訪問。
+ARD (Apple Remote Desktop) 擴充套件是 MarMesh 的第一個官方擴充套件，用於 macOS 遠端桌面訪問。
 
 ### 功能特性
 
@@ -221,11 +221,11 @@ ARD (Apple Remote Desktop) 擴充套件是 YAT 的第一個官方擴充套件，
 **Publisher（伺服器端）**：
 - ✅ macOS 系統
 - ✅ 已開啟螢幕共享或遠端管理
-- ✅ YAT 客戶端 + ARD 擴充套件
+- ✅ MarMesh 客戶端 + ARD 擴充套件
 
 **Consumer（客戶端）**：
 - ✅ 任意系統（macOS/Windows/Linux）
-- ✅ YAT 客戶端 + ARD 擴充套件
+- ✅ MarMesh 客戶端 + ARD 擴充套件
 - ✅ VNC 客戶端（如 RealVNC、TightVNC）
 
 ### 配置 Publisher
@@ -275,7 +275,7 @@ ARD (Apple Remote Desktop) 擴充套件是 YAT 的第一個官方擴充套件，
 
 #### 步驟 2：連線遠端桌面
 
-**方式一：通過 YAT 客戶端**
+**方式一：通過 MarMesh 客戶端**
 
 1. 點選 **連線遠端桌面** 按鈕
 2. 自動調起 VNC 客戶端
@@ -373,7 +373,7 @@ export const extension: AppExtensionPackage = {
 ```bash
 npm run build
 # 將 dist 目錄複製到擴充套件目錄
-# 重啟 YAT 客戶端
+# 重啟 MarMesh 客戶端
 ```
 
 #### 5. 釋出擴充套件
@@ -395,7 +395,7 @@ npm run build
 **檢查清單**：
 1. 擴充套件目錄結構是否正確
 2. 是否包含 `index.js` 入口檔案
-3. 是否重啟了 YAT 客戶端
+3. 是否重啟了 MarMesh 客戶端
 4. 檢視開發者工具控制台是否有錯誤
 
 ### Q: ARD 擴充套件連線失敗？
@@ -440,7 +440,7 @@ defaults read /var/db/launchd.db/com.apple.launchd/overrides.plist com.apple.scr
 目前不支援自動更新，需要：
 1. 下載新版本
 2. 替換舊版本
-3. 重啟 YAT
+3. 重啟 MarMesh
 
 自動更新功能開發中。
 
@@ -478,4 +478,4 @@ defaults read /var/db/launchd.db/com.apple.launchd/overrides.plist com.apple.scr
 
 ---
 
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

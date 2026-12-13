@@ -1,6 +1,6 @@
 # 快速開始
 
-> 5 分鐘上手 YAT，建立您的第一個隧道
+> 5 分鐘上手 MarMesh，建立您的第一個隧道
 
 ---
 
@@ -8,11 +8,11 @@
 
 - ✅ macOS 10.15+ / Windows 10+ / Linux (Ubuntu 18.04+)
 - ✅ 網路連線
-- ✅ YAT 賬戶（支援 GitHub/Google 登入）
+- ✅ MarMesh 賬戶（支援 GitHub/Google 登入）
 
 ---
 
-## 步驟 1：安裝 YAT 客戶端
+## 步驟 1：安裝 MarMesh 客戶端
 
 ### macOS
 
@@ -97,15 +97,15 @@ sudo yat-client serve --listen 127.0.0.1:9909
 
 ---
 
-## ⚡ 快速預覽 YAT Tunnel 能力
+## ⚡ 快速預覽 MarMesh Tunnel 能力
 
-[YAT Dashboard](https://dash.tunnel6.com) 是用於在瀏覽器中管理 YAT 帳戶和資源的 Web 控制台。可作為帳戶存取與隧道管理的中心入口。
+[MarMesh Dashboard](https://dash.tunnel6.com) 是用於在瀏覽器中管理 MarMesh 帳戶和資源的 Web 控制台。可作為帳戶存取與隧道管理的中心入口。
 
 1. 開啟 [https://dash.tunnel6.com](https://dash.tunnel6.com)
-2. 使用 YAT 帳戶登入
+2. 使用 MarMesh 帳戶登入
 3. 在 Dashboard 中管理隧道、Edge 伺服器和相關資源
 
->  ![YAT Dashboard](../images/screenshot-dash.png) YAT Dashboard
+>  ![MarMesh Dashboard](../images/screenshot-dash.png) MarMesh Dashboard
 > 
 > 說明：顯示 Dashboard 導覽和資源管理畫面。
 
@@ -115,7 +115,7 @@ sudo yat-client serve --listen 127.0.0.1:9909
 
 ### 登入方式
 
-YAT 支援以下登入方式：
+MarMesh 支援以下登入方式：
 
 1. **GitHub 登入**（推薦）
 2. **Google 登入**
@@ -125,7 +125,7 @@ YAT 支援以下登入方式：
 
 1. 點選 **登入** 按鈕
 2. 選擇登入方式
-3. 授權 YAT 訪問您的賬戶
+3. 授權 MarMesh 訪問您的賬戶
 4. 完成登入
 
 > ![Tunnel snapshot](../../guide/images/snapshot-login.png) 登入頁面
@@ -146,7 +146,7 @@ YAT 支援以下登入方式：
 
 ## 步驟 3：訂閱 Edge 伺服器
 
-Edge 伺服器是 YAT 網路的中轉節點。對於新使用者，我們建議先訂閱共享的 Edge 伺服器。
+Edge 伺服器是 MarMesh 網路的中轉節點。對於新使用者，我們建議先訂閱共享的 Edge 伺服器。
 
 ### 訂閱共享 Edge
 
@@ -244,17 +244,17 @@ https://abc123-def456.myroxy.dev
 
 >  ![Tunnel snapshot](../../guide/images/snapshot-tunnel-status-02.png)  瀏覽器訪問遠端地址
 > 
-> 說明：顯示通過 YAT 隧道訪問的網頁
+> 說明：顯示通過 MarMesh 隧道訪問的網頁
 
 ### 🎉 恭喜！
 
-您已成功建立並啟動了第一個 YAT 隧道！
+您已成功建立並啟動了第一個 MarMesh 隧道！
 
 ---
 
 ## 🎯 5 分鐘體驗清單
 
-- [x] 安裝 YAT 客戶端
+- [x] 安裝 MarMesh 客戶端
 - [x] 註冊與登入
 - [x] 訂閱 Edge 伺服器
 - [x] 建立 HTTP 隧道
@@ -265,7 +265,7 @@ https://abc123-def456.myroxy.dev
 
 ## 🚀 下一步
 
-現在您已經體驗了 YAT 的基本功能，可以探索更多高階功能：
+現在您已經體驗了 MarMesh 的基本功能，可以探索更多高階功能：
 
 ### 推薦學習路徑
 
@@ -318,13 +318,13 @@ https://abc123-def456.myroxy.dev
 
 ## 📚 相關檔案
 
-- [YAT 是什麼](what-is-yat.md) - 瞭解 YAT 的核心功能
+- [MarMesh 是什麼](what-is-yat.md) - 瞭解 MarMesh 的核心功能
 - [隧道管理](tunnel-management.md) - 深入學習隧道管理
 - [Edge 伺服器管理](edge/management.md) - 部署和管理 Edge
 - [Linux CLI](https://github.com/tunnel6/yat-fe-linux) - Linux 用戶端版本說明和 CLI 用法
-- [YAT Dashboard](https://dash.tunnel6.com) - 用於管理 YAT 資源的 Web 控制台
+- [MarMesh Dashboard](https://dash.tunnel6.com) - 用於管理 MarMesh 資源的 Web 控制台
 - [常見問題](faq.md) - 解決常見問題
 
 ---
 
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

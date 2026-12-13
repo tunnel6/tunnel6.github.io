@@ -1,4 +1,4 @@
-# YAT v1.3.0 Release Notes
+# MarMesh v1.3.0 Release Notes
 
 ## Highlights
 

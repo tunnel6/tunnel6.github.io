@@ -52,7 +52,7 @@ nc -zv your-edge-domain.com 8080
 
 ## 📊 Métricas de conexión
 
-YAT muestra estos indicadores:
+MarMesh muestra estos indicadores:
 - **Estado**: `Online`, `Offline` o `Connecting`
 - **Latencia**: RTT (Round-Trip Time)
 - **Pérdida de paquetes**: porcentaje de paquetes perdidos

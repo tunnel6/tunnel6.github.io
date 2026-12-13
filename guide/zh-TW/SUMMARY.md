@@ -1,6 +1,6 @@
 # 使用者檔案編寫總結
 
-> YAT 使用者使用檔案完成情況
+> MarMesh 使用者使用檔案完成情況
 
 ---
 
@@ -11,7 +11,7 @@
 ```
 docs/how-to-use/
 ├── README.md                      # 文件索引和導航
-├── 01-what-is-yat.md             # YAT 是什麼（278 行）
+├── 01-what-is-yat.md             # MarMesh 是什麼（278 行）
 ├── 02-quick-start.md             # 快速開始（263 行）
 ├── 03-tunnel-management.md       # 隧道管理（461 行）
 ├── 04-edge-management.md         # Edge 伺服器管理（554 行）
@@ -49,15 +49,15 @@ docs/how-to-use/
 
 ### 入門篇（2 篇）
 
-#### 1. YAT 是什麼
-- ✅ YAT 的核心功能與應用場景
+#### 1. MarMesh 是什麼
+- ✅ MarMesh 的核心功能與應用場景
 - ✅ 系統架構簡介（ASCII 圖）
 - ✅ 與其他內網穿透工具對比表格
 - ✅ 安全特性介紹
 -  需要 3 張介面截圖
 
 #### 2. 快速開始
-- ✅ 安裝 YAT 客戶端（macOS/Windows/Linux）
+- ✅ 安裝 MarMesh 客戶端（macOS/Windows/Linux）
 - ✅ 註冊與登入流程
 - ✅ 訂閱 Edge 伺服器
 - ✅ 建立第一個 HTTP 隧道
@@ -235,7 +235,7 @@ docs/how-to-use/
 
 ### 3. 功能更新同步
 
-當 YAT 新增功能時，需要同步更新檔案：
+當 MarMesh 新增功能時，需要同步更新檔案：
 - [ ] 新增應用型別
 - [ ] 新增傳輸模式
 - [ ] 新增擴充套件
@@ -254,7 +254,7 @@ docs/how-to-use/
 ### 檔案體系
 
 ```
-YAT 文件體系
+MarMesh 文件體系
 ├── 使用者文件（本文件）
 │   └── docs/how-to-use/     ← 面向終端使用者
 │       ├── 入門篇
@@ -263,7 +263,7 @@ YAT 文件體系
 │       └── 設定與維護篇
 │
 ├── 開發者文件
-│   ├── docs/DEVELOPER_GUIDE.md      ← 面向 YAT 核心維護者
+│   ├── docs/DEVELOPER_GUIDE.md      ← 面向 MarMesh 核心維護者
 │   └── docs/EXTENSION_DEVELOPER_GUIDE.md  ← 面向擴充套件開發者
 │
 └── 技術文件
@@ -277,7 +277,7 @@ YAT 文件體系
 | 檔案型別 | 受眾 | 內容重點 |
 |---------|------|---------|
 | **使用者檔案** | 終端使用者 | 如何使用、操作步驟、問題解決 |
-| **開發者檔案** | YAT 維護者 | 架構設計、程式碼組織、開發流程 |
+| **開發者檔案** | MarMesh 維護者 | 架構設計、程式碼組織、開發流程 |
 | **擴充套件開發檔案** | 擴充套件開發者 | 型別系統、Host API、擴充套件打包 |
 | **技術檔案** | 開發者 | 協議細節、實現原理、API 參考 |
 
@@ -288,7 +288,7 @@ YAT 文件體系
 ### 對於使用者
 
 **新使用者推薦閱讀順序**：
-1. [01-what-is-yat.md](what-is-yat.md) - 瞭解 YAT
+1. [01-what-is-yat.md](what-is-yat.md) - 瞭解 MarMesh
 2. [02-quick-start.md](quick-start.md) - 快速上手
 3. [03-tunnel-management.md](tunnel-management.md) - 核心功能
 4. [10-faq.md](faq.md) - 遇到問題時檢視
@@ -337,11 +337,11 @@ YAT 文件體系
 - ✅ **30+ 個表格**
 - ✅ **完整的檔案導航和交叉引用**
 
-檔案覆蓋了 YAT 的所有核心功能，從入門到高階，從安裝到故障排查，為使用者提供完整的使用指南。
+檔案覆蓋了 MarMesh 的所有核心功能，從入門到高階，從安裝到故障排查，為使用者提供完整的使用指南。
 
 **下一步**：補充 37 張截圖，檔案即可釋出！
 
 ---
 
 *檔案編寫完成時間：2024-12-10*
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

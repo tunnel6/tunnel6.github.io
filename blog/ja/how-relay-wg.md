@@ -1,8 +1,8 @@
 ---
 title: "拠点間接続に Edge を WireGuard peer relay として使う理由"
 date: 2026-11-11
-author: YAT Team
-description: "relay をどの階層で動かすか、ポートをいくつ使うか、平文を見られるか。YAT の WireGuard relay 設計を決めた要点をまとめます。"
+author: MarMesh Team
+description: "relay をどの階層で動かすか、ポートをいくつ使うか、平文を見られるか。MarMesh の WireGuard relay 設計を決めた要点をまとめます。"
 excerpt: "ルーター配下の 2 台が通信するには、hole punching が失敗したときの relay が必要です。階層、ポート構成、可視性を選ぶと設計は自然に絞られます。"
 tags:
   - WireGuard
@@ -15,7 +15,7 @@ aside: false
 pageClass: blog-post
 ---
 
-自宅の NAS から社内のテストマシンへアクセスする場合を考えます。両方はルーターの配下にあり、公開アドレスを持ちません。YAT はまず直接接続を試します。hole punching が失敗した場合、パケットは Edge ノード上の relay に渡ります。Edge は利用者自身がデプロイするサーバーです。
+自宅の NAS から社内のテストマシンへアクセスする場合を考えます。両方はルーターの配下にあり、公開アドレスを持ちません。MarMesh はまず直接接続を試します。hole punching が失敗した場合、パケットは Edge ノード上の relay に渡ります。Edge は利用者自身がデプロイするサーバーです。
 
 設計を決める要素は三つあります。relay をどの階層に置くか、UDP ポートをいくつ使うか、パケット内容を見られるかです。私たちの relay は転送対象の内容を見られます。これは意図した代償であり、第 4 節で理由を説明します。
 

@@ -67,4 +67,4 @@ Edge 市場是共享 Edge 的交易平臺：
 
 ---
 
-*YAT Team - 讓內網穿透更簡單*
+*MarMesh Team - 讓內網穿透更簡單*

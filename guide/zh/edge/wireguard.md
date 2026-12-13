@@ -80,4 +80,4 @@ sudo iptables -A INPUT -p udp --dport 58021:58100 -j ACCEPT
 
 ---
 
-*YAT Team - 让内网穿透更简单*
+*MarMesh Team - 让内网穿透更简单*
