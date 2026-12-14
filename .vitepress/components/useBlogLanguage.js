@@ -24,9 +24,7 @@ function syncLanguageFromLocation() {
     const nextLanguage = normalizeLanguage(requestedLanguage)
     blogLanguage.value = nextLanguage
     writeStoredWikiLocale(
-      nextLanguage === 'zh' && readStoredWikiLocale() === 'zh-TW'
-        ? 'zh-TW'
-        : wikiLocaleByBlogLanguage[nextLanguage]
+      wikiLocaleByBlogLanguage[nextLanguage]
     )
     return
   }
@@ -65,9 +63,7 @@ export function useBlogLanguage() {
   window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`)
 
   writeStoredWikiLocale(
-    nextLanguage === 'zh' && readStoredWikiLocale() === 'zh-TW'
-      ? 'zh-TW'
-      : wikiLocaleByBlogLanguage[nextLanguage]
+    wikiLocaleByBlogLanguage[nextLanguage]
   )
   }
 

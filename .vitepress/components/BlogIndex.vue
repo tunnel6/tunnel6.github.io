@@ -33,6 +33,16 @@ const interfaceText = computed(() => {
       languageSwitcherLabel: '博客语言',
       emptyLabel: '暂未发布文章。'
     },
+    'zh-TW': {
+      dateLocale: 'zh-TW',
+      eyebrow: 'MarMesh 部落格',
+      title: '建立連線，保持掌控',
+      lede: '發佈產品更新、安全性說明、架構決策，以及執行與維護 MarMesh 的實務經驗。',
+      listLabel: '最新文章',
+      readMoreLabel: '閱讀文章',
+      languageSwitcherLabel: '部落格語言',
+      emptyLabel: '尚未發佈任何文章。'
+    },
     es: {
       dateLocale: 'es-ES',
       eyebrow: 'Blog de MarMesh',
@@ -81,6 +91,9 @@ const visiblePosts = computed(() => {
     .map(versions => {
       const selected =
         versions.find(post => post.lang === currentLang.value) ??
+        (currentLang.value === 'zh-TW'
+          ? versions.find(post => post.lang === 'zh')
+          : undefined) ??
         versions.find(post => post.lang === 'en') ??
         versions[0]
 

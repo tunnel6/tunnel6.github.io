@@ -92,6 +92,7 @@ export default defineConfig({
   srcExclude: [
     'blog/en/**',
     'blog/zh/**',
+    'blog/zh-TW/**',
     'blog/es/**',
     'blog/ja/**',
     'release-notes/*/*.md',
@@ -293,7 +294,7 @@ export default defineConfig({
           { text: '首頁', link: '/zh-TW/' },
           { text: '下載', link: '/zh-TW/download' },
           { text: '文件', link: '/zh-TW/guide/what-is-yat' },
-          { text: '部落格', link: '/blog/?lang=zh' }
+          { text: '部落格', link: '/blog/?lang=zh-TW' }
         ],
         sidebar: {
           '/zh-TW/guide/': guideSidebar('/zh-TW', {

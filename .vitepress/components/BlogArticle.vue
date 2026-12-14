@@ -13,15 +13,17 @@ const { currentLang: requestedLang, setBlogLanguage } = useBlogLanguage()
 
 const article = computed(() => {
   const versions = posts.filter(post => post.slug === props.slug)
+  const byLang = language => versions.find(post => post.lang === language)
   return (
-    versions.find(post => post.lang === requestedLang.value) ??
-    versions.find(post => post.lang === 'en') ??
+    byLang(requestedLang.value) ??
+    (requestedLang.value === 'zh-TW' ? byLang('zh') : undefined) ??
+    byLang('en') ??
     versions[0]
   )
 })
 
 const articleDateLocale = computed(() => {
-  const localeByLanguage = { es: 'es-ES', ja: 'ja-JP', zh: 'zh-CN' }
+  const localeByLanguage = { es: 'es-ES', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW' }
   return localeByLanguage[requestedLang.value] ?? 'en-US'
 })
 
@@ -52,11 +54,13 @@ const languageState = computed(() => {
     ariaLabel:
       requestedLang.value === 'zh'
         ? '文章语言'
-        : requestedLang.value === 'es'
-          ? 'Idiomas del artículo'
-        : requestedLang.value === 'ja'
-          ? '記事の言語'
-          : 'Article languages'
+        : requestedLang.value === 'zh-TW'
+          ? '文章語言'
+          : requestedLang.value === 'es'
+            ? 'Idiomas del artículo'
+            : requestedLang.value === 'ja'
+              ? '記事の言語'
+              : 'Article languages'
   }
 })
 </script>

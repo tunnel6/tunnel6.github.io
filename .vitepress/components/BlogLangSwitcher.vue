@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { blogLanguageLabels } from './blogLanguages.js'
 
 const emit = defineEmits(['select'])
 
@@ -12,6 +13,12 @@ const props = defineProps({
 const isOpen = ref(false)
 const currentLanguage = computed(() =>
   props.languages.find(({ code }) => code === props.currentLang)
+)
+const currentLabel = computed(
+  () =>
+    currentLanguage.value?.label ??
+    blogLanguageLabels[props.currentLang] ??
+    props.currentLang
 )
 
 function handleFocusOut(event) {
@@ -33,7 +40,7 @@ function selectLanguage(language) {
         :aria-expanded="isOpen"
         @click="isOpen = !isOpen"
       >
-        <span>{{ currentLanguage?.label ?? currentLang }}</span>
+        <span>{{ currentLabel }}</span>
         <span aria-hidden="true">▾</span>
       </button>
 
