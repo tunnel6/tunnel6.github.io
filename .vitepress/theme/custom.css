@@ -225,8 +225,43 @@
 }
 
 /* Download page styles */
+.download-page {
+  /* 下载页统一版心：正文（标题、安装指南）与下载组件共用同一内容宽 */
+  --download-content-width: 1280px;
+}
+
+.download-page .VPPage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* 整页氛围背景：顶部品牌光晕 + 细点阵，向下渐隐，使标题、下载区与说明文案共用同一底色 */
+.download-page .VPPage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(72% 620px at 50% -14%, color-mix(in srgb, var(--vp-c-brand) 15%, transparent), transparent 72%),
+    radial-gradient(54% 500px at 94% -6%, color-mix(in srgb, var(--vp-c-brand) 8%, transparent), transparent 72%),
+    radial-gradient(44% 420px at 4% 4%, color-mix(in srgb, var(--vp-c-brand) 6%, transparent), transparent 74%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--vp-c-text-3) 16%, transparent) 1px, transparent 1.6px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+  pointer-events: none;
+  content: "";
+}
+
 .download-page .vp-doc {
-  max-width: calc(var(--vp-layout-max-width) - 64px);
+  /* 内容宽 1120 + 左右各 24px 内边距；组件自身不再另设宽度，避免版心不齐 */
+  max-width: calc(var(--download-content-width) + 48px);
+}
+
+.download-page .vp-doc > h2:first-child {
+  /* 下载页无 h1：首个标题贴顶，并去掉 VitePress 默认的 h2 顶部分隔线 */
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .release-notes-page .VPPage {

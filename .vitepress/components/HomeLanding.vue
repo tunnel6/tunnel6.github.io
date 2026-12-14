@@ -2,6 +2,7 @@
 import { useData } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import CommunityBrandIcon from './CommunityBrandIcon.vue'
+import { getClientSystem, parseAsset, pickBestAsset, refineClientArch } from '../utils/release'
 
 const props = defineProps({
   badge: { type: String, required: true },
@@ -70,6 +71,103 @@ const microsoftBadgeSrc = computed(
   () => '/images/badge/microsoft/' + badgeLocale.value + '-light.svg'
 )
 
+// 首页“下载客户端”按钮：按 UA 命中设备，直接下载最新 Release 中的最佳资产
+// （资产命名固定为 MarMesh-{os}[-{arch}]-{version}.{ext}，Windows 为 .exe.zip）；
+// 右侧“其他平台”下拉列出全部构建；未识别（SSR/移动端）或接口失败时回落到下载页。
+const downloadClientHref = ref('')
+const releaseAssets = ref([])
+const downloadMenuOpen = ref(false)
+const downloadSplitRef = ref(null)
+
+const resolveDownloadClient = async () => {
+  // 移动端 UA 也会命中 linux/mac 规则，但无对应桌面资产，保持回落链接
+  if (/android|iphone|ipad|ipod/i.test(navigator.userAgent)) return
+  const client = getClientSystem()
+  if (!client.platform) return
+  try {
+    const [response] = await Promise.all([
+      fetch('https://api.github.com/repos/tunnel6/yat/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      }),
+      refineClientArch(client)
+    ])
+    if (!response.ok) return
+    const release = await response.json()
+    releaseAssets.value = release?.assets ?? []
+    const best = pickBestAsset(releaseAssets.value, client)
+    if (best?.name) {
+      // 用 latest/download 别名而非固定版本号，链接始终指向最新版资产
+      downloadClientHref.value =
+        'https://github.com/tunnel6/yat/releases/latest/download/' + encodeURIComponent(best.name)
+    }
+  } catch {
+    // 获取失败时保持下载页回落链接
+  }
+}
+
+// “其他平台”下拉：按平台分组列出最新 Release 的全部安装构建
+const downloadMenuText = computed(() => {
+  const dict = {
+    'zh-cn': { allDownloads: '查看全部下载', choosePlatform: '选择其他平台', allArchs: '全架构' },
+    'zh-tw': { allDownloads: '查看全部下載', choosePlatform: '選擇其他平台', allArchs: '全架構' },
+    es: { allDownloads: 'Ver todas las descargas', choosePlatform: 'Elegir otra plataforma', allArchs: 'Todas las arquitecturas' },
+    ja: { allDownloads: 'すべてのダウンロードを見る', choosePlatform: '別のプラットフォームを選択', allArchs: '全アーキテクチャ' },
+    en: { allDownloads: 'View all downloads', choosePlatform: 'Choose another platform', allArchs: 'All archs' }
+  }
+  return dict[badgeLocale.value] ?? dict.en
+})
+
+const menuPlatforms = [
+  { key: 'win', name: 'Windows' },
+  { key: 'mac', name: 'macOS' },
+  { key: 'linux', name: 'Linux' }
+]
+const menuArchOrder = ['x64', 'arm64', 'universal', 'x86', '']
+const menuPackageOrder = ['exe', 'msi', 'msix', 'dmg', 'pkg', 'deb', 'appimage', 'snap', 'zip', '']
+
+const downloadMenuGroups = computed(() =>
+  menuPlatforms
+    .map((platform) => ({
+      ...platform,
+      assets: releaseAssets.value
+        .filter((asset) => {
+          const info = parseAsset(asset)
+          return info.platform === platform.key && info.packageType
+        })
+        .sort((a, b) => {
+          const infoA = parseAsset(a)
+          const infoB = parseAsset(b)
+          const archDelta = menuArchOrder.indexOf(infoA.arch) - menuArchOrder.indexOf(infoB.arch)
+          return archDelta !== 0
+            ? archDelta
+            : menuPackageOrder.indexOf(infoA.packageType) - menuPackageOrder.indexOf(infoB.packageType)
+        })
+    }))
+    .filter((group) => group.assets.length)
+)
+
+const formatDownloadSize = (bytes) => {
+  if (!bytes) return ''
+  const mb = bytes / (1024 * 1024)
+  return mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : mb.toFixed(1) + ' MB'
+}
+
+const getMenuAssetLabel = (asset) => {
+  const info = parseAsset(asset)
+  const arch = { arm64: 'ARM64', x64: 'x64', x86: 'x86' }[info.arch] ?? downloadMenuText.value.allArchs
+  const pkg = info.packageType === 'appimage' ? 'AppImage' : info.packageType
+  return arch + ' · ' + pkg
+}
+
+const closeDownloadMenu = () => {
+  downloadMenuOpen.value = false
+}
+
+const handleDownloadOutsideClick = (event) => {
+  if (!downloadMenuOpen.value) return
+  if (downloadSplitRef.value && !downloadSplitRef.value.contains(event.target)) closeDownloadMenu()
+}
+
 // hero 社区入口与品牌图标白名单（卡片 icon 命中时用内联 SVG，否则保留 emoji）
 const heroSocialLinks = [
   { name: 'GitHub', icon: 'github', link: 'https://github.com/tunnel6/yat' },
@@ -120,6 +218,9 @@ const typedAccent = computed(() =>
 )
 
 onMounted(() => {
+  resolveDownloadClient()
+  document.addEventListener('click', handleDownloadOutsideClick)
+
   // 尊重系统减少动效偏好，直接呈现完整标题且不循环
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     typedCount.value = typedTotal.value
@@ -149,6 +250,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (typeTimer.value) clearInterval(typeTimer.value)
   if (productCarouselTimer.value) clearInterval(productCarouselTimer.value)
+  document.removeEventListener('click', handleDownloadOutsideClick)
 })
 
 function selectProductSlide(index) {
@@ -253,9 +355,54 @@ function resumeProductCarousel() {
             <a class="home-button primary" target="_blank" rel="noopener noreferrer" :href="primaryAction.link">
               {{ primaryAction.text }}
             </a>
-            <a class="home-button secondary" :href="secondaryAction.link">
-              {{ secondaryAction.text }}
-            </a>
+            <div class="home-download-split" ref="downloadSplitRef" @keydown.esc="closeDownloadMenu">
+              <a class="home-button secondary home-download-main" :href="downloadClientHref || secondaryAction.link">
+                {{ secondaryAction.text }}
+              </a>
+              <button
+                type="button"
+                class="home-download-toggle"
+                :aria-expanded="downloadMenuOpen"
+                aria-haspopup="menu"
+                :aria-label="downloadMenuText.choosePlatform"
+                @click="downloadMenuOpen = !downloadMenuOpen"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <transition name="download-menu">
+                <div
+                  v-if="downloadMenuOpen"
+                  class="home-download-menu"
+                  role="menu"
+                  :aria-label="downloadMenuText.choosePlatform"
+                >
+                  <div v-for="group in downloadMenuGroups" :key="group.key" class="home-download-menu-group">
+                    <p class="home-download-menu-label">{{ group.name }}</p>
+                    <a
+                      v-for="asset in group.assets"
+                      :key="asset.id"
+                      class="home-download-menu-item"
+                      role="menuitem"
+                      :href="'https://github.com/tunnel6/yat/releases/latest/download/' + encodeURIComponent(asset.name)"
+                      @click="closeDownloadMenu"
+                    >
+                      <span class="item-main">{{ getMenuAssetLabel(asset) }}</span>
+                      <span class="item-size">{{ formatDownloadSize(asset.size) }}</span>
+                    </a>
+                  </div>
+                  <a
+                    class="home-download-menu-item home-download-menu-all"
+                    role="menuitem"
+                    :href="secondaryAction.link"
+                    @click="closeDownloadMenu"
+                  >
+                    {{ downloadMenuText.allDownloads }} →
+                  </a>
+                </div>
+              </transition>
+            </div>
             <a
               class="home-button ghost"
               href="https://github.com/tunnel6/yat"
@@ -706,6 +853,120 @@ function resumeProductCarousel() {
 .home-button.ghost:hover {
   border-color: rgba(197, 224, 255, 0.5);
   transform: translateY(-1px);
+}
+
+/* 下载按钮拆分：左侧直装设备最佳资产，右侧“其他平台”下拉列出全部构建 */
+.home-download-split {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.home-download-split .home-download-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.home-download-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid rgba(197, 224, 255, 0.25);
+  border-left: 1px solid rgba(197, 224, 255, 0.16);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: #eaf4ff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.home-download-toggle:hover {
+  border-color: rgba(197, 224, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.home-download-toggle svg {
+  transition: transform 0.18s ease;
+}
+
+.home-download-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.home-download-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 40;
+  min-width: 284px;
+  padding: 8px;
+  border: 1px solid rgba(197, 224, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(10, 16, 28, 0.97);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.home-download-menu-group + .home-download-menu-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(197, 224, 255, 0.08);
+}
+
+.home-download-menu-label {
+  margin: 0;
+  padding: 6px 10px 4px;
+  color: rgba(226, 238, 252, 0.5);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-download-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #eaf4ff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.home-download-menu-item:hover {
+  background: rgba(163, 230, 53, 0.12);
+  color: #d9f99d;
+}
+
+.home-download-menu-item .item-size {
+  color: rgba(226, 238, 252, 0.5);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.home-download-menu-all {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(197, 224, 255, 0.12);
+  font-weight: 650;
+}
+
+.download-menu-enter-active,
+.download-menu-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.download-menu-enter-from,
+.download-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 /* 四枚 badge 单行排布：列宽按各自原始宽高比分配（176/161/143/176），
@@ -1468,6 +1729,19 @@ html.dark .home-community-icon.icon-x {
 
   .home-button {
     width: 100%;
+  }
+
+  .home-download-split {
+    width: 100%;
+  }
+
+  .home-download-split .home-download-main {
+    flex: 1;
+  }
+
+  .home-download-menu {
+    width: 100%;
+    min-width: 0;
   }
 
   .home-use-case-grid {
