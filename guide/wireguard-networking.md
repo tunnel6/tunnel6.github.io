@@ -138,6 +138,34 @@ Click a member to view connection details:
 
 ## Advanced Optimization
 
+### mTLS Control Plane and Direct/Relay Data Plane
+
+WireGuard peers are coordinated over the YAT mTLS control channel. After coordination, business data uses either direct WG UDP or Edge relay WG forwarding.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Device A
+    participant E as Edge WG Control / Relay
+    participant B as Device B
+
+    A->>E: mTLS control session
+    B->>E: mTLS control session
+    E-->>A: WG member / peer snapshot
+    E-->>B: WG member / peer snapshot
+    A->>E: path coordination messages over mTLS
+    E-->>B: path coordination messages over mTLS
+    alt direct
+        A->>B: WG encrypted UDP direct
+        B-->>A: WG encrypted UDP direct
+    else relay
+        A->>E: WG encrypted UDP to Edge
+        E->>B: Edge re-encrypts / forwards to B
+        B-->>E: reverse WG encrypted UDP to Edge
+        E-->>A: Edge re-encrypts / forwards to A
+    end
+```
+
 ### Relay Mode Selection
 
 MarMesh supports three relay modes affecting connection strategy:

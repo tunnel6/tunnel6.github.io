@@ -142,6 +142,34 @@ ping 10.0.0.3
 
 ## 进阶优化
 
+### mTLS 控制面与直连/中继数据面
+
+WireGuard 成员通过 YAT 的 mTLS 控制信道协调。协调完成后，业务数据使用直连 WG UDP，或经 Edge relay WG 转发。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as 设备 A
+    participant E as Edge WG 控制 / 中继
+    participant B as 设备 B
+
+    A->>E: mTLS 控制会话
+    B->>E: mTLS 控制会话
+    E-->>A: WG member / peer 状态快照
+    E-->>B: WG member / peer 状态快照
+    A->>E: 通过 mTLS 传递路径协调消息
+    E-->>B: 通过 mTLS 传递路径协调消息
+    alt 直连
+        A->>B: WG 加密 UDP 直连
+        B-->>A: WG 加密 UDP 直连
+    else 中继
+        A->>E: WG 加密 UDP 到 Edge
+        E->>B: Edge 重加密 / 转发到 B
+        B-->>E: 反向 WG 加密 UDP 到 Edge
+        E-->>A: Edge 重加密 / 转发到 A
+    end
+```
+
 ### 中继模式选择
 
 MarMesh 支持三种中继模式，影响设备间的连接策略：

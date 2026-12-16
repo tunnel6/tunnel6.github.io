@@ -142,6 +142,33 @@ After successful creation:
 > 
 > Description: Shows start button, loading state, success message
 
+### mTLS Control and Data Flow
+
+Tunnel operations run through the mTLS control channel. The actual data path is selected by transport mode and connection policy.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as UI / CLI
+    participant Runtime as Local runtime
+    participant Edge as Edge mTLS control
+    participant Peer as Peer device
+
+    UI->>Runtime: startTunnel
+    Runtime->>Edge: TUNNEL_START_REQUEST over mTLS
+    Edge-->>Runtime: TUNNEL_START_RESPONSE / runtime snapshot
+    Edge-->>Peer: tunnel participant sync
+    alt direct mode
+        Runtime->>Peer: direct data path
+        Peer-->>Runtime: reverse direct data
+    else relay mode
+        Runtime->>Edge: relay data stream
+        Edge->>Peer: relay / re-encrypt to peer
+        Peer-->>Edge: reverse relay stream
+        Edge-->>Runtime: reverse relay stream
+    end
+```
+
 ### Startup Process
 
 ```

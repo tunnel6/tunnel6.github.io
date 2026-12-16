@@ -38,6 +38,32 @@ MarMesh 支持三种传输模式：
 
 ---
 
+## mTLS 控制面与直连/中继数据面
+
+所有 MarMesh 传输模式共享同一套可信控制面：设备使用 Edge CA 签发的设备证书与 Edge 建立 mTLS。数据面再根据策略选择直连或中继。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as 设备 A
+    participant E as Edge 控制/中继
+    participant B as 设备 B
+
+    A->>E: mTLS 控制会话
+    B->>E: mTLS 控制会话
+    E-->>A: 网络 / tunnel 状态快照
+    E-->>B: 网络 / tunnel 状态快照
+    alt 直连优先
+        A->>B: P2P / QUIC / WireGuard 直连数据
+        B-->>A: 反向直连数据
+    else 中继回退 / 强制中继
+        A->>E: 加密中继流
+        E->>B: 中继转发 / 重加密
+        B-->>E: 反向中继流量
+        E-->>A: 反向中继流量
+    end
+```
+
 ## 中继模式（Relay）
 
 ### 工作原理

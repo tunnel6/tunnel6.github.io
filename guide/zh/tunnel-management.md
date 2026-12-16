@@ -142,6 +142,33 @@
 > 
 > 说明：显示启动按钮、加载状态、成功提示
 
+### mTLS 控制与数据流
+
+隧道操作都通过 mTLS 控制信道完成。实际数据路径由传输模式和连接策略决定。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as UI / CLI
+    participant Runtime as 本地运行时
+    participant Edge as Edge mTLS 控制
+    participant Peer as 对端设备
+
+    UI->>Runtime: startTunnel
+    Runtime->>Edge: 通过 mTLS 发送 TUNNEL_START_REQUEST
+    Edge-->>Runtime: TUNNEL_START_RESPONSE / 运行时快照
+    Edge-->>Peer: 同步 tunnel participant 状态
+    alt 直连模式
+        Runtime->>Peer: 直连数据路径
+        Peer-->>Runtime: 反向直连数据
+    else 中继模式
+        Runtime->>Edge: 中继数据流
+        Edge->>Peer: 中继转发 / 重加密到对端
+        Peer-->>Edge: 反向中继流
+        Edge-->>Runtime: 反向中继流
+    end
+```
+
 ### 启动流程
 
 ```

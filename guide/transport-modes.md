@@ -38,6 +38,32 @@ All modes use **mTLS over TCP** as underlying transport:
 
 ---
 
+## mTLS Control & Direct/Relay Data Path
+
+All MarMesh transport modes share the same trusted control plane: devices authenticate to Edge with mTLS using Edge-CA-issued device certificates. The data plane may then be direct or relayed.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Device A
+    participant E as Edge Control/Relay
+    participant B as Device B
+
+    A->>E: mTLS control session
+    B->>E: mTLS control session
+    E-->>A: network / tunnel snapshot
+    E-->>B: network / tunnel snapshot
+    alt direct preferred
+        A->>B: P2P / QUIC / WireGuard direct data
+        B-->>A: reverse direct data
+    else relay fallback / force
+        A->>E: encrypted relay stream
+        E->>B: relay forward / re-encrypt
+        B-->>E: reverse relay traffic
+        E-->>A: reverse relay traffic
+    end
+```
+
 ## Relay Mode
 
 ### Working Principle
