@@ -462,5 +462,22 @@ export default defineConfig({
   // 构建配置
   build: {
     outDir: 'dist'
+  },
+
+  // 本地 dev 代理：与生产 nginx 的 /github/releases/latest 保持一致
+  vite: {
+    server: {
+      proxy: {
+        '/github/releases/latest': {
+          target: 'https://api.github.com',
+          changeOrigin: true,
+          rewrite: () => '/repos/tunnel6/yat/releases/latest',
+          headers: {
+            Accept: 'application/vnd.github.full+json',
+            'User-Agent': 'yat-website-vitepress-dev'
+          }
+        }
+      }
+    }
   }
 })

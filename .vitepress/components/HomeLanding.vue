@@ -86,7 +86,8 @@ const resolveDownloadClient = async () => {
   if (!client.platform) return
   try {
     const [response] = await Promise.all([
-      fetch('https://api.github.com/repos/tunnel6/yat/releases/latest', {
+      // 走同源 nginx 代理（缓存 1 天），避免直连 api.github.com 触发匿名限流
+      fetch('/github/releases/latest', {
         headers: { Accept: 'application/vnd.github+json' }
       }),
       refineClientArch(client)
