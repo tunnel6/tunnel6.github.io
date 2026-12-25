@@ -1,60 +1,48 @@
-# Preguntas frecuentes de Edge
+# Preguntas frecuentes
 
-## Estado
+## ¿Debo elegir Standalone o Cloud?
 
-### ¿Qué hago si Edge aparece Offline?
+Elige **MarMesh Standalone Edge Server** para un despliegue privado en un solo servidor, sin servicio de coordinación central y con emparejamiento manual. Elige **MarMesh Cloud Edge Server** para usar el sistema de cuentas de tunnel6.com, la sincronización entre dispositivos y la administración mediante el cliente MarMesh o el panel de control. Ambas ediciones son despliegues privados; consulta [Dos ediciones](./index.md#dos-ediciones) para ver la comparación completa.
 
-```bash
-# Proceso
-ps aux | grep edge
+## ¿Dónde descargo el binario?
 
-# Puerto
-lsof -i :443
+Standalone y Cloud usan el mismo instalador, pero tienen orígenes predeterminados de binario diferentes. Para ver las direcciones de descarga, los comandos de instalación y los parámetros, consulta [Despliegue y parámetros](./deploy.md).
 
-# Registro
-journalctl -u yat-edge -f
+## Los números de `edge version` coinciden. ¿Es la misma edición?
 
-# Reinicio
-sudo systemctl restart yat-edge
-```
+No necesariamente. Ambas ediciones pueden usar el mismo número de versión y la misma versión de protocolo, así que no mires solo `Version:`. Comprueba `Edition: standalone|cloud`; en compilaciones antiguas, lee la descripción de `edge.service`. Consulta [Determinar Standalone o Cloud](./management.md#determinar-standalone-o-cloud).
 
-Si el proceso está activo pero el nodo sigue Offline, comprueba la salida DNS y la conectividad con Captain.
+## ¿Por qué Cloud no puede generar un comando de emparejamiento en el servidor?
 
-### ¿Edge puede cambiar de IP?
-Sí, si el dominio sigue apuntando al nuevo valor y el servidor se reinicia. Para WireGuard, evita cambiar la dirección pública mientras haya redes activas.
+Las cuentas, el emparejamiento y la sincronización entre dispositivos de Cloud los gestiona el sistema de cuentas de tunnel6.com. Usa el cliente MarMesh o [dash.tunnel6.com](https://dash.tunnel6.com). Una respuesta de MCP con `supported: false` es el comportamiento esperado.
 
-## Registros
+## ¿Por qué `edge pair generate` no devuelve un Pairing Token?
 
-### ¿Dónde están los registros?
-
-Con systemd:
+Solo MarMesh Standalone Edge Server admite emparejamiento en el servidor, y `edge.service` debe estar en ejecución. Comprueba en este orden:
 
 ```bash
-journalctl -u yat-edge -f
+sudo /usr/local/bin/edge version
+systemctl is-active edge
 ```
 
-Si ejecutas Edge en primer plano, los registros se muestran en la terminal o en el archivo configurado en `log.file`.
+Para ver los pasos de emparejamiento y la vigencia del Pairing Token, consulta [Operación y emparejamiento](./management.md#emparejamiento).
 
-## Implementación
+## El servicio está active, pero los clientes no pueden conectarse. ¿Qué debo comprobar?
 
-### ¿Cuántos Edge puede tener una cuenta?
-Depende del plan. En la consola se muestra el límite actual antes de crear un nodo.
+Sigue [Solución de problemas en ejecución](./management.md#solucion-de-problemas-en-ejecucion) para comprobar el estado del servicio, los registros y los puertos de escucha, y asegúrate de que [Puertos predeterminados y firewall](./deploy.md#puertos-predeterminados-y-firewall) estén permitidos para tu configuración real.
 
-### ¿Qué sistemas operativos soporta?
-Linux x86_64 y ARM64 en versiones modernas. Docker también funciona si configuras correctamente la red y los puertos.
+## Los puertos ya están en uso. ¿Qué debo hacer?
 
-## Rendimiento
+Usa `ss -H -lntu` para encontrar el proceso que usa el puerto y luego detén el servicio en conflicto o cambia los puertos de Edge. Consulta [Referencia de configuración: conflictos de puertos](./config-reference.md#conflictos-de-puertos).
 
-### ¿Qué hardware necesito?
-- Pruebas: 1 vCPU y 1 GB
-- Uso personal: 2 vCPU y 2 GB
-- Producción: 4 vCPU, 4 GB o más, SSD y suficiente ancho de banda
+## ¿Se pueden instalar ambas ediciones en la misma máquina?
 
-## Recursos relacionados
+No. Ambas ediciones usan `edge.service`, `/usr/local/bin/edge` y `/var/lib/edge`. Antes de cambiar de edición, detén el servicio, haz una copia de seguridad de la configuración y de los datos y elimina por completo la edición anterior.
 
-- [Gestión de Edge](./management.md)
-- [Desplegar Edge](./deploy.md)
-- [Diagnóstico de conexiones](../connection-troubleshooting.md)
+## ¿Cómo actualizo?
 
----
-*MarMesh Team*
+Para ambas ediciones, vuelve a ejecutar el `install-edge.sh` más reciente con la misma edición y los parámetros de despliegue que quieras conservar. Consulta [Despliegue y parámetros: actualización](./deploy.md#actualizacion).
+
+## ¿MCP inicia sesión en el servidor e instala Edge automáticamente?
+
+No. MCP proporciona parámetros de despliegue, genera el script de instalación y valida los resultados. La ejecución la completa un Agent con acceso de terminal tras la confirmación del usuario, o el propio usuario en el servidor de destino. Consulta [Límites de seguridad de MCP](./mcp.md#limites-de-seguridad).

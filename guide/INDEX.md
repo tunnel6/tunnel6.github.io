@@ -20,7 +20,14 @@ We have prepared **15 complete documents** (total **5,123 lines**) covering all 
 
 ### Read on Demand
 
-- 🖥️ Deploy Edge server → [Deploy Edge](./edge/deploy.md)
+- 🖥️ MarMesh Edge Server overview → [MarMesh Edge Server](./edge/index.md)
+- 🚀 Deploy Edge Server → [Deployment & Parameters](./edge/deploy.md)
+- 🤖 Deploy with MCP → [MCP Deployment Assistant](./edge/mcp.md)
+- 🛠️ Operate and pair Edge Server → [Operations & Pairing](./edge/management.md)
+- 📝 Edge configuration → [Configuration Reference](./edge/config-reference.md)
+- 🌐 WireGuard relay → [WireGuard](./edge/wireguard.md)
+- 💻 Edge CLI → [CLI Reference](./edge/cli-reference.md)
+- ❓ Edge troubleshooting → [FAQ](./edge/faq.md)
 - 🎨 Use remote desktop → [Apps and Extensions](./apps-and-extensions.md)
 - 🌐 Configure custom domains → [Custom Domains](./custom-domains.md)
 - ⚡ Learn transport modes → [Transport Modes and Protocols](./transport-modes.md)

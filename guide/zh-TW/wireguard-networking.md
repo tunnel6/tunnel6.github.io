@@ -507,7 +507,7 @@ Edge 的公網地址。客戶端使用此地址連線 relay：
 
 ```bash
 # 1. 檢查 Edge 日誌
-journalctl -u yat-edge -f | grep -i wireguard
+journalctl -u edge -f | grep -i wireguard
 
 # 應該看到：
 # "WireGuard functionality enabled"
@@ -521,10 +521,10 @@ sudo ip link show | grep wg-yat
 # wg-yat0-abc123: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1420
 
 # 3. 檢查監聽埠
-sudo ss -ulnp | grep yat-edge
+sudo ss -ulnp | grep edge
 
 # 應該看到：
-# udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("yat-edge",pid=1234))
+# udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("edge",pid=1234))
 ```
 
 ### 常見配置問題
@@ -544,7 +544,7 @@ uname -r
 sudo apt install linux-image-generic
 
 # 確保以 root 執行 Edge
-sudo systemctl start yat-edge
+sudo systemctl start edge
 ```
 
 #### Q: 客戶端無法連線 relay
@@ -826,7 +826,7 @@ Endpoint：192.168.1.101:51820  （LAN 地址）
 
 ```bash
 # 在 Edge 上檢視日誌
-journalctl -u yat-edge -f | grep -i "same-nat"
+journalctl -u edge -f | grep -i "same-nat"
 
 # 應該看到：
 # "Detected same-NAT peers: peerA=1.2.3.4, peerB=1.2.3.4"
@@ -928,7 +928,7 @@ sudo ufw allow 58021:60999/udp
 
 1. 在客戶端點選 **同步本地 Adapter**
 2. 等待 5-10 秒
-3. 在 Edge 上檢查日誌：`journalctl -u yat-edge -f | grep observation`
+3. 在 Edge 上檢查日誌：`journalctl -u edge -f | grep observation`
 4. 應該看到 endpoint 更新
 
 ### 問題 7：中繼轉發失敗
@@ -947,10 +947,10 @@ sudo ufw allow 58021:60999/udp
 
 ```bash
 # 檢查 relay listener 是否監聽
-sudo ss -ulnp | grep yat-edge
+sudo ss -ulnp | grep edge
 
 # 應該看到：
-# udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("yat-edge",pid=1234))
+# udp  0  0  0.0.0.0:58021  0.0.0.0:*  users:(("edge",pid=1234))
 ```
 
 #### 2. 檢查目標 endpoint
@@ -969,7 +969,7 @@ sudo wg show wg-yat0-abc123 | grep -A 2 "peer: <target-key>"
 
 ```bash
 # 檢視 relay 轉發日誌
-journalctl -u yat-edge -f | grep -i relay
+journalctl -u edge -f | grep -i relay
 
 ```
 

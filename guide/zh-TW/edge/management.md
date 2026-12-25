@@ -1,172 +1,140 @@
-# Edge 伺服器管理
+# 運作與配對
 
-> 瞭解 Edge 伺服器的概念、架構和日常管理
+> 管理 MarMesh Edge Server 的服務狀態、版本識別、配對和日常運作。安裝、參數和升級見[部署與參數](./deploy.md)。
 
----
+## 服務與常用路徑
 
-## 什麼是 Edge 伺服器
+| 項目 | 路徑或名稱 |
+| --- | --- |
+| 二進位檔 | `/usr/local/bin/edge` |
+| 設定 | `/etc/edge/config.yaml` |
+| 資料目錄 | `/var/lib/edge` |
+| PID 檔案 | `/var/lib/edge/RUNNING` |
+| IPC Socket | `/var/lib/edge/.edge.sock` |
+| 日誌 | `/var/log/edge.log` |
+| systemd 服務 | `edge.service` |
+| systemd 單元 | `/etc/systemd/system/edge.service` |
 
-Edge 伺服器是 MarMesh 網路的**核心節點**，負責：
+Standalone 和 Cloud 都使用 `edge.service`，因此不能在同一台主機上並存。
 
-- 🔄 **流量轉發** — 中轉客戶端與伺服器的流量
-- 🔐 **mTLS 認證** — 雙向 TLS 驗證
-- 📊 **狀態同步** — 即時同步隧道狀態
-- 🌐 **域名管理** — 分配和管理隧道域名
+## 查看狀態
 
-### 為什麼需要 Edge？
-
-```
-傳統方案（需要公網 IP + 埠轉發）:
-  外網使用者 → 路由器配置 → 內網服務
-
-MarMesh 方案（無需配置）:
-  外網使用者 → Edge 伺服器 → 內網服務
-```
-
-**優勢**：無需公網 IP、無需配置路由器、自動加密、全球部署
-
-### Edge 型別
-
-| 型別 | 說明 | 適用場景 |
-|------|------|---------|
-| **自建 Edge** | 您自己部署的 Edge | 生產環境、私有化部署 |
-| **共享 Edge** | 其他人共享的 Edge | 測試、個人使用 |
-
----
-
-## 架構與啟動流程
-
-### 元件結構
-
-```
-Edge 伺服器
-├── 配置檔案 (config.yaml)
-├── 證書目錄 (certs/)
-│   ├── root-ca.crt         # 根證書
-│   ├── edge-sub-ca.crt     # Edge 子 CA
-│   ├── edge-tls.crt        # TLS 證書
-│   └── edge-tls.key        # TLS 私鑰
-├── 資料庫
-│   ├── channels.db         # 通道狀態
-│   └── wireguard.db        # WireGuard 配置
-└── 二進位制檔案 (edge)
+```bash
+systemctl status edge --no-pager
+systemctl is-active edge
+systemctl is-enabled edge
+sudo /usr/local/bin/edge server status --config /etc/edge/config.yaml
 ```
 
-### 啟動流程
+查看日誌：
 
-```
-1. Bootstrap - 初始化配置
-2. RegisterNode - 向 Captain 註冊
-3. Subscribe - 訂閱控制流
-4. Heartbeat - 心跳保活
+```bash
+journalctl -u edge -f
+tail -f /var/log/edge.log
 ```
 
----
+重新啟動或重新載入服務：
 
-## 管理 Edge 伺服器
-
-### 檢視 Edge 列表
-
-點選 **Edges**，切換到 **我的** 標籤：
-
->  ![Edge snapshot](../../../guide/images/snapshot-edge-manage.png) Edge 列表頁面
-> 
-> 說明：顯示 Edge 卡片、狀態、操作按鈕
-
-### Edge 卡片資訊
-
-每個 Edge 卡片顯示：
-
-- **名稱** - Edge 名稱
-- **狀態** - 線上/離線（帶圖示）
-- **公網 IP** - Edge 的公網地址
-- **域名** - 系統分配的域名
-- **隧道數量** - 該 Edge 上的隧道數
-- **服務狀態** - 各項服務執行狀態
-
-### Edge 操作
-
-#### 檢視詳情
-
-點選 **詳情** 按鈕，檢視：
-
-- 基本資訊
-- 網路資訊（IP、域名）
-- 域名健康狀態
-- 服務執行狀態
-- 隧道列表
-
->  ![Edge snapshot](../../../guide/images/snapshot-edge-manage.png) Edge 詳情頁面
-
-#### 管理配置
-
-點選 **管理** 按鈕（僅自建 Edge）：
-
-- 修改名稱
-- 修改描述
-- 重啟 Edge
-- 檢視部署命令
-
-#### 刪除 Edge
-
-點選 **刪除** 按鈕：
-
-> ⚠️ **警告**：
-> - 刪除 Edge 會清理所有相關隧道
-> - 證書會被撤銷
-> - 域名會被釋放
-
-### 監控 Edge 狀態
-
-- 🟢 **線上** - Edge 正常執行
-- 🔴 **離線** - Edge 無法連線
-- 🟡 **異常** - 部分服務異常
-
----
-
-## 域名與健康檢查
-
-### 系統分配域名
-
-每個 Edge 自動分配域名：
-
-```
-格式: {edge-id}.edge.myroxy.dev
-示例: abc123.edge.myroxy.dev
+```bash
+sudo systemctl restart edge
+sudo systemctl daemon-reload
 ```
 
-### 自定義域名
+`daemon-reload` 只在修改過 systemd 單元檔案後需要執行。
 
-您可以為 Edge 配置自定義域名：
+## 判斷 Standalone 還是 Cloud
 
-1. 在 Edge 管理中新增自定義域名（如 `edge.example.com`）
-2. 新增 CNAME 記錄指向系統分配域名
-3. MarMesh 自動驗證 DNS 配置
-4. 驗證通過後自動申請 Let's Encrypt 證書
+不要只比較 `Version:`。Standalone 和 Cloud 可以使用相同的版本號，先執行：
 
-### 健康檢查
+```bash
+sudo /usr/local/bin/edge version
+```
 
-MarMesh 每 5 分鐘定期檢查 Edge 域名健康：
+Standalone 輸出 `Edition: standalone`，Cloud 輸出 `Edition: cloud`：
 
-| 狀態 | 說明 | 操作 |
-|------|------|------|
-| **正常** | DNS 和證書都正常 | 無需操作 |
-| **DNS 異常** | DNS 記錄有問題 | 檢查 DNS 配置 |
-| **證書異常** | 證書過期或無效 | 重新生成證書 |
-| **未知** | 無法檢測 | 檢查 Edge 連線 |
+```text
+Product: MarMesh Edge Server
+Edition: standalone
+Version: 1.5.0
+Build:   -
+Commit:  -
+Runtime:  go1.27.0
+```
 
----
+如果舊版本沒有 `Edition:`，或無法使用二進位檔，再讀取服務描述：
 
-## 📚 相關檔案
+```bash
+systemctl show edge.service --property=Description --value
+```
 
-- [部署 Edge 伺服器](deploy.md) — 快速部署 Edge 節點
-- [WireGuard 配置](wireguard.md) — 啟用 WireGuard 組網功能
-- [配置引數參考](config-reference.md) — config.yaml 完整配置項
-- [CLI 命令參考](cli-reference.md) — 命令列工具參考
-- [常見問題](faq.md) — Edge 部署和執行常見問題
-- [自定義域名](../custom-domains.md) — 域名配置詳解
-- [WireGuard 組網](../wireguard-networking.md) — 構建虛擬區域網
+- `MarMesh Standalone Edge Server` 對應 Standalone。
+- `MarMesh Cloud Edge Server` 對應 Cloud。
 
----
+MCP 的 `edge_pair_server` 使用相同的偵測順序：優先讀取 `Edition:`，無法讀取時再使用服務描述。
 
-*MarMesh Team - 讓內網穿透更簡單*
+## 配對
+
+### MarMesh Standalone Edge Server
+
+Standalone 需要手動配對。服務啟動後，在伺服器上產生一次性 Pairing Token：
+
+```bash
+sudo /usr/local/bin/edge pair generate \
+  --owner \
+  --config /etc/edge/config.yaml
+```
+
+配對一般裝置時去掉 `--owner`：
+
+```bash
+sudo /usr/local/bin/edge pair generate \
+  --config /etc/edge/config.yaml
+```
+
+需要 QR Code 時追加 `--qr`。輸出內容包括：
+
+- Edge ID
+- Tunnel Address
+- 一次性 Pairing Token
+- 憑證角色
+
+Pairing Token 有效期限為 1 小時且只能使用一次。只將它展示給實際配對的使用者，不要傳送給 MCP、寫入工單或公開日誌。
+
+查看本機配對狀態：
+
+```bash
+sudo /usr/local/bin/edge pair status --config /etc/edge/config.yaml
+```
+
+### MarMesh Cloud Edge Server
+
+Cloud 是集中協同版，不支援伺服器端 `edge pair generate`。請使用 MarMesh 用戶端或 [dash.tunnel6.com](https://dash.tunnel6.com) 管理伺服器。帳號、配對和跨裝置同步由 tunnel6.com 的帳號系統負責。
+
+如果 MCP 回傳 `supported: false` 並提供 `https://dash.tunnel6.com`，這是 Cloud 版本的預期行為。
+
+## 上線與離線
+
+```bash
+sudo /usr/local/bin/edge server online --config /etc/edge/config.yaml
+sudo /usr/local/bin/edge server offline --config /etc/edge/config.yaml
+```
+
+這兩個命令用於恢復或暫停本機通道服務，不會啟動或停止 `edge.service`。
+
+## 升級
+
+升級步驟、參數保留和設定備份統一見[部署與參數：升級](./deploy.md#升級)。
+
+## 運作故障排除
+
+| 現象 | 先檢查 |
+| --- | --- |
+| 服務無法啟動 | `systemctl status edge --no-pager`、`journalctl -u edge -n 100 --no-pager`、`/var/log/edge.log` |
+| 服務為 active，但用戶端無法連線 | `ss -H -lntu`、`edge server status`，以及 Tunnel 和代理連接埠是否已在防火牆及雲端安全群組放行 |
+| 狀態顯示未執行 | 確認 `edge.service` 為 active，並檢查 `/var/log/edge.log` |
+| 無法產生 Pairing Token | 確認是 Standalone，且 `edge.service` 正在執行 |
+| Cloud 配對命令被拒絕 | Cloud 不支援伺服器端配對，改用 MarMesh 用戶端或 dash.tunnel6.com |
+| 修改設定沒有生效 | 重新啟動 `edge.service`，並確認修改的是實際載入的 `--config` 檔案 |
+| 主機上曾安裝另一個版本 | 兩個版本都佔用 `edge.service`，先完整備份並移除舊版本 |
+
+部署階段的問題見[部署與參數：部署疑難排解](./deploy.md#部署疑難排解)，更多問題見[常見問題](./faq.md)。

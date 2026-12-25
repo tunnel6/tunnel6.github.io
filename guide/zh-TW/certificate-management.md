@@ -22,13 +22,13 @@ MarMesh 支援自動證書籤發和續期：
 當需要手動管理證書時：
 ```bash
 # 檢視證書資訊
-./yat-edge certs info --config config.yaml
+/usr/local/bin/edge certs info --config /etc/edge/config.yaml
 
 # 手動續期證書
-./yat-edge certs renew --config config.yaml
+/usr/local/bin/edge certs renew --config /etc/edge/config.yaml
 
 # 重新生成證書
-./yat-edge certs generate --config config.yaml
+/usr/local/bin/edge certs generate --config /etc/edge/config.yaml
 ```
 
 ## 🚨 常見證書問題
@@ -37,7 +37,7 @@ MarMesh 支援自動證書籤發和續期：
 - **現象**: 瀏覽器顯示 "您的連線不是私密連線" 或 "NET::ERR_CERT_DATE_INVALID"
 - **解決方案**: 
   - 等待自動續期（通常在到期前 30 天）
-  - 手動執行 `./yat-edge certs renew`
+  - 手動執行 `/usr/local/bin/edge certs renew --config /etc/edge/config.yaml`
   - 檢查系統時間是否正確
 
 ### 證書不匹配

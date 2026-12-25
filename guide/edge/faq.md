@@ -1,110 +1,48 @@
-# Edge FAQ
+# FAQ
 
-> Frequently asked questions about Edge server deployment and operation
+## Should I choose Standalone or Cloud?
 
----
+Choose **MarMesh Standalone Edge Server** for a single-server private deployment with no central coordination service and manual pairing. Choose **MarMesh Cloud Edge Server** for the tunnel6.com account system, cross-device sync, and management through the MarMesh client or dashboard. Both editions are private deployments; see [Edition Overview](./index.md#two-editions) for the full comparison.
 
-## 📋 Table of Contents
+## Where do I download the binary?
 
-- [Connection & Status](#connection--status)
-- [Logging & Monitoring](#logging--monitoring)
-- [Configuration & Deployment](#configuration--deployment)
-- [System & Performance](#system--performance)
+Standalone and Cloud use the same installer but different default binary sources. For download addresses, installation commands, and parameters, see [Deployment & Parameters](./deploy.md).
 
----
+## The `edge version` numbers match. Is it the same edition?
 
-## Connection & Status
+Not necessarily. Both editions can use the same version number and protocol version, so do not look only at `Version:`. Check `Edition: standalone|cloud`; for older builds, read the `edge.service` description. See [Determine Standalone or Cloud](./management.md#determine-standalone-or-cloud).
 
-### Q: What to do when Edge shows offline?
+## Why can't Cloud generate a server-side pairing command?
 
-**Checklist**:
-1. Is server running normally
-2. Is firewall blocking port 443
-3. Is Edge process running
-4. Is network connection normal
+Cloud accounts, pairing, and cross-device sync are handled by the tunnel6.com account system. Use the MarMesh client or [dash.tunnel6.com](https://dash.tunnel6.com). An MCP response with `supported: false` is expected behavior.
 
-**Resolution Steps**:
+## Why does `edge pair generate` not return a Pairing Token?
+
+Only MarMesh Standalone Edge Server supports server-side pairing, and `edge.service` must be running. Check in order:
 
 ```bash
-# 1. Check Edge process
-ps aux | grep edge
-
-# 2. Check port
-netstat -tlnp | grep 443
-
-# 3. View logs
-journalctl -u edge -n 100
-
-# 4. Restart service
-sudo systemctl restart edge
+sudo /usr/local/bin/edge version
+systemctl is-active edge
 ```
 
-### Q: Can Edge change IP?
+For pairing steps and Pairing Token lifetime, see [Operations & Pairing](./management.md#pairing).
 
-Yes, but need to:
-1. Update DNS record
-2. Regenerate certificate
-3. Restart Edge
+## The service is active, but clients cannot connect. What should I check?
 
----
+Follow [Runtime Troubleshooting](./management.md#runtime-troubleshooting) to check service status, logs, and listening ports, and make sure [Default Ports and Firewall](./deploy.md#default-ports-and-firewall) are allowed for your actual configuration.
 
-## Logging & Monitoring
+## Ports are already in use. What should I do?
 
-### Q: How to view Edge logs?
+Use `ss -H -lntu` to find the process using the port, then stop the conflicting service or change the Edge ports. See [Configuration Reference: Port Conflicts](./config-reference.md#port-conflicts).
 
-```bash
-# systemd method
-sudo journalctl -u edge -f
+## Can both editions be installed on the same machine?
 
-# Direct log file
-tail -f /var/log/edge.log
-```
+No. Both editions use `edge.service`, `/usr/local/bin/edge`, and `/var/lib/edge`. Before switching editions, stop the service, back up the configuration and data, and completely remove the old edition.
 
----
+## How do I upgrade?
 
-## Configuration & Deployment
+For both editions, re-run the latest `install-edge.sh` with the same edition and the deployment parameters you want to preserve. See [Deployment & Parameters: Upgrade](./deploy.md#upgrade).
 
-### Q: How many Edges can one account create?
+## Does MCP log in to the server and install Edge automatically?
 
-Currently no limit, but recommended:
-- Personal users: 1-3 Edges
-- Team users: 5-10 Edges
-
----
-
-## System & Performance
-
-### Q: Edge server performance requirements?
-
-**Minimum Configuration**:
-- CPU: 1 core
-- Memory: 512MB
-- Bandwidth: 1Mbps
-- Storage: 1GB
-
-**Recommended Configuration**:
-- CPU: 2 cores
-- Memory: 1GB
-- Bandwidth: 10Mbps
-- Storage: 5GB
-
-### Q: Which operating systems does Edge support?
-
-- ✅ Ubuntu 18.04+
-- ✅ CentOS 7+
-- ✅ Debian 9+
-- ✅ macOS (development testing)
-- ❌ Windows (not supported yet)
-
----
-
-## 🔗 Related Documentation
-
-- [Edge Server Management](./management.md) — Deploy and manage Edge
-- [Startup Parameters](./startup-params.md) — Complete command-line parameter list
-- [Config Reference](./config-reference.md) — YAML configuration reference
-- [FAQ](../faq.md) — Global FAQ
-
----
-
-*MarMesh Team - Making intranet penetration simpler*
+No. MCP provides deployment parameters, generates the installation script, and validates results. Execution is completed by an Agent with terminal access after user confirmation, or by the user on the target server. See [MCP Security Boundaries](./mcp.md#security-boundaries).

@@ -1,81 +1,63 @@
-# Edge WireGuard Configuration Guide
+# Edge WireGuard Relay
 
-> Enable and configure WireGuard networking on Edge servers
+> Enable WireGuard relay on MarMesh Edge Server. For client-side networking steps, see [WireGuard Networking](../wireguard-networking.md).
 
----
+## Configuration
 
-## 📋 Overview
-
-> 📖 For detailed networking guide, see [WireGuard Networking Guide](../wireguard-networking.md#self-hosted-edge-configuration)
-
----
-
-## System Requirements
-
-| Item | Requirement | Notes |
-|------|-------------|-------|
-| **OS** | Linux | Only Linux supports WireGuard relay |
-
----
-
-## Configuration Parameters
-
-### YAML Configuration (config.yaml)
+The Standalone and Cloud installers use the same default WireGuard relay configuration. To adjust it manually, edit the `config.yaml` that is actually loaded:
 
 ```yaml
 proxy:
   wireguard:
-    enabled: true                    # Enable WireGuard functionality
-    relay_enabled: true              # Enable relay forwarding
-    public_endpoint: "edge.example.com"  # Edge public address (no port)
-    listen_port_base: 58021          # WG interface listen port base
+    enabled: true
+    interface_prefix: "wg-edge0"
+    subnet: "10.99.0.1/24"
+    listen_port_base: 59021
+    public_endpoint: "203.0.113.10"
+    relay_enabled: true
+    key_dir: "/var/lib/edge/wireguard/keys"
 ```
 
-For complete WireGuard config items, see [Config Reference](./config-reference.md#4-4-wireguard-proxy-wireguard).
+- `public_endpoint` uses a public IP or DNS name without a port.
+- `interface_prefix` generates the WireGuard interface name on the Edge side.
+- `listen_port_base` is the starting relay UDP port; the default reservation is `59021-59040/udp`.
 
-### CLI Flags
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--channel.wireguard.enable` | `true` | Enable WireGuard functionality |
-| `--channel.wireguard.relay_enabled` | `false` | Enable Edge-hosted WireGuard relay |
-| `--channel.wireguard.public_endpoint` | Same as `--public` | WireGuard relay public address |
-
-::: warning
-CLI flags have the highest priority: they override environment variables, cached startup config, and YAML configuration.
-:::
-
----
-
-## Firewall & Ports
-
-Edge WireGuard requires the following UDP ports to be open:
-
-| Port Range | Purpose | Notes |
-|------------|---------|-------|
-| `58021+` | WG interface listen port | One port per network |
-
-::: tip
-No additional per-peer relay ports needed. Just allow the WG interface ports.
-:::
+Restart after modifying the configuration:
 
 ```bash
-# UFW method
-sudo ufw allow 58021:58100/udp   # WG interface ports
-
-# iptables method
-sudo iptables -A INPUT -p udp --dport 58021:58100 -j ACCEPT
+sudo systemctl restart edge
+sudo /usr/local/bin/edge server status --config /etc/edge/config.yaml
 ```
 
----
+## Firewall
 
-## 🔗 Related Documentation
+Allow the WireGuard relay UDP ports. Default range:
 
-- [Edge Server Management](./management.md) — Deploy and manage Edge
-- [WireGuard Networking Guide](../wireguard-networking.md) — Complete WireGuard networking guide
-- [Config Reference](./config-reference.md) — YAML configuration reference
-- [Startup Parameters](./startup-params.md) — Command-line parameter reference
+```bash
+sudo ufw allow 59021:59040/udp
+```
 
----
+If `listen_port_base` or the port span is changed, allow the actual range. Update the cloud security group as well.
 
-*MarMesh Team - Making intranet penetration simpler*
+## Verification
+
+```bash
+systemctl is-active edge
+sudo /usr/local/bin/edge networks list
+sudo /usr/local/bin/edge networks members <network-id>
+ss -H -lnu
+```
+
+Server status and logs:
+
+```bash
+tail -n 100 /var/log/edge.log
+journalctl -u edge -n 100 --no-pager
+```
+
+## Related Documentation
+
+- [Deployment & Parameters](./deploy.md)
+- [Configuration Reference](./config-reference.md)
+- [Operations & Pairing](./management.md)
+- [WireGuard Networking](../wireguard-networking.md)

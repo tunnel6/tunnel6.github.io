@@ -1,40 +1,31 @@
-# Referencia de configuración de Edge
+# Referencia de configuración
 
-> Opciones principales y valores por defecto de `config.yaml`
+> Esta página enumera los ajustes de `config.yaml` más utilizados para el despliegue y la operación de MarMesh Edge Server. La plantilla autoritativa es `config.example.yaml` del repositorio Edge: [tunnel6/edge](https://github.com/tunnel6/edge).
 
-## Orden de carga
+Standalone y Cloud usan el mismo instalador y escriben `/etc/edge/config.yaml` de forma predeterminada. Su formato de configuración y sus valores de despliegue predeterminados son idénticos; solo difieren el origen de descarga del binario y el modelo de coordinación centralizada.
 
-```
-Parámetros CLI > Variables de entorno > JSON de arranque > config.yaml > Valores predeterminados
-```
+## Orden de carga de la configuración
 
-Los parámetros CLI explícitos tienen prioridad sobre la configuración de arranque y el YAML. Consulte [Parámetros de arranque](./startup-params.md) para la lista completa.
+Prioridad de mayor a menor:
 
-## Ejemplo
+1. Parámetros de línea de comandos
+2. Inyección de configuración de arranque (MCP `--startup.config_json` / `--startup.config_b64`)
+3. Archivo de configuración YAML
+4. Valores predeterminados integrados del binario
+
+Cuando se usa la inyección de configuración de arranque, las variables de entorno `TUNNEL_LISTEN` y `PUBLIC_ADDRESS` pueden sustituir los campos correspondientes. Usa las sustituciones de línea de comandos para solucionar problemas de forma temporal; para cambios persistentes, edita el archivo `config.yaml` que realmente se carga y reinicia `edge.service`.
+
+## Ejemplo de configuración mínima
 
 ```yaml
 node:
-  zone: "ap-northeast-1"
-  type: "private"
-  public_address: "edge.example.com"
-  cert_algorithm: ""
+  name: "edge"
+  public_address: "203.0.113.10"
 
-controller:
-  address: "captain.yat.io:8808"
-  heartbeat_interval: 30s
-  reconnect_interval: 5s
-  tls:
-    enabled: true
-    ca: ""
-    cert: "./certs/edge-tls.crt"
-    key: "./certs/edge-tls.key"
-  bootstrap:
-    registration_secret: ""
-    data: "/var/lib/edge"
-    client_cert_validity: 8760h
+data_dir: "/var/lib/edge"
 
 tunnel:
-  listen: "0.0.0.0:9000"
+  listen: "0.0.0.0:9443"
   max_sessions: 1000
   session_timeout: 5m
   limits:
@@ -48,108 +39,123 @@ tunnel:
 
 log:
   output: "file"
-  file: "./certs/edge.log"
   level: "info"
+  file: "/var/log/edge.log"
 
 proxy:
   http:
     enabled: true
-    port: 80
-    https_port: 443
-    addr: ""
+    port: 18080
+    https_port: 18443
+    certificate_source: "upload"
+    addr: "0.0.0.0:18080"
     timeout: 30s
     buffer: "16K"
     buffer_lock: false
     eager_start: false
   tcp:
     enabled: true
-    port_min: 30000
-    port_max: 40000
+    port_min: 41000
+    port_max: 42000
   udp:
     enabled: true
-    port_min: 30000
-    port_max: 40000
+    port_min: 41000
+    port_max: 42000
   wireguard:
-    enabled: false
-    interface: "wg0"
-    subnet: "10.0.0.1/24"
-    relay_enabled: false
-    public_endpoint: ""
-  ice:
-    enabled: false
-    udp_addr: ""
+    enabled: true
+    interface_prefix: "wg-edge0"
+    subnet: "10.99.0.1/24"
+    listen_port_base: 59021
+    key_dir: "/var/lib/edge/wireguard/keys"
+    public_endpoint: "203.0.113.10"
+    relay_enabled: true
 
 channel:
+  base_domain: "apps.example.com"
   custom_domain: ""
-  alias_domain_policy: "optional"
-  max_channels_per_user: 10
-  max_channels_per_session: 10
-  max_total_channels: 1000
-  max_bandwidth_mbps: 100
+  alias_domain_policy: "disabled"
   p2p:
     enabled: false
     udp_addr: ""
 ```
 
-## Secciones principales
+Cuando `channel.base_domain` está vacío, el instalador desactiva el proxy HTTP/HTTPS de forma predeterminada.
 
-### `node`
+## Ajustes comunes
 
-| Clave | Predeterminado | Descripción |
-|-------|----------------|-------------|
-| `zone` | `default` | Zona del nodo |
-| `type` | `private` | `private` / `public` / `shared` |
-| `public_address` | vacío | IP o dominio público; sin puerto |
-| `cert_algorithm` | vacío | `rsa4096` / `mldsa87` / `dual` |
+| Ajuste | Descripción |
+| --- | --- |
+| `node.name` | Nombre visible de Edge. |
+| `node.id` | Normalmente se deja vacío; Edge lo genera automáticamente y lo lee del directorio de datos. |
+| `node.zone` | Identificador de región del nodo. |
+| `node.type` | Tipo de nodo: `private`, `public` o `shared`. |
+| `node.public_address` | IP pública o nombre DNS, sin protocolo ni puerto. |
+| `data_dir` | Directorio de datos; valor predeterminado `/var/lib/edge`. |
+| `tunnel.listen` | Dirección de escucha de Tunnel que usan los clientes para conectarse a Edge. |
+| `tunnel.max_sessions` | Número máximo de sesiones concurrentes. |
+| `tunnel.session_timeout` | Tiempo de espera de la sesión. |
+| `tunnel.limits.max_per_session` | Cantidad de Tunnels permitidos por sesión; `0` significa sin límite. |
+| `tunnel.limits.max_total` | Cantidad total de Tunnels de este Edge; `0` significa sin límite. |
+| `tunnel.tls.ca/cert/key` | Si están vacíos, se usa el CA de Edge y el material TLS del directorio de datos. |
+| `proxy.http.enabled` | Activa o desactiva el proxy HTTP/HTTPS. |
+| `proxy.http.port` | Puerto de escucha HTTP. |
+| `proxy.http.https_port` | Puerto de escucha HTTPS. |
+| `proxy.http.addr` | Dirección de escucha del proxy HTTP. |
+| `proxy.http.timeout` | Tiempo de espera de las solicitudes HTTP. |
+| `proxy.http.buffer` | Tamaño del búfer de lectura HTTP; admite sufijos `K` y `M`. |
+| `proxy.http.buffer_lock` | Bloquea el búfer y desactiva las ventanas dinámicas. |
+| `proxy.http.eager_start` | Inicia el proxy HTTP inmediatamente al arrancar. |
+| `proxy.http.certificate_source` | Origen del certificado HTTPS: `dns01` o `upload`. |
+| `proxy.tcp.enabled` | Activa o desactiva el canal TCP. |
+| `proxy.tcp.port_min/max` | Rango de puertos del canal TCP. |
+| `proxy.udp.enabled` | Activa o desactiva el canal UDP. |
+| `proxy.udp.port_min/max` | Rango de puertos del canal UDP. |
+| `proxy.wireguard.enabled` | Activa o desactiva el relay WireGuard. |
+| `proxy.wireguard.interface_prefix` | Prefijo de la interfaz WireGuard; valor predeterminado del despliegue `wg-edge0`. |
+| `proxy.wireguard.subnet` | Subred WireGuard; valor predeterminado del despliegue `10.99.0.1/24`. |
+| `proxy.wireguard.listen_port_base` | Puerto de escucha inicial del relay WireGuard; valor predeterminado del despliegue `59021`. |
+| `proxy.wireguard.key_dir` | Directorio de claves WireGuard. |
+| `proxy.wireguard.public_endpoint` | Dirección pública del relay anunciada a los pares. |
+| `proxy.wireguard.relay_enabled` | Activa el relay de Edge para redes que admiten relay. |
+| `channel.base_domain` | Dominio base del proxy HTTP; cuando está vacío, el instalador desactiva el proxy HTTP de forma predeterminada. |
+| `channel.custom_domain` | Dominio personalizado; configúralo según el diseño real de certificados y DNS. |
+| `channel.alias_domain_policy` | `disabled`, `optional` o `required`. |
+| `channel.p2p.enabled` | Activa o desactiva P2P. |
+| `channel.p2p.udp_addr` | Dirección de escucha UDP de P2P; un valor no vacío activa P2P. |
+| `log.output` | `console` o `file`. |
+| `log.file` | Ruta del archivo de registro. |
+| `log.level` | `debug`, `info`, `warn`, `error`, `fatal` o `panic`. |
 
-### `controller`
+## Valores predeterminados y puertos
 
-| Clave | Predeterminado | Descripción |
-|-------|----------------|-------------|
-| `address` | `captain.tunnel6.com:8808` | Endpoint de Captain |
-| `tls.enabled` | `true` | Habilita TLS |
-| `bootstrap.registration_secret` | vacío | Si está vacío se usa `EDGE_SECRET` |
-| `bootstrap.data` | Predeterminado por plataforma | Directorio de datos |
-| `bootstrap.client_cert_validity` | `8760h` | Vigencia del certificado de cliente |
+Para ver los puertos predeterminados generados por el instalador, las subredes WireGuard y los requisitos de firewall, consulta [Despliegue y parámetros: puertos predeterminados y firewall](./deploy.md#puertos-predeterminados-y-firewall).
 
-### `tunnel`
+Cuando no se usa el instalador ni se proporciona una configuración explícita, los valores integrados del binario pueden diferir de los valores de despliegue predeterminados del instalador. En producción, considera siempre `/etc/edge/config.yaml` y las sustituciones de parámetros de arranque como la fuente de verdad.
 
-| Clave | Predeterminado | Descripción |
-|-------|----------------|-------------|
-| `listen` | `0.0.0.0:9000` | Dirección de escucha del túnel |
-| `max_sessions` | `1000` | Sesiones simultáneas |
-| `limits.max_per_session` | `0` | Límite por sesión de usuario; `0=ilimitado` |
-| `limits.max_total` | `0` | Límite total del Edge; `0=ilimitado` |
-| `tls.*` | vacío | Sin valores explícitos usa los certificados del directorio de datos |
+## Modificar la configuración
 
-### `proxy`
+```bash
+sudo cp /etc/edge/config.yaml /etc/edge/config.yaml.bak
+sudoedit /etc/edge/config.yaml
+sudo systemctl restart edge
+sudo /usr/local/bin/edge server status --config /etc/edge/config.yaml
+```
 
-| Clave | Predeterminado | Descripción |
-|-------|----------------|-------------|
-| `http.enabled` / `http.port` / `http.https_port` | `true` / `80` / `443` | Proxy HTTP/HTTPS |
-| `http.buffer` | `16K` | Búfer de lectura |
-| `tcp.enabled` / `tcp.port_min` / `tcp.port_max` | `true` / `30000` / `40000` | Rango de puertos TCP |
-| `udp.enabled` / `udp.port_min` / `udp.port_max` | `true` / `30000` / `40000` | Rango de puertos UDP |
-| `wireguard.enabled` | `false` | Función WireGuard |
-| `wireguard.relay_enabled` | `false` | Relay en el Edge |
-| `ice.enabled` | `false` | P2P/ICE |
+Volver a ejecutar el instalador hace una copia de seguridad de la configuración anterior, pero regenera `config.yaml` con los parámetros de la instalación actual. Anota los ajustes personalizados antes de actualizar y verifícalos después; consulta [Despliegue y parámetros: actualización](./deploy.md#actualizacion).
 
-### `channel` y `log`
+## Conflictos de puertos
 
-| Clave | Predeterminado | Descripción |
-|-------|----------------|-------------|
-| `channel.alias_domain_policy` | `optional` | `disabled` / `optional` / `required` |
-| `channel.custom_domain` | vacío | Dominio personalizado |
-| `channel.p2p.*` | vacío / `false` | Definir `udp_addr` habilita ICE automáticamente |
-| `log.output` | vacío | `server start` usa `file` por defecto |
-| `log.file` | vacío | Respaldo `/var/log/edge.log` cuando `output=file` |
-| `log.level` | vacío | Sin valor explícito usa el nivel global `info` |
+Primero usa `ss` para confirmar el uso de los puertos:
 
-## Recursos relacionados
+```bash
+ss -H -lntu
+```
 
-- [Parámetros de arranque](./startup-params.md)
-- [CLI](./cli-reference.md)
-- [Configuración de WireGuard](./wireguard.md)
+El puerto de Tunnel, los rangos TCP/UDP, los rangos de WireGuard y los puertos HTTP/HTTPS habilitados no deben solaparse con otros procesos. También puedes dejar que `edge_evaluate_preflight` de MCP devuelva `resolved_options` sin conflictos según los resultados de la sonda.
 
----
-*MarMesh Team*
+## Documentación relacionada
+
+- [Despliegue y parámetros](./deploy.md)
+- [Operación y emparejamiento](./management.md)
+- [WireGuard](./wireguard.md)
+- [Referencia de CLI](./cli-reference.md)

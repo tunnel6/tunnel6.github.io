@@ -14,14 +14,14 @@
 
 ## Edge
 
-- [Edge ノード](./edge/index.md)
-- [Edge サーバー管理](./edge/management.md)
-- [Edge サーバーをデプロイ](./edge/deploy.md)
-- [WireGuard 設定](./edge/wireguard.md)
+- [概要](./edge/index.md)
+- [デプロイとパラメーター](./edge/deploy.md)
+- [MCP デプロイアシスタント](./edge/mcp.md)
+- [運用とペアリング](./edge/management.md)
 - [設定リファレンス](./edge/config-reference.md)
-- [起動パラメーター](./edge/startup-params.md)
+- [WireGuard](./edge/wireguard.md)
 - [CLI リファレンス](./edge/cli-reference.md)
-- [Edge FAQ](./edge/faq.md)
+- [FAQ](./edge/faq.md)
 
 ## アカウントと共同作業
 

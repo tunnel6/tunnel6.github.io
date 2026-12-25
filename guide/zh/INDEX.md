@@ -20,15 +20,19 @@
 
 ### 按需阅读
 
-- 🖥️ 部署 Edge 服务器 → [部署 Edge](./edge/deploy.md)
+- 🖥️ MarMesh Edge Server 总览 → [MarMesh Edge Server](./edge/index.md)
+- 🚀 部署 Edge Server → [部署与参数](./edge/deploy.md)
+- 🤖 使用 MCP 部署 → [MCP 部署助手](./edge/mcp.md)
+- 🛠️ 管理 Edge Server → [运行与配对](./edge/management.md)
+- 📝 Edge 配置参考 → [配置参考](./edge/config-reference.md)
+- 🌐 WireGuard 中继 → [WireGuard](./edge/wireguard.md)
+- 💻 Edge CLI → [CLI 参考](./edge/cli-reference.md)
+- ❓ Edge 问题排查 → [常见问题](./edge/faq.md)
 - 🎨 使用远程桌面 → [应用与扩展](./apps-and-extensions.md)
 - 🌐 配置自定义域名 → [自定义域名](./custom-domains.md)
 - ⚡ 了解传输模式 → [传输模式与协议](./transport-modes.md)
 - 👥 多设备协作 → [多设备与角色管理](./multi-device-roles.md)
 - ⚙️ 客户端设置 → [账户与设置](./account-settings.md)
-- 📝 Edge 配置参考 → [Edge 管理 > 配置参数参考](./edge/config-reference.md)
-- 🚀 Edge 启动参数 → [Edge 管理 > 启动参数参考](./edge/startup-params.md)
-- ❓ Edge 问题排查 → [Edge 管理 > 常见问题](./edge/faq.md)
 - ❓ 遇到问题 → [常见问题](./faq.md)
 
 ---

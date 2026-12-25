@@ -25,7 +25,7 @@
 ### 步驟 1: 檢查 Edge 節點狀態
 ```bash
 # 檢查 Edge 程序
-ps aux | grep yat-edge
+pgrep -af '/usr/local/bin/edge'
 
 # 檢查埠監聽
 lsof -i :8080  # 或其他配置的埠

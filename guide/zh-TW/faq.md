@@ -264,16 +264,16 @@ ssh user@edge-server
 uptime
 
 # 2. 檢查 Edge 程序
-ps aux | grep yat-edge
+pgrep -af '/usr/local/bin/edge'
 
 # 3. 檢查埠
 netstat -tlnp | grep 443
 
 # 4. 檢視日誌
-sudo journalctl -u yat-edge -n 100
+sudo journalctl -u edge -n 100
 
 # 5. 重啟服務
-sudo systemctl restart yat-edge
+sudo systemctl restart edge
 ```
 
 ### Q: 如何更新 Edge？
@@ -300,17 +300,17 @@ MarMesh 會在到期前 30 天自動續期。
 **手動續期**:
 ```bash
 # 在 Edge 伺服器上
-./yat-edge certs renew --config config.yaml
+/usr/local/bin/edge certs renew --config /etc/edge/config.yaml
 
 # 重啟 Edge
-sudo systemctl restart yat-edge
+sudo systemctl restart edge
 ```
 
 ### Q: 如何檢視 Edge 資源使用？
 
 ```bash
 # CPU 和記憶體
-top -p $(pgrep yat-edge)
+top -p $(pgrep -f '/usr/local/bin/edge')
 
 # 網路流量
 iftop -i eth0

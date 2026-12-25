@@ -1,460 +1,144 @@
-# Edge CLI 命令参考
+# CLI 参考
 
-> Edge 服务器命令行工具完整参考手册
+> MarMesh Edge Server 的常用命令行操作。所有命令都使用同一个 `edge` 二进制。
 
----
-
-## 📋 概述
-
-Edge 二进制文件（`edge`）提供了一组命令行工具，用于管理服务器生命周期、隧道、通道和 WireGuard 网络。
-
-### 基本用法
+## 基本用法
 
 ```bash
 edge <command> [subcommand] [flags]
 ```
 
-### 全局参数
+常用全局参数：
 
-以下参数适用于所有命令：
+| 参数 | 说明 |
+| --- | --- |
+| `--config`, `-c` | 指定 `config.yaml`。 |
+| `--data` | 覆盖数据目录。 |
+| `--log-level` | `debug`、`info`、`warn` 或 `error`。 |
+| `--help` | 查看命令帮助。 |
 
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--data` | 平台默认 | 数据目录路径（Linux: `/var/lib/edge`，macOS: `~/.edge`） |
-| `--log-level` | `info` | 日志级别：`debug` / `info` / `warn` / `error` |
+生产环境路径通常需要 `sudo`。
 
-### 命令一览
-
-```
-edge
-├── version                  # 查看版本信息
-├── server                   # 服务器管理
-│   ├── start                # 启动服务器
-│   ├── stop                 # 停止服务器
-│   ├── restart              # 重启服务器
-│   ├── status               # 查看运行状态
-│   ├── online               # 注册到控制中心（上线）
-│   └── offline              # 从控制中心注销（下线）
-├── tunnel                   # 隧道管理
-│   ├── list                 # 列出隧道
-│   ├── info <id>            # 查看隧道详情
-│   ├── remove <id>          # 删除隧道
-│   └── clean                # 清理已删除的隧道
-├── channel                  # 通道管理
-│   ├── list                 # 列出活跃通道
-│   └── info <id>            # 查看通道详情
-└── networks                 # WireGuard 网络管理
-    ├── list                 # 列出网络
-    ├── info <id>            # 查看网络详情
-    ├── members <id>         # 列出网络成员
-    ├── remove <id>          # 删除网络
-    └── rate-limit <id> ...  # 管理 peer 限速
-```
-
----
-
-## 版本信息
-
-### `edge version`
-
-显示 Edge 的版本号、构建时间、Git commit 和运行时信息。
+## 版本
 
 ```bash
 edge version
 ```
 
-**输出示例**：
+Standalone 输出包含：
 
+```text
+Product: MarMesh Edge Server
+Edition: standalone
+Version: 1.5.0
+Build:   -
+Commit:  -
+Runtime:  go1.27.0
 ```
-Version: 1.2.0
-Build:   2026-09-20T10:30:00Z
-Commit:  abc1234
-Runtime: go1.22.0 linux/amd64
-```
 
----
-
-## 服务器管理
-
-### `edge server start`
-
-启动 Edge 服务器。
+不要只比较 `Version:`。需要判断版本时使用 `Edition:` 或：
 
 ```bash
-edge server start [flags]
+systemctl show edge.service --property=Description --value
 ```
 
-**参数**：
-
-| 参数 | 缩写 | 默认值 | 说明 |
-|------|------|--------|------|
-| `--config` | `-c` | `~/.yat/config.yml` | 配置文件路径 |
-| `--daemon` | `-d` | `false` | 后台守护进程模式运行 |
-| `--pid-file` | | `~/.edge/RUNNING` | PID 文件路径 |
-| `--sock-file` | | `~/.edge/.edge.sock` | IPC socket 文件路径 |
-
-> 📖 完整的启动参数列表请参考 [启动参数参考](./startup-params.md)
-
-**示例**：
+## 服务管理
 
 ```bash
-# 前台启动（开发调试）
-edge server start -c config.yaml
-
-# 后台启动（生产环境）
-sudo edge server start -d -c /etc/yat/edge.yaml
-
-# 指定数据目录
-edge server start --data /var/lib/edge
+edge server start --config /etc/edge/config.yaml
+edge server stop
+edge server restart --config /etc/edge/config.yaml
+edge server status --config /etc/edge/config.yaml
+edge server online --config /etc/edge/config.yaml
+edge server offline --config /etc/edge/config.yaml
 ```
 
-### `edge server stop`
+- `start` 前台启动；生产环境通常由 `edge.service` 管理。
+- `stop` 和 `restart` 作用于本机进程。
+- `online` / `offline` 恢复或暂停本机通道服务，不启动或停止 `edge.service`。
+- 需要后台守护模式时可使用 `edge server start --daemon`，但推荐使用 systemd。
 
-停止运行中的 Edge 服务器。
+完整的启动覆盖参数见[部署与参数：启动参数](./deploy.md#启动参数)。
+
+日常服务操作：
 
 ```bash
-edge server stop [flags]
+sudo systemctl status edge --no-pager
+sudo systemctl restart edge
+journalctl -u edge -f
 ```
 
-**参数**：
-
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--pid-file` | `~/.edge/RUNNING` | PID 文件路径 |
-
-**示例**：
+## 配对
 
 ```bash
-# 停止服务
-sudo edge server stop
-
-# 指定 PID 文件
-edge server stop --pid-file ./edge.pid
+edge pair generate --owner --config /etc/edge/config.yaml
+edge pair generate --config /etc/edge/config.yaml
+edge pair generate --qr --config /etc/edge/config.yaml
+edge pair status --config /etc/edge/config.yaml
 ```
 
-**行为**：
-- 发送 SIGTERM 信号给运行中的进程
-- 等待进程优雅停止（最长 30 秒）
-- 自动清理 PID 文件
+- `--owner`：授予管理权限。
+- 不加 `--owner`：生成普通设备配对命令。
+- `--qr`：同时显示二维码。
+- Pairing Token 有效期为 1 小时且只能使用一次。
+- `edge.service` 必须正在运行。
+- Cloud 版本不支持服务端配对命令，请使用 MarMesh 客户端或 [dash.tunnel6.com](https://dash.tunnel6.com)。
 
-### `edge server restart`
-
-重启 Edge 服务器（先停止，等待 1 秒，再启动）。
+## 隧道与通道
 
 ```bash
-edge server restart [flags]
+edge tunnel list --all
+edge tunnel info <tunnel-id>
+edge tunnel remove <tunnel-id>
+edge tunnel clean --days 7
+
+edge channel list --all
+edge channel info <channel-id>
 ```
 
-**参数**：
+`tunnel remove` 是软删除；`tunnel clean` 会永久清理超过指定天数的已删除隧道。执行清理前先确认范围。
 
-| 参数 | 缩写 | 默认值 | 说明 |
-|------|------|--------|------|
-| `--config` | `-c` | `~/.yat/config.yml` | 配置文件路径 |
-| `--pid-file` | | 平台默认 | PID 文件路径，如 Linux 下为 `/var/lib/edge/RUNNING`，macOS 下为 `~/.edge/RUNNING` |
-| `--sock-file` | | 平台默认 | IPC socket 路径，如 Linux 下为 `/var/lib/edge/.edge.sock`，macOS 下为 `~/.edge/.edge.sock` |
-
-`restart` 也支持与 `server start` 相同的隧道、通道、证书、日志、证书算法和启动配置覆盖参数。
-
-**示例**：
-
-```bash
-sudo edge server restart -c /etc/yat/edge.yaml
-```
-
-### `edge server status`
-
-查看 Edge 服务器运行状态。
-
-```bash
-edge server status [flags]
-```
-
-**输出示例**：
-
-```
-Edge server is running
-PID: 12345
-PID file: /var/run/edge.pid
-```
-
-或：
-
-```
-Edge server is not running
-```
-
-### `edge server online`
-
-将 Edge 注册到控制中心（标记为在线）。**服务必须在运行中**。
-
-```bash
-edge server online [flags]
-```
-
-**使用场景**：
-- 服务启动后手动上线
-- 维护窗口后恢复服务
-
-### `edge server offline`
-
-将 Edge 从控制中心注销（标记为离线）。**服务必须在运行中**。
-
-```bash
-edge server offline [flags]
-```
-
-**使用场景**：
-- 维护窗口临时下线
-- 节点迁移前下线
-- 避免控制中心分配新连接
-
-> 💡 `online` / `offline` 仅改变控制中心的注册状态，**不会停止或重启服务**。
-
----
-
-## 隧道管理
-
-### `edge tunnel list`
-
-列出当前 Edge 上的所有隧道定义。
-
-```bash
-edge tunnel list [flags]
-```
-
-**参数**：
-
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--sock-file` | `~/.edge/.edge.sock` | IPC socket 文件路径 |
-
-**示例**：
-
-```bash
-edge tunnel list
-```
-
-### `edge tunnel info`
-
-查看指定隧道的详细信息。
-
-```bash
-edge tunnel info <tunnel-id> [flags]
-```
-
-**示例**：
-
-```bash
-edge tunnel info tun-abc123
-```
-
-### `edge tunnel remove`
-
-软删除一个隧道定义（标记为已删除，不立即清理）。
-
-```bash
-edge tunnel remove <tunnel-id> [flags]
-```
-
-### `edge tunnel clean`
-
-清理所有已标记删除的隧道定义（永久删除）。
-
-```bash
-edge tunnel clean [flags]
-```
-
----
-
-## 通道管理
-
-### `edge channel list`
-
-列出当前活跃的通道。
-
-```bash
-edge channel list [flags]
-```
-
-### `edge channel info`
-
-查看指定通道的详细信息。
-
-```bash
-edge channel info <channel-id> [flags]
-```
-
----
-
-## WireGuard 网络管理
-
-### `edge networks list`
-
-列出当前 Edge 上的所有 WireGuard 网络。
-
-```bash
-edge networks list [flags]
-```
-
-**参数**：
-
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--db` | 空 | 数据库文件路径（默认自动检测） |
-| `--sock-file` | `~/.edge/.edge.sock` | IPC socket 文件路径 |
-
-**示例**：
+## WireGuard 网络
 
 ```bash
 edge networks list
+edge networks info <network-id>
+edge networks members <network-id>
+edge networks remove <network-id>
+edge networks rate-limit <network-id> query
+edge networks rate-limit <network-id> query <peer-ip>
+edge networks rate-limit <network-id> set <peer-ip> 125000
+edge networks rate-limit <network-id> set <peer-ip> 125000 500000
+edge networks rate-limit <network-id> remove <peer-ip>
 ```
 
-### `edge networks info`
+限速值单位为 bytes/sec。以上示例分别表示约 1 Mbps 的保证速率，以及 1 Mbps 保证、4 Mbps 峰值。
 
-查看指定 WireGuard 网络的详细信息，包括成员和 peer session。
+## 证书迁移
+
+`edge cert migrate` 会轮换本地 CA，所有客户端都必须重新配对。只有在明确理解影响并完成备份后才能执行：
 
 ```bash
-edge networks info <network-id> [flags]
+edge cert migrate --acknowledge-repairing
 ```
 
-**示例**：
+执行前先停止 Edge：
 
 ```bash
-edge networks info net-abc123
+sudo systemctl stop edge
+sudo edge cert migrate --acknowledge-repairing
+sudo systemctl start edge
 ```
 
-### `edge networks members`
-
-列出指定网络的成员（设备）。
+## 排障
 
 ```bash
-edge networks members <network-id> [flags]
-```
-
-**示例**：
-
-```bash
-edge networks members net-abc123
-```
-
-### `edge networks remove`
-
-删除一个 WireGuard 网络及其成员和 session 数据。
-
-```bash
-edge networks remove <network-id> [flags]
-```
-
-::: warning 注意
-此操作会永久删除网络数据，请谨慎使用。
-:::
-
-### `edge networks rate-limit`
-
-管理 WireGuard 网络中每个 peer 的出口带宽限制。**需要 Edge 服务正在运行**。
-
-```bash
-edge networks rate-limit <network-id> <set|remove|query> [peer-ip] [rate] [ceil]
-```
-
-**操作说明**：
-
-| 操作 | 用法 | 说明 |
-|------|------|------|
-| `set` | `set <peer-ip> <rate> [ceil]` | 设置 peer 限速（bytes/sec） |
-| `remove` | `remove <peer-ip>` | 移除 peer 的独立限速 |
-| `query` | `query [peer-ip]` | 查询限速配置 |
-
-**示例**：
-
-```bash
-# 设置 peer 限速：1 Mbps（125000 bytes/sec）
-edge networks rate-limit net-abc123 rate-limit set 10.25.0.2 125000
-
-# 设置不对称限速：1 Mbps 保证，4 Mbps 突发上限
-edge networks rate-limit net-abc123 rate-limit set 10.25.0.2 125000 500000
-
-# 移除 peer 的独立限速（回退到默认值）
-edge networks rate-limit net-abc123 rate-limit remove 10.25.0.2
-
-# 查询所有 peer 的限速配置
-edge networks rate-limit net-abc123 rate-limit query
-
-# 查询单个 peer 的限速
-edge networks rate-limit net-abc123 rate-limit query 10.25.0.2
-```
-
-> 💡 `rate` 和 `ceil` 的单位是 **bytes/sec**。换算：1 Mbps = 125,000 bytes/sec。
-
----
-
-## 信号处理
-
-Edge 服务器支持以下系统信号：
-
-```bash
-# 优雅停止
-kill -TERM $(cat /var/run/edge.pid)
-
-# 立即停止
-kill -QUIT $(cat /var/run/edge.pid)
-
-# 强制停止（Ctrl+C）
-kill -INT $(cat /var/run/edge.pid)
-```
-
----
-
-## 常见错误
-
-### Permission Denied
-
-```
-Error: write pid file: open /var/run/edge.pid: permission denied
-```
-
-**解决**：使用 `sudo` 运行，或指定用户可写的路径 `--pid-file ./edge.pid`。
-
-### Server Not Running
-
-```
-Error: server is not running, please start the server first
-```
-
-**解决**：先启动服务 `edge server start`，或检查 `--pid-file` 路径是否正确。
-
-### Already Running
-
-```
-Error: daemon already running with PID 12345
-```
-
-**解决**：先停止服务 `edge server stop`，或使用 `edge server restart`。
-
----
-
-## 获取帮助
-
-```bash
-# 查看所有命令
 edge --help
-
-# 查看子命令帮助
 edge server --help
 edge server start --help
+edge pair --help
 edge networks --help
 edge networks rate-limit --help
 ```
 
----
-
-## 🔗 相关文档
-
-- [Edge 服务器管理](./management.md) - 部署和管理 Edge
-- [启动参数参考](./startup-params.md) - 完整启动参数列表
-- [配置参数参考](./config-reference.md) - YAML 配置文件参考
-- [Edge WireGuard 配置](./wireguard.md) - WireGuard 系统要求与配置
-
----
-
-*MarMesh Team - 让内网穿透更简单*
+启动参数见[部署与参数](./deploy.md#启动参数)，配置项见[配置参考](./config-reference.md)，服务状态和配对见[运行与配对](./management.md)。

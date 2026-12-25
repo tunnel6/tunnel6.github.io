@@ -14,13 +14,13 @@
 
 ## Edge
 
-- [Nodo Edge](./edge/index.md)
-- [Gestión del servidor Edge](./edge/management.md)
-- [Desplegar un servidor Edge](./edge/deploy.md)
-- [Configuración de WireGuard](./edge/wireguard.md)
+- [Descripción general](./edge/index.md)
+- [Despliegue y parámetros](./edge/deploy.md)
+- [Asistente de despliegue MCP](./edge/mcp.md)
+- [Operación y emparejamiento](./edge/management.md)
 - [Referencia de configuración](./edge/config-reference.md)
-- [Parámetros de arranque](./edge/startup-params.md)
-- [Referencia CLI](./edge/cli-reference.md)
+- [WireGuard](./edge/wireguard.md)
+- [Referencia de CLI](./edge/cli-reference.md)
 - [Preguntas frecuentes](./edge/faq.md)
 
 ## Cuenta y colaboración

@@ -1,83 +1,63 @@
-# Edge WireGuard 配置指南
+# Edge WireGuard 中继
 
-> 在 Edge 服务器上启用和配置 WireGuard 组网功能
+> 在 MarMesh Edge Server 上启用 WireGuard 中继。客户端侧组网步骤见 [WireGuard 组网](../wireguard-networking.md)。
 
----
+## 配置
 
-## 📋 概述
-
-> 📖 详细的组网使用指南请参考 [WireGuard 组网指南](../wireguard-networking.md#自维护-edge-配置)
-
----
-
-## 系统要求
-
-| 项目 | 要求 | 说明 |
-|------|------|------|
-| **操作系统** | Linux | 仅 Linux 支持 WireGuard 中继 |
-
-
-
----
-
-## 配置参数
-
-### YAML 配置（config.yaml）
+Standalone 和 Cloud 安装器默认使用相同的 WireGuard 中继配置。需要手工调整时，编辑实际加载的 `config.yaml`：
 
 ```yaml
 proxy:
   wireguard:
-    enabled: true                    # 启用 WireGuard 功能
-    relay_enabled: true              # 启用 relay 中继
-    public_endpoint: "edge.example.com"  # Edge 公网地址（不含端口）
-    listen_port_base: 58021          # WG 接口监听端口起始值
+    enabled: true
+    interface_prefix: "wg-edge0"
+    subnet: "10.99.0.1/24"
+    listen_port_base: 59021
+    public_endpoint: "203.0.113.10"
+    relay_enabled: true
+    key_dir: "/var/lib/edge/wireguard/keys"
 ```
 
-完整的 WireGuard 配置项请参考 [配置参数参考](./config-reference.md#_4-4-wireguard-proxy-wireguard)。
+- `public_endpoint` 使用公网 IP 或 DNS 名称，不带端口。
+- `interface_prefix` 用于生成 Edge 侧的 WireGuard 接口。
+- `listen_port_base` 对应中继 UDP 端口起始值；默认预留 `59021-59040/udp`。
 
-### 启动参数（CLI 标志）
-
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| `--channel.wireguard.enable` | `true` | 启用 WireGuard 功能 |
-| `--channel.wireguard.relay_enabled` | `false` | 启用 Edge 侧 relay 中继 |
-| `--channel.wireguard.public_endpoint` | 同 `--public` | WireGuard relay 公网地址 |
-
-::: warning 注意
-CLI 参数优先级最高，会依次覆盖环境变量、缓存的启动配置和 YAML 配置。
-:::
-
----
-
-## 防火墙与端口
-
-Edge WireGuard 需要放行以下 UDP 端口：
-
-| 端口范围 | 用途 | 说明 |
-|----------|------|------|
-| `58021+` | WG 接口监听端口 | 每个网络占用一个端口 |
-
-::: tip 说明
-无需额外的 per-peer relay 端口。只需放行 WG 接口端口即可。
-:::
+修改后重启：
 
 ```bash
-# UFW 方式
-sudo ufw allow 58021:58100/udp   # WG 接口端口
-
-# iptables 方式
-sudo iptables -A INPUT -p udp --dport 58021:58100 -j ACCEPT
+sudo systemctl restart edge
+sudo /usr/local/bin/edge server status --config /etc/edge/config.yaml
 ```
 
----
+## 防火墙
 
-## 🔗 相关文档
+需要放行 WireGuard 中继 UDP 端口。默认范围：
 
-- [Edge 服务器管理](./management.md) - 部署和管理 Edge
-- [WireGuard 组网指南](../wireguard-networking.md) - 完整的 WireGuard 组网使用指南
-- [配置参数参考](./config-reference.md) - YAML 配置项完整参考
-- [启动参数参考](./startup-params.md) - 命令行参数完整列表
+```bash
+sudo ufw allow 59021:59040/udp
+```
 
----
+如果修改了 `listen_port_base` 或端口跨度，按实际范围放行。云安全组也要同步配置。
 
-*MarMesh Team - 让内网穿透更简单*
+## 验证
+
+```bash
+systemctl is-active edge
+sudo /usr/local/bin/edge networks list
+sudo /usr/local/bin/edge networks members <network-id>
+ss -H -lnu
+```
+
+服务端状态和日志：
+
+```bash
+tail -n 100 /var/log/edge.log
+journalctl -u edge -n 100 --no-pager
+```
+
+## 相关文档
+
+- [部署与参数](./deploy.md)
+- [配置参考](./config-reference.md)
+- [运行与配对](./management.md)
+- [WireGuard 组网](../wireguard-networking.md)

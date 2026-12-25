@@ -1,110 +1,48 @@
-# Edge 常見問題
+# 常見問題
 
-> Edge 伺服器部署和執行中的常見問題解答
+## Standalone 和 Cloud 應該選哪個？
 
----
+需要無集中協調服務的單機私有化部署和手動配對，選擇 **MarMesh Standalone Edge Server**；需要 tunnel6.com 帳號系統、跨裝置同步以及 MarMesh 用戶端或控制台管理，選擇 **MarMesh Cloud Edge Server**。兩個版本都是私有化部署，完整比較見[版本說明](./index.md#兩個版本)。
 
-## 📋 目錄
+## 從哪裡下載二進位檔？
 
-- [連線與狀態](#連線與狀態)
-- [日誌與監控](#日誌與監控)
-- [配置與部署](#配置與部署)
-- [系統與效能](#系統與效能)
+Standalone 和 Cloud 使用同一個安裝器，預設二進位檔來源不同。下載位址、安裝命令和參數見[部署與參數](./deploy.md)。
 
----
+## `edge version` 的版本號一樣，是同一個版本嗎？
 
-## 連線與狀態
+不一定。兩個版本可以使用相同的版本號和協定版本，不能只看 `Version:`。請查看 `Edition: standalone|cloud`，舊版本可讀取 `edge.service` 的服務描述。詳見[判斷 Standalone 還是 Cloud](./management.md#判斷-standalone-還是-cloud)。
 
-### Q: Edge 顯示離線怎麼辦？
+## 為什麼 Cloud 不能產生伺服器端配對命令？
 
-**檢查清單**：
-1. 伺服器是否正常執行
-2. 防火牆是否開放 443 埠
-3. Edge 程式是否執行
-4. 網路連線是否正常
+Cloud 的帳號、配對和跨裝置同步由 tunnel6.com 帳號系統負責，請使用 MarMesh 用戶端或 [dash.tunnel6.com](https://dash.tunnel6.com) 管理。MCP 回傳 `supported: false` 屬於預期行為。
 
-**解決步驟**：
+## 為什麼執行 `edge pair generate` 沒有 Pairing Token？
+
+只有 MarMesh Standalone Edge Server 支援伺服器端配對，並且 `edge.service` 必須正在執行。請依序檢查：
 
 ```bash
-# 1. 檢查 Edge 程序
-ps aux | grep edge
-
-# 2. 檢查埠
-netstat -tlnp | grep 443
-
-# 3. 檢視日誌
-journalctl -u edge -n 100
-
-# 4. 重啟服務
-sudo systemctl restart edge
+sudo /usr/local/bin/edge version
+systemctl is-active edge
 ```
 
-### Q: Edge 可以更換 IP 嗎？
+配對操作和 Pairing Token 有效期限見[運作與配對](./management.md#配對)。
 
-可以，但需要：
-1. 更新 DNS 記錄
-2. 重新生成證書
-3. 重啟 Edge
+## 服務顯示 active，但用戶端無法連線怎麼辦？
 
----
+依[運作故障排除](./management.md#運作故障排除)檢查服務狀態、日誌和監聽連接埠，並確認[預設連接埠與防火牆](./deploy.md#預設連接埠與防火牆)已依實際設定放行。
 
-## 日誌與監控
+## 連接埠被佔用怎麼辦？
 
-### Q: 如何檢視 Edge 日誌？
+先用 `ss -H -lntu` 找到佔用處理程序，再停止衝突服務或調整 Edge 連接埠。詳見[設定參考：連接埠衝突](./config-reference.md#連接埠衝突)。
 
-```bash
-# systemd 方式
-sudo journalctl -u edge -f
+## 兩個版本可以裝在同一台機器上嗎？
 
-# 直接檢視日誌檔案
-tail -f /var/log/edge.log
-```
+不可以。兩個版本都使用 `edge.service`、`/usr/local/bin/edge` 和 `/var/lib/edge`。切換版本前先停止服務、備份設定和資料，並完整移除舊版本。
 
----
+## 如何升級？
 
-## 配置與部署
+兩個版本都重新執行最新 `install-edge.sh`，並傳入相同版本及需要保留的部署參數。詳見[部署與參數：升級](./deploy.md#升級)。
 
-### Q: 一個賬號可以建立多少個 Edge？
+## MCP 會自動登入伺服器並安裝嗎？
 
-目前沒有限制，但建議：
-- 個人使用者：1-3 個 Edge
-- 團隊使用者：5-10 個 Edge
-
----
-
-## 系統與效能
-
-### Q: Edge 伺服器的效能要求？
-
-**最低配置**：
-- CPU: 1 核
-- 記憶體: 512MB
-- 頻寬: 1Mbps
-- 儲存: 1GB
-
-**推薦配置**：
-- CPU: 2 核
-- 記憶體: 1GB
-- 頻寬: 10Mbps
-- 儲存: 5GB
-
-### Q: Edge 支援哪些作業系統？
-
-- ✅ Ubuntu 18.04+
-- ✅ CentOS 7+
-- ✅ Debian 9+
-- ✅ macOS（開發測試）
-- ❌ Windows（暫不支援）
-
----
-
-## 🔗 相關檔案
-
-- [Edge 伺服器管理](management.md) - 部署和管理 Edge
-- [啟動引數參考](startup-params.md) - 完整命令列引數列表
-- [配置引數參考](config-reference.md) - YAML 配置檔案完整參考
-- [常見問題](faq.md) - 全域性常見問題
-
----
-
-*MarMesh Team - 讓內網穿透更簡單*
+不會。MCP 負責提供部署參數、產生安裝指令碼和驗證結果；實際執行由具備終端權限的 Agent 經使用者確認後完成，或由使用者在目標伺服器上執行。詳見 [MCP 安全邊界](./mcp.md#安全邊界)。

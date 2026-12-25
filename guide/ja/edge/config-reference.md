@@ -1,40 +1,31 @@
-# Edge 設定リファレンス
+# 設定リファレンス
 
-> `config.yaml` の主要設定と既定値
+> このページでは、MarMesh Edge Server のデプロイと運用でよく使用する `config.yaml` 設定項目を一覧にしています。正式なテンプレートは Edge リポジトリの `config.example.yaml` です：[tunnel6/edge](https://github.com/tunnel6/edge)。
 
-## 読み込み順
+Standalone と Cloud は同じインストーラーを使用し、既定で `/etc/edge/config.yaml` に設定を書き込みます。設定形式と既定のデプロイ値は同一で、バイナリのダウンロード元と集中連携モデルのみが異なります。
 
-```
-CLI 引数 > 環境変数 > 起動設定 JSON > config.yaml > 既定値
-```
+## 設定の読み込み順
 
-明示的な CLI 引数は起動設定や YAML より優先されます。完全な起動引数は [起動パラメーター](./startup-params.md) を参照してください。
+優先度が高い順：
 
-## 例
+1. コマンドラインパラメーター
+2. 起動設定の注入（MCP の `--startup.config_json` / `--startup.config_b64`）
+3. YAML 設定ファイル
+4. バイナリ組み込みの既定値
+
+起動設定の注入を使用する場合、`TUNNEL_LISTEN` と `PUBLIC_ADDRESS` 環境変数で対応するフィールドを上書きできます。一時的なトラブルシューティングにはコマンドラインによる上書きを使用し、永続的な変更は実際に読み込まれる `config.yaml` を編集して `edge.service` を再起動してください。
+
+## 最小構成例
 
 ```yaml
 node:
-  zone: "ap-northeast-1"
-  type: "private"
-  public_address: "edge.example.com"
-  cert_algorithm: ""
+  name: "edge"
+  public_address: "203.0.113.10"
 
-controller:
-  address: "captain.yat.io:8808"
-  heartbeat_interval: 30s
-  reconnect_interval: 5s
-  tls:
-    enabled: true
-    ca: ""
-    cert: "./certs/edge-tls.crt"
-    key: "./certs/edge-tls.key"
-  bootstrap:
-    registration_secret: ""
-    data: "/var/lib/edge"
-    client_cert_validity: 8760h
+data_dir: "/var/lib/edge"
 
 tunnel:
-  listen: "0.0.0.0:9000"
+  listen: "0.0.0.0:9443"
   max_sessions: 1000
   session_timeout: 5m
   limits:
@@ -48,108 +39,123 @@ tunnel:
 
 log:
   output: "file"
-  file: "./certs/edge.log"
   level: "info"
+  file: "/var/log/edge.log"
 
 proxy:
   http:
     enabled: true
-    port: 80
-    https_port: 443
-    addr: ""
+    port: 18080
+    https_port: 18443
+    certificate_source: "upload"
+    addr: "0.0.0.0:18080"
     timeout: 30s
     buffer: "16K"
     buffer_lock: false
     eager_start: false
   tcp:
     enabled: true
-    port_min: 30000
-    port_max: 40000
+    port_min: 41000
+    port_max: 42000
   udp:
     enabled: true
-    port_min: 30000
-    port_max: 40000
+    port_min: 41000
+    port_max: 42000
   wireguard:
-    enabled: false
-    interface: "wg0"
-    subnet: "10.0.0.1/24"
-    relay_enabled: false
-    public_endpoint: ""
-  ice:
-    enabled: false
-    udp_addr: ""
+    enabled: true
+    interface_prefix: "wg-edge0"
+    subnet: "10.99.0.1/24"
+    listen_port_base: 59021
+    key_dir: "/var/lib/edge/wireguard/keys"
+    public_endpoint: "203.0.113.10"
+    relay_enabled: true
 
 channel:
+  base_domain: "apps.example.com"
   custom_domain: ""
-  alias_domain_policy: "optional"
-  max_channels_per_user: 10
-  max_channels_per_session: 10
-  max_total_channels: 1000
-  max_bandwidth_mbps: 100
+  alias_domain_policy: "disabled"
   p2p:
     enabled: false
     udp_addr: ""
 ```
 
-## 主なセクション
+`channel.base_domain` が空の場合、インストーラーは既定で HTTP/HTTPS プロキシーを無効にします。
 
-### `node`
+## 主な設定項目
 
-| キー | 既定値 | 内容 |
-|------|--------|------|
-| `zone` | `default` | ノードゾーン |
-| `type` | `private` | `private` / `public` / `shared` |
-| `public_address` | 空 | 公開 IP またはドメイン。ポートは付けません |
-| `cert_algorithm` | 空 | `rsa4096` / `mldsa87` / `dual` |
+| 設定項目 | 説明 |
+| --- | --- |
+| `node.name` | Edge の表示名。 |
+| `node.id` | 通常は空のままにします。Edge が自動生成し、データディレクトリから読み込みます。 |
+| `node.zone` | ノードのリージョン識別子。 |
+| `node.type` | ノード種別：`private`、`public`、`shared`。 |
+| `node.public_address` | プロトコルとポートを含まない公開 IP または DNS 名。 |
+| `data_dir` | データディレクトリ。既定値は `/var/lib/edge`。 |
+| `tunnel.listen` | クライアントが Edge に接続する Tunnel リスナーアドレス。 |
+| `tunnel.max_sessions` | 同時セッションの最大数。 |
+| `tunnel.session_timeout` | セッションタイムアウト。 |
+| `tunnel.limits.max_per_session` | 1 セッションで許可する Tunnel 数。`0` は無制限。 |
+| `tunnel.limits.max_total` | この Edge の Tunnel 総数。`0` は無制限。 |
+| `tunnel.tls.ca/cert/key` | 空の場合、データディレクトリ内の Edge CA と TLS マテリアルを使用。 |
+| `proxy.http.enabled` | HTTP/HTTPS プロキシーを有効にするか。 |
+| `proxy.http.port` | HTTP リスナーポート。 |
+| `proxy.http.https_port` | HTTPS リスナーポート。 |
+| `proxy.http.addr` | HTTP プロキシーのリスナーアドレス。 |
+| `proxy.http.timeout` | HTTP リクエストのタイムアウト。 |
+| `proxy.http.buffer` | HTTP 読み取りバッファーサイズ。`K` と `M` の接尾辞に対応。 |
+| `proxy.http.buffer_lock` | バッファーをロックし、動的ウィンドウを無効化。 |
+| `proxy.http.eager_start` | 起動時に HTTP プロキシーをすぐに開始。 |
+| `proxy.http.certificate_source` | HTTPS 証明書の取得元：`dns01` または `upload`。 |
+| `proxy.tcp.enabled` | TCP チャネルを有効にするか。 |
+| `proxy.tcp.port_min/max` | TCP チャネルのポート範囲。 |
+| `proxy.udp.enabled` | UDP チャネルを有効にするか。 |
+| `proxy.udp.port_min/max` | UDP チャネルのポート範囲。 |
+| `proxy.wireguard.enabled` | WireGuard リレーを有効にするか。 |
+| `proxy.wireguard.interface_prefix` | WireGuard インターフェースのプレフィックス。既定のデプロイ値は `wg-edge0`。 |
+| `proxy.wireguard.subnet` | WireGuard サブネット。既定のデプロイ値は `10.99.0.1/24`。 |
+| `proxy.wireguard.listen_port_base` | WireGuard リレーのリスナー開始ポート。既定のデプロイ値は `59021`。 |
+| `proxy.wireguard.key_dir` | WireGuard 鍵ディレクトリ。 |
+| `proxy.wireguard.public_endpoint` | ピアに通知するリレーの公開アドレス。 |
+| `proxy.wireguard.relay_enabled` | リレー対応ネットワーク向けに Edge リレーを有効にするか。 |
+| `channel.base_domain` | HTTP プロキシーのベースドメイン。空の場合、インストーラーは既定で HTTP プロキシーを無効化。 |
+| `channel.custom_domain` | カスタムドメイン。実際の証明書と DNS 設計に合わせて設定。 |
+| `channel.alias_domain_policy` | `disabled`、`optional`、`required`。 |
+| `channel.p2p.enabled` | P2P を有効にするか。 |
+| `channel.p2p.udp_addr` | P2P UDP リスナーアドレス。空でない場合に P2P を有効化。 |
+| `log.output` | `console` または `file`。 |
+| `log.file` | ログファイルパス。 |
+| `log.level` | `debug`、`info`、`warn`、`error`、`fatal`、`panic`。 |
 
-### `controller`
+## 既定値とポート
 
-| キー | 既定値 | 内容 |
-|------|--------|------|
-| `address` | `captain.tunnel6.com:8808` | Captain エンドポイント |
-| `tls.enabled` | `true` | TLS を有効化 |
-| `bootstrap.registration_secret` | 空 | 空の場合は `EDGE_SECRET` を使用 |
-| `bootstrap.data` | プラットフォーム既定 | データディレクトリー |
-| `bootstrap.client_cert_validity` | `8760h` | クライアント証明書の有効期限 |
+インストーラーが生成する既定ポート、WireGuard サブネット、ファイアウォール要件については[デプロイとパラメーター：既定ポートとファイアウォール](./deploy.md#既定ポートとファイアウォール)を参照してください。
 
-### `tunnel`
+インストーラーを使用せず、明示的な設定もない場合、バイナリ組み込みのフォールバックはインストーラーの既定のデプロイ値と異なることがあります。本番環境では常に `/etc/edge/config.yaml` と起動パラメーターの上書きを正とします。
 
-| キー | 既定値 | 内容 |
-|------|--------|------|
-| `listen` | `0.0.0.0:9000` | トンネルのリッスンアドレス |
-| `max_sessions` | `1000` | 同時セッション数 |
-| `limits.max_per_session` | `0` | ユーザーセッションごとの上限。`0=無制限` |
-| `limits.max_total` | `0` | Edge 全体の上限。`0=無制限` |
-| `tls.*` | 空 | 未指定時はデータディレクトリー内の証明書を使います |
+## 設定の変更
 
-### `proxy`
+```bash
+sudo cp /etc/edge/config.yaml /etc/edge/config.yaml.bak
+sudoedit /etc/edge/config.yaml
+sudo systemctl restart edge
+sudo /usr/local/bin/edge server status --config /etc/edge/config.yaml
+```
 
-| キー | 既定値 | 内容 |
-|------|--------|------|
-| `http.enabled` / `http.port` / `http.https_port` | `true` / `80` / `443` | HTTP/HTTPS プロキシー |
-| `http.buffer` | `16K` | 読み取りバッファー |
-| `tcp.enabled` / `tcp.port_min` / `tcp.port_max` | `true` / `30000` / `40000` | TCP ポート範囲 |
-| `udp.enabled` / `udp.port_min` / `udp.port_max` | `true` / `30000` / `40000` | UDP ポート範囲 |
-| `wireguard.enabled` | `false` | WireGuard 機能 |
-| `wireguard.relay_enabled` | `false` | Edge 側 relay |
-| `ice.enabled` | `false` | P2P/ICE |
+インストーラーを再実行すると旧設定はバックアップされますが、現在のインストールパラメーターから `config.yaml` が再生成されます。アップグレード前にカスタム設定を記録し、アップグレード後に確認してください。詳細は[デプロイとパラメーター：アップグレード](./deploy.md#アップグレード)を参照してください。
 
-### `channel` と `log`
+## ポート競合
 
-| キー | 既定値 | 内容 |
-|------|--------|------|
-| `channel.alias_domain_policy` | `optional` | `disabled` / `optional` / `required` |
-| `channel.custom_domain` | 空 | 独自ドメイン |
-| `channel.p2p.*` | 空 / `false` | `udp_addr` を設定すると ICE を自動有効化 |
-| `log.output` | 空 | `server start` の既定は `file` |
-| `log.file` | 空 | `output=file` 時の未指定フォールバックは `/var/log/edge.log` |
-| `log.level` | 空 | 未指定時はグローバル既定の `info` |
+まず `ss` でポート使用状況を確認します：
 
-## 関連資料
+```bash
+ss -H -lntu
+```
 
-- [起動パラメーター](./startup-params.md)
+Tunnel ポート、TCP/UDP 範囲、WireGuard 範囲、有効な HTTP/HTTPS ポートは、他のプロセスと重複してはいけません。MCP の `edge_evaluate_preflight` にプローブ結果を渡し、競合のない `resolved_options` を返させることもできます。
+
+## 関連ドキュメント
+
+- [デプロイとパラメーター](./deploy.md)
+- [運用とペアリング](./management.md)
+- [WireGuard](./wireguard.md)
 - [CLI リファレンス](./cli-reference.md)
-- [WireGuard 設定](./wireguard.md)
-
----
-*MarMesh Team*
